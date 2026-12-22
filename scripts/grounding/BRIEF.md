@@ -5,6 +5,8 @@ Run every command from the repository root (the folder that holds `src/`); paths
 You ground a batch of certification practice questions. For each question you (1) check the answer key against Microsoft
 Learn, (2) decide the graded answer by the rules below, (3) write explanations. Work through the WHOLE batch.
 
+**Mode UPGRADE** in your batch? Then `scripts/grounding/UPGRADE.md` is your task, and this file holds the rules.
+
 ## Files
 - Your batch: the path in your task. It holds each question with option ids, the source's key, where that key came from,
   notes, case-study text and absolute image paths. **Open every image with Read**; the tables in them decide answers.

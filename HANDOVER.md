@@ -61,9 +61,12 @@ Run these from the repository root (Python packages: `pip install scikit-learn p
 3. For each batch, give a Claude agent this task: *Read `scripts/grounding/BRIEF.md` in full, then the teaching contract
    and exemplar it names, then do batch NAME (`work/batches/NAME.md`) exactly as the brief says. Do the work yourself.*
    It writes `work/out/<ID>.md` files, so stopping halfway loses nothing.
-4. `python scripts/grounding/check_item.py --all`, then
-   `python scripts/grounding/merge.py --partial --version N` (N = one higher than the bank has now; drop `--partial` when
-   nothing is left), `python scripts/check_banks.py`, `python scripts/owner_review.py`, `python -m pytest`.
+4. `python scripts/grounding/check_item.py --all`, then `python scripts/grounding/merge.py` (add `--partial` while some
+   questions are unchecked). It raises the version of every bank that changed. Then `python scripts/check_banks.py`,
+   `python scripts/owner_review.py`, `python scripts/grounding/progress.py --write` and `python -m pytest`.
+
+**From concise to full lessons.** `make_batches.py AZ-104 100 --upgrade` writes batches of ten checked questions that
+don't have the full lesson yet. The agent's task is `scripts/grounding/UPGRADE.md`. Finish with the same step 4.
 
 **Several agents at once.** Tell each to keep scratch scripts in its own folder (`/tmp/<batch>/`). Two that shared one
 overwrote each other's files once.
@@ -88,6 +91,10 @@ A new subject is a new folder in `Question_banks/` plus an entry in `scripts/sub
 An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/banks.py` and `schema` in the banks.
 
 ## Change log
+
+### 2026-12-23: Home button
+- **Home** on every screen goes to the list of subjects. The subject keeps its place, and its card says "Quiz in progress".
+  Android's back button goes quiz > subject > Home > out.
 
 ### 2026-12-23: 1.00
 - Every question is checked against Microsoft Learn (1,441 of 1,441).

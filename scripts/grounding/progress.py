@@ -6,17 +6,17 @@ import json, re, sys
 from collections import Counter
 from items import RAW, OUT, REPO, parse
 T, L = Counter(), []
-L.append("| Subject | Questions | Checked | Left | Both accepted | Disputed | Corrected |\n|---|---|---|---|---|---|---|")
+L.append("| Subject | Questions | Checked | Full lessons | Both accepted | Disputed | Corrected |\n|---|---|---|---|---|---|---|")
 fix = RAW.parent / "fixes.json"; skip = {**json.loads(fix.read_text()).get("held", {}), **json.loads(fix.read_text()).get("drop", {})} if fix.exists() else {}
 for f in sorted(RAW.glob("*.json")):
     b = json.loads(f.read_text(encoding="utf-8")); c = Counter()
     for q in b["questions"]:
         if q["id"] in skip: continue
         p = OUT / f"{q['id']}.md"; c["n"] += 1
-        if p.exists(): c["done"] += 1; c[parse(p)["meta"]["verification"]] += 1
+        if p.exists(): d = parse(p); c["done"] += 1; c["full"] += bool(d.get("walkthrough")); c[d["meta"]["verification"]] += 1
     T += c
-    L.append(f"| {b['code']} | {c['n']} | {c['done']} | {c['n'] - c['done']} | {c['dual-accepted']} | {c['disputed']} | {c['corrected']} |")
-L.append(f"| **Total** | **{T['n']}** | **{T['done']}** | **{T['n'] - T['done']}** | {T['dual-accepted']} | {T['disputed']} | {T['corrected']} |")
+    L.append(f"| {b['code']} | {c['n']} | {c['done']} | {c['full']} | {c['dual-accepted']} | {c['disputed']} | {c['corrected']} |")
+L.append(f"| **Total** | **{T['n']}** | **{T['done']}** | **{T['full']}** | {T['dual-accepted']} | {T['disputed']} | {T['corrected']} |")
 print("\n".join(L))
 if "--write" in sys.argv:
     p = REPO / "STATUS.md"; t = p.read_text(encoding="utf-8")

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """work/raw + work/out -> Question_banks/. Refuses questions that aren't grounded unless --partial (they stay 'unverified').
 
-    python merge.py [--partial] [--dest DIR] [--version N] [--date YYYY-MM-DD]"""
+    python merge.py [--partial] [--dest DIR] [--version N, default: one higher for every bank that changed] [--date YYYY-MM-DD]"""
 import json, re, shutil, sys, datetime
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parents[1]))
 from items import RAW, OUT, REPO, parse, apply
 arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 partial, dest = "--partial" in sys.argv, Path(arg("--dest", REPO / "Question_banks"))
-version, date = int(arg("--version", 1)), arg("--date", datetime.date.today().isoformat())
+version, date = arg("--version", "auto"), arg("--date", datetime.date.today().isoformat())
 def shrink(src, dst):
     """Exhibits are tables and portal screenshots: 1100 px and 64 colours stay sharp at a fraction of the size."""
     from PIL import Image
@@ -57,8 +57,10 @@ for f in sorted(RAW.glob("*.json")):
             out.append(q)
     out = [fixed(q) for q in out]                       # ids stay as they are, gaps included: saved quizzes use them
     if todo: b["domains"].append({"name": TODO, "weight": "", "topics": [TODO]})
-    b.update(questions=out, version=version, updated=date)
-    d = dest / code; d.mkdir(parents=True, exist_ok=True)
+    d = dest / code; d.mkdir(parents=True, exist_ok=True); old = d / f"{code}.json"
+    old = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {"version": 0}
+    b.update(questions=out, version=old["version"], updated=old.get("updated"))
+    if b != old: b.update(version=old["version"] + 1 if version == "auto" else int(version), updated=date)      # only changed banks move
     (d / f"{code}.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     used = set(re.findall(r"\]\(assets/([^)]+)\)", json.dumps(b, ensure_ascii=False)))
     for p in (d / "assets").glob("*"):

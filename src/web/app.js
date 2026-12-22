@@ -36,6 +36,7 @@ const SEP="::";
 /* ─── app state ───────────────────────────────────────────── */
 let BOOT={subjects:[],state:{}};
 let SAVED={};                    // what the server keeps for us: {theme, subject, per:{CODE:{best, shuffleOpts, session}}}
+let LIB=false;                   // the home screen with every subject is on top; the subject below keeps its place
 let CODE=null, BANK=null;        // current subject and its bank
 const BANKS={}, VIEW={};         // loaded banks; per-subject screen state, so switching back continues where you were
 let S={screen:"home"}, F=null, OPEN=new Set(), TAXO=[], ALL_TKEYS=[], BY_NUMBER=[];
@@ -49,7 +50,7 @@ function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>post("/api/stat
 const subj=c=>BOOT.subjects.find(s=>s.code===c);
 const order=()=>[...BOOT.subjects].sort((a,b)=>a.code.localeCompare(b.code));
 async function openSubject(code,keep){
-  MENU=false;
+  MENU=false;if(!keep) LIB=false;
   if(CODE&&CODE!==code) VIEW[CODE]={S,F,OPEN};
   if(!BANKS[code]){
     const r=await fetch(`/bank/${code}/${code}.json`);
@@ -183,7 +184,7 @@ const app=$("#app"), layer=$("#layer");
 let wasHome=null;
 function render(keepScroll){
   const y=keepScroll?window.scrollY:0;
-  app.innerHTML=!BANK||S.screen==="library"?renderLibrary():S.screen==="home"?renderHome():S.screen==="results"?renderResults()
+  app.innerHTML=!BANK||LIB?renderLibrary():S.screen==="home"?renderHome():S.screen==="results"?renderResults()
     :S.screen==="endless-results"?renderEndlessResults():renderQuiz();
   layer.innerHTML=DLG?DLG():"";
   for(const root of [app,layer]){
@@ -197,7 +198,7 @@ function render(keepScroll){
   JUMP.focus=false;
   if(MENU){const on=app.querySelector(".menu-item.on")||app.querySelector(".menu-item");if(on)on.focus({preventScroll:true});}
   if(BANK) keepSession();
-  const home=!DLG&&!MENU&&(!BANK||S.screen==="home"||S.screen==="library");
+  const home=!DLG&&!MENU&&(!BANK||LIB);
   if(BOOT.platform==="android"&&home!==wasHome){wasHome=home;post("/api/home",{home}).catch(()=>{});}
   window.scrollTo({top:y,behavior:"instant"});
 }
@@ -205,6 +206,8 @@ window.goBack=()=>{              // Android's back button
   if(DLG){if(!(UP&&UP.busy)){DLG=null;render(true);}return;}
   if(MENU){MENU=false;return render(true);}
   if(PICK){PICK=null;return render(true);}
+  if(LIB||!BANK) return;
+  if(S.screen==="home"){LIB=true;return render();}
   if(S.screen==="quiz"&&S.fromResults){S.screen="results";return render();}
   S={screen:"home"};render();
 };
@@ -224,11 +227,12 @@ function subjectSwitch(small){
   </div>`;
 }
 const hasSaved=c=>c===CODE?S.screen==="quiz"||!!per().session:!!(SAVED.per&&SAVED.per[c]&&SAVED.per[c].session);
+const homeBtn=()=>`<button class="btn" data-act="library" title="Back to the list of all subjects">⌂ Home</button>`;
 const updBtn=()=>`<button class="btn" data-act="updates">⟳ Updates</button>`;
 
 function renderLibrary(){
   const cards=order().map(s=>`<button class="card" data-act="subject" data-code="${s.code}"><span class="em">${s.emoji||"\u{1F4D8}"}</span>
-    <h2>${s.code}</h2><p>${esc(s.title)}</p><div class="card-meta">${s.count} questions · ${esc(s.cert)}</div></button>`).join("");
+    <h2>${s.code}</h2><p>${esc(s.title)}</p><div class="card-meta">${s.count} questions · ${esc(s.cert)}${hasSaved(s.code)?`<br><b class="going">Quiz in progress</b>`:""}</div></button>`).join("");
   return `<div class="header"><div class="logo">✓</div><div><h1>Cert Quiz</h1><span>Pick the exam you're preparing for. You can switch any time.</span></div>
     <div class="head-tools">${updBtn()}${themeBtn()}</div></div>
     ${cards?`<div class="lib">${cards}</div>`:`<div class="warn-box">No question banks are installed yet. Open <b>Updates</b> and pick your subjects.</div>`}
@@ -273,7 +277,7 @@ function renderHome(){
       <span class="panel-count">Drawing from <b>${n}</b> question${n===1?"":"s"}</span></div>
     <div class="seg">${[{key:"all",label:"Everything",note:"All questions in this subject"},...BANK.sources].map(x=>`<button class="seg-btn ${F.source===x.key?"on":""}" data-act="tsource" data-val="${x.key}">
       <span class="seg-lbl">${esc(x.label)} · ${poolWith({source:x.key}).length}</span><span class="seg-sub">${esc(x.note)}</span></button>`).join("")}</div></div>`;
-  return `<div class="header">${subjectSwitch()}<div class="head-tools">${updBtn()}${themeBtn()}</div></div>
+  return `<div class="header">${subjectSwitch()}<div class="head-tools">${homeBtn()}${updBtn()}${themeBtn()}</div></div>
 <div class="bank-strip">
   <div class="bank-chip"><b>${total}</b>questions</div>
   <div class="bank-chip accent"><b>${Q.filter(q=>q.verification&&q.verification!=="unverified").length}</b>checked on Microsoft Learn</div>
@@ -444,7 +448,7 @@ function renderQuiz(){
   else nav=`<div class="navrow"><button class="btn" data-act="prev" ${S.idx===0?"disabled":""}>← Previous</button>
       ${S.fromResults?`<button class="btn btn-primary" data-act="results">↩ Back to results</button>`:""}
       ${last?`<button class="btn ${S.fromResults?"":"btn-primary"}" data-act="finish">Finish &amp; see results</button>`:`<button class="btn ${done&&!S.fromResults?"btn-primary":""}" data-act="next">Next →</button>`}</div>`;
-  return `<div class="navbar"><span class="nav-left"><button class="btn" data-act="home">← All modes</button>${subjectSwitch(true)}${themeBtn()}</span>
+  return `<div class="navbar"><span class="nav-left">${homeBtn()}<button class="btn" data-act="home">← All modes</button>${subjectSwitch(true)}${themeBtn()}</span>
       ${lookup?`<span class="jump-inline">${JUMP.err?`<span class="jump-err" style="font-size:12px">${esc(JUMP.err)}</span>`:""}
         <input class="jump-in" data-jump="1" type="text" inputmode="numeric" autocomplete="off" placeholder="Q#" value="${esc(JUMP.val)}" aria-label="Jump to question number"><button class="btn" data-act="jump">Go</button></span>`:""}
       ${endless?`<button class="btn btn-danger" data-act="endsession">End session</button>`:""}</div>
@@ -465,7 +469,7 @@ function renderResults(){
     return `<div class="review-item ${!d?"rs":ok?"rc":"rw"}" role="button" tabindex="0" data-act="goto" data-i="${i}"><span style="flex:0 0 20px">${!d?"○":ok?"✓":"✗"}</span>
       <span><b>Q${q.number}</b> · ${esc(tsub(q))}<br><span style="color:var(--dim);font-size:13px">${esc(q.stem.replace(/!\[[^\]]*\]\([^)]*\)|[*`#|]/g," ").replace(/\s+/g," ").trim().slice(0,110))}…</span></span></div>`;}).join("");
   const doms=TAXO.filter(d=>byDom[d.k]);
-  return `<div class="navbar"><span class="nav-left"><button class="btn" data-act="home">← All modes</button>${subjectSwitch(true)}${themeBtn()}</span><button class="btn" data-act="retry">Try another set</button></div>
+  return `<div class="navbar"><span class="nav-left">${homeBtn()}<button class="btn" data-act="home">← All modes</button>${subjectSwitch(true)}${themeBtn()}</span><button class="btn" data-act="retry">Try another set</button></div>
     <div class="score-hero"><div class="score-pct" style="color:${pass?"var(--ok)":"var(--bad)"}">${pct}%</div><div class="score-sub">${c} of ${total} correct · ${pass?"at or above":"below"} the ${mark}% mark</div></div>
     ${doms.length>1?`<div class="panel"><div class="panel-head"><span class="panel-title">By exam area</span></div>${doms.map(d=>{const [g,t]=byDom[d.k];
       return `<div class="progress-wrap" style="margin-top:8px"><span>${esc(d.k)}</span><span>${g} / ${t}</span></div><div class="progress-bar" style="margin-bottom:4px"><div class="progress-fill" style="width:${g/t*100}%"></div></div>`;}).join("")}</div>`:""}
@@ -473,7 +477,7 @@ function renderResults(){
 }
 function renderEndlessResults(){
   const acc=S.tot?Math.round(S.corr/S.tot*100):0,st=(v,l,c)=>`<div class="estat"><div class="estat-val ${c||""}">${v}</div><div class="estat-lbl">${l}</div></div>`;
-  return `<div class="navbar"><span class="nav-left"><button class="btn" data-act="home">← All modes</button>${subjectSwitch(true)}${themeBtn()}</span><button class="btn btn-primary" data-act="start" data-mode="end">Go again</button></div>
+  return `<div class="navbar"><span class="nav-left">${homeBtn()}<button class="btn" data-act="home">← All modes</button>${subjectSwitch(true)}${themeBtn()}</span><button class="btn btn-primary" data-act="start" data-mode="end">Go again</button></div>
     <div class="score-hero"><div class="score-pct" style="color:var(--accent2)">${S.corr}<span style="font-size:24px;color:var(--dim)">/${S.tot}</span></div><div class="score-sub">${acc}% accuracy · best streak ${S.best}</div></div>
     <div class="estats">${st(S.tot,"Answered")}${st(S.corr,"Correct","v-ok")}${st(S.best,"Best streak","v-streak")}${st(S.round,"Rounds","v-best")}</div>`;
 }
@@ -547,7 +551,8 @@ function onAct(e){
   switch(act){
     case "theme":setTheme(curTheme()==="light"?"dark":"light");return render(true);
     case "menu":MENU=!MENU;return render(true);
-    case "subject":return el.dataset.code===CODE&&BANK?(MENU=false,render(true)):openSubject(el.dataset.code);
+    case "library":LIB=true;MENU=false;PICK=null;return render();
+    case "subject":return el.dataset.code===CODE&&BANK?(MENU=LIB=false,render(true)):openSubject(el.dataset.code);
     case "updates":return openUpdates();
     case "close":DLG=null;return render(true);
     case "upcheck":return openUpdates();

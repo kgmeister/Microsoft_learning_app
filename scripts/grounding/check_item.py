@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""check_item.py ID [ID ...] | --all    Checks work/out/<ID>.md against BRIEF.md. ERR must be fixed; WARN is judgement."""
+"""check_item.py [--full] ID [ID ...] | --all    Checks work/out/<ID>.md against BRIEF.md. ERR must be fixed; WARN is judgement.
+--full: the file must have the full lesson. Without it, a file is checked as whatever it is (always full for FULL subjects)."""
 import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -26,7 +27,7 @@ def load():
 def check(q, b, it):
     E, W = [], []
     m, t = it["meta"], q["type"]
-    full = b["code"] in FULL
+    full = b["code"] in FULL or "--full" in sys.argv or bool(it.get("walkthrough") or it.get("exam"))
     bad = set(m) - {"verification", "confidence", "topic_group", "topic", "key", "retired", "note", "duplicate_of"}
     if bad: E.append(f"unknown header lines {bad}")
     ver = m.get("verification")
@@ -73,9 +74,9 @@ def check(q, b, it):
     for v, lead in (("dual-accepted", "⚖️ **Two answers accepted.**"), ("disputed", "⚖️ **Where the sources disagree.**"), ("corrected", "✏️ **Corrected.**")):
         if ver == v and lead not in ans: E.append(f"answer needs the paragraph '{lead}'")
     if not full:
-        if walk or tech: E.append("CONCISE batch: no walkthrough or exam section")
         if "**Fast rule.**" not in ans: E.append("answer must end with a **Fast rule.** line")
     else:
+        if "**Fast rule.**" in ans: E.append("the Fast rule belongs in the exam section now, not in the answer")
         h = re.findall(r"^#### (.+)$", walk, re.M)
         if len(h) != 5 or not re.match(r"What .+, in plain English$", h[0]) or h[1:] != H4: E.append(f"walkthrough needs the five #### sections, got {h}")
         else:
@@ -121,7 +122,7 @@ def check(q, b, it):
     return E, W
 
 if __name__ == "__main__":
-    Q = load(); ids = sys.argv[1:]
+    Q = load(); ids = [a for a in sys.argv[1:] if a != "--full"]
     if ids == ["--all"]: ids = sorted(p.stem for p in OUT.glob("*.md"))
     ne = nw = 0
     for i in ids:

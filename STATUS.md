@@ -7,17 +7,19 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
 - **Question banks**: six subjects, one JSON each, repeats removed, case studies and pictures attached.
 - **Microsoft Learn check**: finished.
+- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): AZ-305 has them. The other subjects
+  get them one by one, AZ-104 first. Until then a question shows its concise explanation.
 
 <!-- progress -->
-| Subject | Questions | Checked | Left | Both accepted | Disputed | Corrected |
+| Subject | Questions | Checked | Full lessons | Both accepted | Disputed | Corrected |
 |---|---|---|---|---|---|---|
 | AB-100 | 170 | 170 | 0 | 4 | 5 | 0 |
 | AI-103 | 223 | 223 | 0 | 1 | 2 | 0 |
 | AI-200 | 60 | 60 | 0 | 1 | 1 | 0 |
 | AZ-104 | 590 | 590 | 0 | 3 | 3 | 0 |
-| AZ-305 | 340 | 340 | 0 | 9 | 9 | 0 |
+| AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
 | GH-600 | 58 | 58 | 0 | 0 | 0 | 0 |
-| **Total** | **1441** | **1441** | **0** | 18 | 20 | 0 |
+| **Total** | **1441** | **1441** | **340** | 18 | 20 | 0 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is 0: no answer of
@@ -25,9 +27,11 @@ your own that you hadn't confirmed turned out wrong.
 
 ## Next steps
 
-1. Push 1.00, then try the app on a real Windows PC and an Android phone.
-2. Read `OWNER-REVIEW.md` and decide on anything you see differently.
-3. Only when 1.00 works on every device: rename PL-400 to AB-400 and add it as version **1.10**.
+1. Full lessons for AZ-104, then AI-103, AB-100, AI-200 and GH-600 (steps in `HANDOVER.md`, "From concise to full
+   lessons"). The table above shows how far each one is.
+2. Try the app on a real Windows PC and an Android phone.
+3. Read `OWNER-REVIEW.md` and decide on anything you see differently.
+4. Only after all that: rename PL-400 to AB-400 and add it as version **1.10**.
 
 ## Tested, and not tested yet
 
