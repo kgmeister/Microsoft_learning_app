@@ -11451,12 +11451,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "The average CPU percentage is calculated",
+     "text": "The average CPU percentage is calculated _____ per day",
      "answer": "p1b"
     },
     {
      "id": "p2",
-     "text": "ASP1 must be",
+     "text": "ASP1 must be _____ to optimize CPU usage",
      "answer": "p2c"
     }
    ],
@@ -19017,7 +19017,7 @@
    "number": 445,
    "type": "yes-no",
    "source": "exambank",
-   "stem": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named **contoso.onmicrosoft.com**:\n\n![Scenario Image](assets/q425-39ad7ef4c6.png)\n\nUser1 creates a new Azure Active Directory tenant named **external.contoso.onmicrosoft.com**.\n\nYou need to create new user accounts in **external.contoso.onmicrosoft.com**.\n\nSolution: From the Microsoft Entra admin center, you use the **Bulk create user** operation.\n\nDoes this meet the goal?",
+   "stem": "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in the tenant for each of the 500 external users.\n\nSolution: From the Microsoft Entra admin center, you use the **Bulk create user** operation.\n\nDoes this meet the goal?",
    "choices": [
     {
      "id": "c1",
@@ -19044,7 +19044,7 @@
    "number": 446,
    "type": "yes-no",
    "source": "exambank",
-   "stem": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named **contoso.onmicrosoft.com**:\n\n![Scenario Image](assets/q425-39ad7ef4c6.png)\n\nUser1 creates a new Azure Active Directory tenant named **external.contoso.onmicrosoft.com**.\n\nYou need to create new user accounts in **external.contoso.onmicrosoft.com**.\n\nSolution: From the Microsoft Entra admin center, you use the **Bulk invite users** operation.\n\nDoes this meet the goal?",
+   "stem": "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in the tenant for each of the 500 external users.\n\nSolution: From the Microsoft Entra admin center, you use the **Bulk invite users** operation.\n\nDoes this meet the goal?",
    "choices": [
     {
      "id": "c1",
@@ -19071,7 +19071,7 @@
    "number": 447,
    "type": "yes-no",
    "source": "exambank",
-   "stem": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named **contoso.onmicrosoft.com**:\n\n![Scenario Image](assets/q425-39ad7ef4c6.png)\n\nUser1 creates a new Azure Active Directory tenant named **external.contoso.onmicrosoft.com**.\n\nYou need to create new user accounts in **external.contoso.onmicrosoft.com**.\n\nSolution: You create a PowerShell script that runs the `New-MgUser` cmdlet for each external user.\n\nDoes this satisfy the goal?",
+   "stem": "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in the tenant for each of the 500 external users.\n\nSolution: You create a PowerShell script that runs the `New-MgUser` cmdlet for each external user.\n\nDoes this satisfy the goal?",
    "choices": [
     {
      "id": "c1",
@@ -19098,7 +19098,7 @@
    "number": 448,
    "type": "yes-no",
    "source": "exambank",
-   "stem": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named **contoso.onmicrosoft.com**:\n\n![Scenario Image](assets/q425-39ad7ef4c6.png)\n\nUser1 creates a new Azure Active Directory tenant named **external.contoso.onmicrosoft.com**.\n\nYou need to create new user accounts in **external.contoso.onmicrosoft.com**.\n\nSolution: You create a PowerShell script that runs the `New-MgInvitation` cmdlet for each external user.\n\nDoes this satisfy the goal?",
+   "stem": "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in the tenant for each of the 500 external users.\n\nSolution: You create a PowerShell script that runs the `New-MgInvitation` cmdlet for each external user.\n\nDoes this satisfy the goal?",
    "choices": [
     {
      "id": "c1",
@@ -21866,12 +21866,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "User1 can",
+     "text": "User1 can _____ LB1.",
      "answer": "p1c"
     },
     {
      "id": "p2",
-     "text": "User1 can",
+     "text": "User1 can _____ the resource group.",
      "answer": "p2a"
     }
    ],
@@ -21889,7 +21889,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
-   "stem": "You need to create an Azure Storage account that meets the following requirements:\n\n- Minimizes costs\n- Supports hot, cool, and archive blob tiers\n- Provides fault tolerance if a disaster affects the Azure region where the account resides\n\nHow should you complete the command?",
+   "stem": "You need to create an Azure Storage account that meets the following requirements:\n\n- Minimizes costs\n- Supports hot, cool, and archive blob tiers\n- Provides fault tolerance if a disaster affects the Azure region where the account resides\n\nHow should you complete the command?\n\n```\naz storage account create -g RG1 -n storageaccount1\n\n--kind [blank 1] --sku [blank 2]\n```",
    "choices": [
     {
      "id": "p1a",
@@ -21930,12 +21930,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "--kind _____ --sku _____",
+     "text": "Blank 1",
      "answer": "p1c"
     },
     {
      "id": "p2",
-     "text": "--kind _____ --sku _____",
+     "text": "Blank 2",
      "answer": "p2a"
     }
    ],

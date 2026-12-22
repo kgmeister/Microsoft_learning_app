@@ -44,16 +44,9 @@
     "ALM process",
     "Responsible AI, security, governance, and compliance"
    ]
-  },
-  {
-   "name": "Not checked yet",
-   "weight": "",
-   "topics": [
-    "Not checked yet"
-   ]
   }
  ],
- "version": 1,
+ "version": 2,
  "updated": "2026-12-23",
  "sources": [
   {
@@ -567,25 +560,25 @@
      "id": "c1",
      "text": "Build a custom Azure OpenAI model to handle regulatory questions separately and bypass the governance review",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Skipping governance is the flaw here, whichever model answers the question.</b> A separate Azure OpenAI model still gives regulatory answers that nobody has risk-assessed. The option even says it will <i>bypass the governance review</i>, so it moves the exposure to a new place and removes the one check that would catch it."
     },
     {
      "id": "c2",
      "text": "Enable general knowledge immediately — the productivity gains outweigh the risk",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong order: productivity can't outweigh a risk that nobody has measured yet.</b> General knowledge means the model answers from its broad training instead of your approved content. Learn warns that this makes incorrect answers more likely, which is a serious problem for <i>general regulatory finance questions</i>."
     },
     {
      "id": "c3",
      "text": "Delay general knowledge enablement until risks are formally assessed and mitigated; keep the agent restricted to validated internal knowledge in the interim",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: assess and reduce the risk first, and keep the agent on trusted content until that's done.</b> Learn treats a thorough risk assessment as a required part of AI governance. The collections summary doesn't suffer in the meantime, because it works from data already held in Finance."
     },
     {
      "id": "c4",
      "text": "Enable general knowledge in production and configure a compliance review process post-deployment",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Too late: a review after go-live only finds bad answers once people have used them.</b> Monitoring in production is good practice, and it follows the risk assessment. Learn asks you to think through and test general knowledge before you publish it, and the stem says that groundwork is still missing."
     }
    ],
    "correct_count": 1,
@@ -593,11 +586,25 @@
    "origin": [
     "MS Level Up Q10"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Hold back general knowledge until the risks are assessed and mitigated, and keep the agent on validated internal knowledge meanwhile.** General knowledge lets the model answer from its training, which raises the chance of a wrong regulatory answer. The stem says no one has completed the risk assessment, so the switch stays off for now.\n\nThe CFO still gets the collections summaries, since those draw on Finance data. The regulatory question feature simply waits its turn.\n\n**Fast rule.** Regulated environment plus no risk assessment means restrict first and enable later. Reject \"turn it on now, review afterwards\".",
+   "sources": [
+    {
+     "title": "Add knowledge to generative help and guidance with Copilot",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help"
+    },
+    {
+     "title": "Guidance to set up your organization's AI governance process",
+     "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/govern"
+    },
+    {
+     "title": "Collections coordinator summary",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary"
+    }
+   ]
   },
   {
    "id": "AB100-011",
@@ -610,25 +617,25 @@
      "id": "c1",
      "text": "NLU Boost with generative answers — to answer questions from internal SharePoint knowledge",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Breaks the rule: generative answers write new text each time.</b> The agency requires <i>no generative behavior</i>, and this feature has AI compose a reply from your documents. Even with trusted internal sources, the wording can vary, which is hard to defend in an audit."
     },
     {
      "id": "c2",
      "text": "Standard NLU — for strict intent matching with deterministic, non-generative responses",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: standard NLU matches the question to a topic and gives the reply you wrote.</b> NLU (natural language understanding) works out what the user wants from example phrases. Learn describes the classic options as offering <q>full, repeatable control over your agent's conversations</q>, which suits <i>predictable, structured patterns</i>."
     },
     {
      "id": "c3",
      "text": "Generative AI orchestration — to handle open-ended user queries dynamically",
      "correct": false,
-     "exp": ""
+     "exp": "<b>The opposite of the requirement: here AI decides how the conversation goes.</b> Generative orchestration picks topics, tools and knowledge at runtime. It's the default and great for open-ended questions. This agency has fixed questions and needs <i>deterministic responses</i>, meaning the same input always gets the same answer."
     },
     {
      "id": "c4",
      "text": "Azure CLU — to support multilingual intent recognition across varied phrasing",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Possible but not the best answer: it adds an Azure model that nobody asked for.</b> CLU (conversational language understanding) is also a classic option. It needs an Azure subscription and a model that you maintain and keep in sync with the agent. The stem mentions no existing model and no language problem."
     }
    ],
    "correct_count": 1,
@@ -636,11 +643,17 @@
    "origin": [
     "MS Level Up Q11"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Standard NLU, for strict intent matching with deterministic, non-generative responses.** Learn points to the classic orchestration options when you want a more deterministic agent. Standard NLU is the simplest of them: a few example phrases per topic, and replies that you wrote yourself.\n\n**Fast rule.** Deterministic, audited or scripted means classic NLU. Open-ended means generative. Choose Azure CLU only when the stem gives you an Azure model to reuse.",
+   "sources": [
+    {
+     "title": "Natural language understanding (NLU) overview",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-overview"
+    }
+   ]
   },
   {
    "id": "AB100-012",
@@ -763,25 +776,25 @@
      "id": "c1",
      "text": "Enable the connector in the dev environment only until legal review is complete",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Sounds careful, but the vendor could still receive your data before anyone has read its terms.</b> A development environment limits who uses the connector. It doesn't change what the outside company may do with the prompts and data you send. The connector is already <i>built and tested</i>, so there's little to gain."
     },
     {
      "id": "c2",
      "text": "Delay deployment until legal and compliance review of the external data source is completed",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: the review has to come first, because it decides whether you may use the vendor at all.</b> Learn's planning guidance tells teams to review privacy notices, terms of use and third-party providers, plus any data sent to external services. Here <i>the legal team has not reviewed</i> any of it, so the launch waits."
     },
     {
      "id": "c3",
      "text": "Deploy the connector immediately and schedule the legal review for post-launch",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong order: once data has gone to the vendor, a later review can't bring it back.</b> If the lawyers then object to how the vendor stores or reuses data, the company has already accepted that risk. A <i>same-week launch</i> is a business wish, and it doesn't outrank a compliance check."
     },
     {
      "id": "c4",
      "text": "Certify the connector organization-wide to streamline the compliance review process",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Backward: approving it for everyone spreads the risk before the check is done.</b> Certification should be the result of a review. Making the connector available <i>organization-wide</i> would send more data to an unreviewed company, and it gives the legal team nothing it needs."
     }
    ],
    "correct_count": 1,
@@ -789,11 +802,17 @@
    "origin": [
     "MS Level Up Q14"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Delay deployment until legal and compliance review of the external data source is completed.** The connector works, but nobody has checked what the vendor may do with your data. Learn puts privacy notices, terms of use and third-party providers on the list to review while you plan, well before release.\n\n📘 **How sure we are.** Learn says what to review during planning. It doesn't spell out \"stop the launch\", so that step is our inference, and a safe one.\n\n**Fast rule.** An unreviewed third party plus a rushed launch means wait for the review. Working code isn't the same as approved code.",
+   "sources": [
+    {
+     "title": "Plan data, privacy, and security",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/data-privacy-security"
+    }
+   ]
   },
   {
    "id": "AB100-015",
@@ -806,25 +825,25 @@
      "id": "c1",
      "text": "Assign a unique cloud identity per agent per environment — DEV, PRE-PROD, and PROD — recording ownership, version, and lifecycle metadata for each",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: separate identities keep a problem in one environment from reaching the others.</b> An agent's identity is the account it signs in with. Learn advises distinct identities for separately managed agents, and separate blueprints or credentials for dev, test and production. Recording the owner and purpose keeps each one accountable, which matters for <i>sensitive HR compensation data</i>."
     },
     {
      "id": "c2",
      "text": "Accept the shared identity model and apply environment-specific DLP policies to compensate for the risk",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Doesn't fix the cause: data policies limit where data flows, and the shared account remains.</b> DLP (data loss prevention) rules are worth having. But if someone steals the shared identity in DEV, they hold the same identity that works in PROD. The logs also can't show which environment's agent acted."
     },
     {
      "id": "c3",
      "text": "Use a shared identity but restrict its permissions to read-only in non-production environments",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Half a fix: read-only access still exposes the data that needs protecting.</b> With salaries and bonuses, reading is the harm. One identity across environments also means one stolen credential opens them all, and you still can't trace an action to a single agent and environment."
     },
     {
      "id": "c4",
      "text": "Allow the shared identity between DEV and TEST only, with a separate identity for PROD",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Closer, but DEV and TEST still share one identity.</b> Protecting PROD is the right instinct. A leak in DEV would still reach TEST, which may hold realistic HR data, and the two would look the same in the logs. Learn's advice covers all three environments, so finish the job."
     }
    ],
    "correct_count": 1,
@@ -832,11 +851,21 @@
    "origin": [
     "MS Level Up Q15"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Assign a unique cloud identity per agent per environment, and record ownership, version, and lifecycle metadata for each.** Separate identities contain a breach and make every action traceable. The savings from sharing are small next to the risk of exposing pay data.\n\n📘 **How sure we are.** Learn backs separation by environment, a named owner and descriptive metadata. It also accepts separate credentials per environment as a way to do it, and we didn't find version listed as required metadata.\n\n**Fast rule.** One agent, one environment, one identity. Reject any option that shares an identity to save effort.",
+   "sources": [
+    {
+     "title": "Best practices for Microsoft Entra Agent ID",
+     "url": "https://learn.microsoft.com/en-us/entra/agent-id/best-practices-agent-id"
+    },
+    {
+     "title": "Secure agents: Identity, access, and data protection",
+     "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/secure-agents"
+    }
+   ]
   },
   {
    "id": "AB100-016",
@@ -1173,25 +1202,25 @@
      "id": "c1",
      "text": "Export the managed solution package and push it to PROD via Azure DevOps with monitoring alerts enabled",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Right packaging, wrong moment: a managed solution is how you ship, and it doesn't replace the missing stage.</b> A managed solution is a locked package for moving work between environments. Azure DevOps can automate the move, and alerts tell you about trouble afterward. The business still hasn't accepted the agent, and customers would meet the problems first."
     },
     {
      "id": "c2",
      "text": "Re-run regression tests in the DEV environment using production data to save time",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong place and risky data: DEV isn't a stand-in for a production-like stage.</b> The agent has already <i>passed DEV and TEST validation</i>, so repeating it there adds little. Copying real customer cases into a development environment also creates a privacy problem that you didn't have before."
     },
     {
      "id": "c3",
      "text": "Stage the agent in PRE-PROD for final business acceptance, performance, safety, and compliance validation before deploying to PROD",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: the skipped stage is where you prove the agent is ready for real customers.</b> PRE-PROD is a staging copy that behaves like production. Learn's testing guidance says to <q>Always validate in a staging environment before go-live.</q> Business users, performance, safety and compliance checks all belong there."
     },
     {
      "id": "c4",
      "text": "Deploy to PROD immediately and use post-deployment telemetry to catch issues",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Backward: telemetry finds problems after customers have already hit them.</b> Telemetry is the usage and error data that a live system sends back. You'll want it after launch. It can't undo a wrong case summary that a representative has already acted on."
     }
    ],
    "correct_count": 1,
@@ -1199,11 +1228,17 @@
    "origin": [
     "MS Level Up Q21"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "ALM process",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Stage the agent in PRE-PROD for final business acceptance, performance, safety, and compliance validation before deploying to PROD.** Learn's guidance is to validate in staging before go-live, every time. A launch deadline doesn't change that, and the stem tells you that this stage was skipped.\n\n**Fast rule.** When a stem says a test stage was skipped, the first step is to go back and do it. Monitoring comes after release.",
+   "sources": [
+    {
+     "title": "Design a testing strategy for your agents",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/sec-gov-phase4"
+    }
+   ]
   },
   {
    "id": "AB100-022",
@@ -1291,13 +1326,13 @@
      "id": "c1",
      "text": "True",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Overstates Key Vault: it protects a secret well, but the secret still exists.</b> A service principal is an app's sign-in identity, and its credential has to be stored, rotated and kept from leaking. Learn keeps Key Vault for cases where managed identity isn't supported. That makes it a fallback, and the two aren't equivalent."
     },
     {
      "id": "c2",
      "text": "False",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: false, because a managed identity leaves no credential for anyone to store or steal.</b> Azure looks after the identity, and your team never sees the secret behind it. For agents running in Azure, Learn puts managed identity first. The multi-cloud argument has its own answer: workload identity federation lets outside workloads sign in without stored secrets."
     }
    ],
    "correct_count": 1,
@@ -1305,11 +1340,25 @@
    "origin": [
     "MS Level Up Q23"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**False.** Key Vault stores a secret safely, while a managed identity removes the need for one. For agent-to-Azure sign-in, Learn recommends managed identities wherever they're supported and leaves Key Vault for the secrets you can't eliminate.\n\nMulti-cloud flexibility doesn't rescue the claim. Workloads outside Azure can use workload identity federation, which gives them access to Microsoft Entra protected resources with no secret to manage.\n\n**Fast rule.** Best is no secret (managed identity). Next is a federated identity. Key Vault with rotation is for what's left.",
+   "sources": [
+    {
+     "title": "Safe Secrets Standard",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/safe-secrets-standard"
+    },
+    {
+     "title": "What is managed identities for Azure resources?",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+    },
+    {
+     "title": "What are workload identities?",
+     "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview"
+    }
+   ]
   },
   {
    "id": "AB100-024",
@@ -1518,25 +1567,25 @@
      "id": "c1",
      "text": "Encrypt the configuration files using AES-256 and restrict file access to production admins only",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Protects the file and keeps the problem: the secret is still embedded in the configuration.</b> Encryption means somebody now has to manage a decryption key as well. Rotation still means editing and redeploying files. Learn says to treat embedded secrets as already compromised and to replace them."
     },
     {
      "id": "c2",
      "text": "Rotate the embedded credentials every 30 days using an automated Key Vault script",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Shortens the exposure without ending it: the credentials stay embedded between rotations.</b> A leaked secret could work for up to 30 days. Each rotation also has to reach every configuration file, or the agent stops working. Learn keeps automated rotation for places where identity-based sign-in isn't available."
     },
     {
      "id": "c3",
      "text": "Replace embedded secrets with managed identities for agent-to-Azure authentication to remove secrets entirely and simplify rotation",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: with a managed identity there's no secret to embed, leak or rotate.</b> Azure gives the agent its own identity and handles the credential behind it. The agent then signs in to any service that accepts Microsoft Entra authentication. That answers both of the architect's worries, <i>credential rotation cycles and secret exposure risk</i>."
     },
     {
      "id": "c4",
      "text": "Store credentials in Azure Key Vault and reference them dynamically from the agent configuration",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Possible but not the best answer: it's safer than config files, but the secret still exists.</b> Key Vault gives you a protected store with access control and automatic rotation. Learn recommends it for the secrets you can't remove. These are <i>Azure-hosted backend services</i>, so managed identity should come first."
     }
    ],
    "correct_count": 1,
@@ -1544,11 +1593,21 @@
    "origin": [
     "MS Level Up Q28"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Replace the embedded secrets with managed identities.** The architect has two concerns, rotation and exposure, and both disappear when there's no secret for the team to hold. Encrypting the files, rotating faster or moving to Key Vault all leave a credential that someone has to protect.\n\nKey Vault is the strongest runner-up. Use it when a target service doesn't support managed identity or Microsoft Entra sign-in.\n\n**Fast rule.** Azure workload calling an Azure service means managed identity. Choose Key Vault only when a secret can't be avoided.",
+   "sources": [
+    {
+     "title": "Safe Secrets Standard",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/safe-secrets-standard"
+    },
+    {
+     "title": "What is managed identities for Azure resources?",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+    }
+   ]
   },
   {
    "id": "AB100-029",
@@ -1912,25 +1971,25 @@
      "id": "c1",
      "text": "Propagate the attorney's permissions when the agent acts on their behalf; use a narrowly scoped service role when the agent acts as itself for background batch processing",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: each mode uses the authority that matches who is really asking.</b> When an attorney asks, the agent should reach only the files that attorney may open. At night there's no user, so the agent signs in as itself with a small role. Learn says an agent <q>can use different access patterns for different tasks.</q>"
     },
     {
      "id": "c2",
      "text": "Use a single managed identity scoped to the highest-permission level so both modes always succeed",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Too much power: a managed identity is a good tool, and the highest permission level ruins it.</b> A managed identity is an account that Azure looks after, so there's no password to store. Giving it top access means an attorney could reach, through the agent, cases that they aren't allowed to see."
     },
     {
      "id": "c3",
      "text": "Use OAuth client credentials for all modes to standardize authentication across both scenarios",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Right for the night job only: client credentials sign the agent in as itself.</b> OAuth is the standard for granting apps access, and this flow has no user in it. Learn recommends it for autonomous work. During <i>active sessions</i> it would drop the attorney's own limits."
     },
     {
      "id": "c4",
      "text": "Use a single elevated service account with full permissions to cover both operating modes",
      "correct": false,
-     "exp": ""
+     "exp": "<b>The proposal to reject: one powerful account for everything.</b> It ignores the attorney's own permissions and gives the overnight job far more than it needs. If it's stolen, every case file is open. The logs would also show the same account for every action, so you couldn't tell who asked."
     }
    ],
    "correct_count": 1,
@@ -1938,11 +1997,25 @@
    "origin": [
     "MS Level Up Q35"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Propagate the attorney's permissions when the agent acts on their behalf, and use a narrowly scoped service role when it acts as itself.** Learn treats these as two access patterns that one agent can use for different tasks. Delegated access stays inside what the signed-in person may do. The agent's own identity covers scheduled work, with only the permissions that work needs.\n\n**Fast rule.** User present: use the user's permissions. No user: use the agent's own small role. Never one big account for both.",
+   "sources": [
+    {
+     "title": "Does an agent act as itself, or on a person's behalf?",
+     "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/guidance/agent-authority"
+    },
+    {
+     "title": "Best practices for Microsoft Entra Agent ID",
+     "url": "https://learn.microsoft.com/en-us/entra/agent-id/best-practices-agent-id"
+    },
+    {
+     "title": "Secure agents: Identity, access, and data protection",
+     "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/secure-agents"
+    }
+   ]
   },
   {
    "id": "AB100-036",
@@ -2187,25 +2260,25 @@
      "id": "c1",
      "text": "Enable general knowledge to improve natural language flexibility for auditors",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Conflicts with the mandate: general knowledge lets answers come from outside your controlled content.</b> The model fills gaps from its training data, and Learn says that raises the risk of incorrect answers. The CISO wants responses to <i>derive exclusively from validated, internally controlled content</i>, so flexibility can't win here."
     },
     {
      "id": "c2",
      "text": "Restrict general knowledge and configure Copilot to use only validated internal knowledge sources",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: general knowledge stays off, and Copilot answers only from sources you've approved.</b> That is the one setup that satisfies the word <i>exclusively</i>. For the in-app help Copilot in finance and operations apps, Learn says general knowledge is off by default, so the architect keeps it that way and adds vetted knowledge sources."
     },
     {
      "id": "c3",
      "text": "Escalate to the business sponsor to obtain executive approval before enabling LLM-based knowledge",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong fix: a sponsor's signature doesn't change where the answers come from.</b> The sponsor already wants the feature, so this only collects a second yes. The compliance requirement belongs to the CISO, and an approval still leaves Copilot able to answer from unvalidated model knowledge."
     },
     {
      "id": "c4",
      "text": "Deploy Copilot in pilot mode with general knowledge enabled and monitor for compliance violations",
      "correct": false,
-     "exp": ""
+     "exp": "<b>A smaller breach is still a breach: the pilot would run with the forbidden source switched on.</b> Pilots are useful for testing a design that already meets the rules. Here, <i>monitor for compliance violations</i> means waiting for auditors to receive uncontrolled answers, which the mandate rules out from day one."
     }
    ],
    "correct_count": 1,
@@ -2213,11 +2286,21 @@
    "origin": [
     "MS Level Up Q40"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Restrict general knowledge and ground Copilot only in validated internal sources.** The CISO's rule says every answer must come from controlled content. General knowledge is the model's own training, so it can never meet that rule. Learn also ties it to a higher risk of incorrect content.\n\nAuditors can still ask questions in natural language. The setting changes where answers come from, and the way people ask stays the same.\n\n**Fast rule.** Words like \"exclusively\", \"only validated\" or \"internally controlled\" mean general knowledge off and approved sources on.",
+   "sources": [
+    {
+     "title": "Add knowledge to generative help and guidance with Copilot",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help"
+    },
+    {
+     "title": "Guidance to set up your organization's AI governance process",
+     "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/govern"
+    }
+   ]
   },
   {
    "id": "AB100-041",
@@ -2446,13 +2529,13 @@
      "id": "c1",
      "text": "True",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Tempting because neither environment holds customer data, but privacy isn't the only thing separation protects.</b> TEST exists to prove that a finished build deploys and works. If developers keep changing the same environment, a passing test tells you little about what will reach production. The saving costs you that proof."
     },
     {
      "id": "c2",
      "text": "False",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: false, because a shared environment removes the independent check before production.</b> ALM (application lifecycle management) moves a solution through controlled stages. Learn recommends at least one test environment kept apart from development and production. That's where you rehearse the deployment itself and validate the solution end to end."
     }
    ],
    "correct_count": 1,
@@ -2460,11 +2543,21 @@
    "origin": [
     "MS Level Up Q45"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "ALM process",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**False.** Combining DEV and TEST weakens ALM governance even when no customer data is involved. A separate test environment lets you check both the solution and its deployment before production. In a shared one, half-finished changes mix with the version under test, so the result can't be trusted.\n\nLearn accepts that very basic ALM can run on only development and production. It still recommends a separate test environment and calls testing before production a minimum for healthy ALM.\n\n**Fast rule.** Keep DEV, TEST and PROD separate. \"It's only non-production\" or \"it saves money\" doesn't justify merging them.",
+   "sources": [
+    {
+     "title": "Environment strategy for ALM",
+     "url": "https://learn.microsoft.com/en-us/power-platform/alm/environment-strategy-alm"
+    },
+    {
+     "title": "Implement a zoned governance strategy",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/project-design-production-environment-strategy"
+    }
+   ]
   },
   {
    "id": "AB100-046",
@@ -2527,13 +2620,13 @@
      "id": "c1",
      "text": "True",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Trusts the wrong thing: an honest employee can still hand the agent a poisoned document.</b> Signing in proves who the user is. It says nothing about the emails, files and web pages the agent reads for them. Hidden instructions in that content can steer the agent while the user has done nothing wrong."
     },
     {
      "id": "c2",
      "text": "False",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: false, because the attack can travel in content as well as in a user's prompt.</b> This is indirect prompt injection. Learn describes a company chatbot picking up hidden instructions while reading an internal knowledge base. Internal agents often reach sensitive systems, so input and output filtering still belongs in the design."
     }
    ],
    "correct_count": 1,
@@ -2541,11 +2634,25 @@
    "origin": [
     "MS Level Up Q47"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**False.** Internal agents need prompt injection controls too. The attacker doesn't have to be a user: a planted instruction in an email or shared document is enough when the agent reads it. Learn's rule is to treat every prompt, document and tool result as untrusted input.\n\nSign-in and corporate policy control who can use the agent. Filtering controls what the agent is told to do, so you need both.\n\n**Fast rule.** Any claim that internal or authenticated users make AI safety controls unnecessary is false. Ask what content the agent reads.",
+   "sources": [
+    {
+     "title": "2. Prompt Injection (Direct / Indirect)",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/prompt-injection"
+    },
+    {
+     "title": "4. Input, Context, and Retrieval Hygiene",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-defense-capabilities/input-context-retrieval-hygiene"
+    },
+    {
+     "title": "Defend against indirect prompt injection attacks",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection"
+    }
+   ]
   },
   {
    "id": "AB100-048",
@@ -2709,25 +2816,25 @@
      "id": "c1",
      "text": "Disable PDF upload support entirely to eliminate the attack vector",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Blunt: it closes one door and takes away a feature customers need.</b> The bank lets people attach PDFs to their service requests for a reason. Hidden instructions can also arrive through emails, web pages and other files. Without filtering, the agent stays just as easy to steer through the next channel."
     },
     {
      "id": "c2",
      "text": "Enable daily manual review of all uploaded files by a security analyst",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Too slow and too leaky: attacks land in seconds, and a daily review looks afterwards.</b> The agent would already have returned the <i>restricted account information</i>. The instructions are also hidden, so an analyst could open the PDF and see nothing odd. People are best used to approve risky actions."
     },
     {
      "id": "c3",
      "text": "Add CAPTCHA verification to the upload form to ensure only human users can submit files",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Checks the wrong thing: CAPTCHA tests who is uploading, and the danger is inside the file.</b> A human attacker passes it with ease. The stem's attackers <i>embedded hidden override instructions</i> in the document, and those reach the agent whoever clicks the upload button."
     },
     {
      "id": "c4",
      "text": "Strengthen input and output filtering — strip unsafe embedded content and HTML from inputs, limit accepted file types, apply safety filters on model outputs, and block code execution attempts",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: it treats every upload as untrusted and checks what goes in and what comes out.</b> This attack is indirect prompt injection, where commands hide in content the AI reads. Learn's defenses include removing hidden markup, detecting injected instructions, filtering responses and running tools in a sandbox. Several layers matter because any single one can miss."
     }
    ],
    "correct_count": 1,
@@ -2735,11 +2842,29 @@
    "origin": [
     "MS Level Up Q51"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Strengthen input and output filtering.** The attack works because the agent obeys text hidden in a PDF. Filtering the input removes or flags those instructions. Filtering the output catches restricted data that slips through, and blocking code execution limits the damage. PDF upload stays available to customers.\n\nIn Azure, Prompt Shields is the feature that looks for hidden instructions in documents. Pair it with least-privilege access so a fooled agent can't reach much.\n\n**Fast rule.** Hidden instructions in a file mean indirect prompt injection. Choose layered input and output filtering over bans, CAPTCHA or manual review.",
+   "sources": [
+    {
+     "title": "4. Input, Context, and Retrieval Hygiene",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-defense-capabilities/input-context-retrieval-hygiene"
+    },
+    {
+     "title": "Defend against indirect prompt injection attacks",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection"
+    },
+    {
+     "title": "Artificial Intelligence Security",
+     "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security"
+    },
+    {
+     "title": "2. Prompt Injection (Direct / Indirect)",
+     "url": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/prompt-injection"
+    }
+   ]
   },
   {
    "id": "AB100-052",
@@ -3519,7 +3644,7 @@
      "id": "c1",
      "text": "Azure AI Search",
      "correct": false,
-     "exp": "<b>Different job: a search service finds information, and this requirement is about writing to people.</b> The case study wants the sales team <i>to correspond with prospects more quickly and efficiently</i>. Better search results still leave the seller typing every message by hand, so the slow part of the work stays where it is."
+     "exp": "<b>Different job: Azure AI Search feeds your data to AI, and this requirement is about writing to people.</b> Agents use it to find content and ground their answers. The case study wants the sales team <i>to correspond with prospects more quickly and efficiently</i>. Better search results still leave the seller typing every message by hand, so the slow part of the work stays where it is."
     },
     {
      "id": "c2",
@@ -3537,7 +3662,7 @@
      "id": "c4",
      "text": "Deep Research in Microsoft Foundry Agent Service",
      "correct": false,
-     "exp": "<b>Wrong kind of tool: a research capability gathers findings, and the seller needs a message ready to send.</b> The requirement names Dynamics 365 Sales as the place where the work happens. A separate research tool in Foundry adds a step outside that app and still leaves the email unwritten."
+     "exp": "<b>Wrong kind of tool: Deep Research studies the public web and returns a cited report.</b> The seller needs a short message ready to send from Dynamics 365 Sales. A research tool in Foundry adds a step outside that app and still leaves the email unwritten. Learn also marks this tool as deprecated."
     }
    ],
    "correct_count": 1,
@@ -3558,6 +3683,14 @@
     {
      "title": "Use interactive voice response in your agents",
      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-overview"
+    },
+    {
+     "title": "What is Foundry IQ (Azure AI Search)?",
+     "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"
+    },
+    {
+     "title": "Deep Research tool (preview) (classic)",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/how-to/tools-classic/deep-research"
     }
    ]
   },
@@ -3700,25 +3833,25 @@
      "id": "c1",
      "text": "Chunk documents during indexing.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: chunking makes retrieval hand the model short, relevant passages in place of whole documents.</b> Chunking means cutting documents into small pieces when you build the search index. Learn recommends it to keep input under the model's token limit (tokens are the word fragments a model counts) without losing text to truncation. So usage drops and quality holds."
     },
     {
      "id": "c2",
      "text": "Reduce the number of knowledge sources used by the agent.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Cuts tokens the wrong way: fewer sources means facts go missing.</b> The agent <i>summarizes customer feedback and suggests products</i> from several places, so each source likely contributes something. Removing one shrinks the input, but the answers get thinner. That breaks <i>without reducing the quality of generated responses</i>."
     },
     {
      "id": "c3",
      "text": "Reconfigure the prompts to limit the amount of retrieved content from the knowledge sources.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Tempting, but it rations content and doesn't make it more precise.</b> A prompt that caps retrieved text saves tokens by leaving material out, and some of that may be what the answer needed. The documents in the index would still be oversized, so the cause of the heavy usage stays in place."
     },
     {
      "id": "c4",
      "text": "Lower the maximum token usage limit for the responses.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong end of the pipe: a lower response limit cuts the answer short.</b> This setting caps how much the model may write back. The likely bulk here is retrieved text going in from <i>multiple knowledge sources</i>. Users would get clipped summaries, which is the quality loss the stem forbids."
     }
    ],
    "correct_count": 1,
@@ -3726,11 +3859,17 @@
    "origin": [
     "Exam bank #8"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Analyze, monitor, and tune",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Chunk documents during indexing.** Small, focused passages replace oversized documents in the model's input, so the agent spends fewer tokens and still sees the relevant facts. The other three save tokens by dropping sources, content or answer length, and each of those risks quality.\n\n📘 **How sure we are.** Learn recommends chunking to stay inside token limits and avoid truncation. The page doesn't compare it with the other three options, so the ranking is our inference.\n\n**Fast rule.** Fewer tokens at the same quality means better retrieval: chunk the documents. Cutting sources, context or output length costs quality.",
+   "sources": [
+    {
+     "title": "Chunk large documents for RAG and vector search in Foundry IQ (Azure AI Search)",
+     "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents"
+    }
+   ]
   },
   {
    "id": "AB100-069",
@@ -4302,27 +4441,27 @@
     {
      "id": "c1",
      "text": "Drift",
-     "exp": ""
+     "exp": "<b>Not used: drift is change over time, and these tests check a solution before it goes live.</b> For AI models, Learn uses drift indicators to spot output quality slipping as data and patterns shift. Neither requirement mentions that."
     },
     {
      "id": "c2",
      "text": "Exploratory",
-     "exp": ""
+     "exp": "<b>Not used: exploratory testing means probing freely, and both requirements name something specific to verify.</b> Data exchange has expected results to check, and so do defined workflows. Planned test cases fit both better."
     },
     {
      "id": "c3",
      "text": "Integration",
-     "exp": ""
+     "exp": "<b>Fits Properly exchanges data between the Dynamics 365 apps: it tests how systems work together.</b> Learn's examples are data flows, interfaces and APIs. A deal won in Sales should reach Finance complete and correct."
     },
     {
      "id": "c4",
      "text": "Performance",
-     "exp": ""
+     "exp": "<b>Not used: performance testing measures how the solution copes with volume, peaks and growth.</b> The stem asks whether data and workflows are right, and it says nothing about speed or load. A fast system can still pass along wrong data."
     },
     {
      "id": "c5",
      "text": "User acceptance",
-     "exp": ""
+     "exp": "<b>Fits Aligns with defined user workflows and business processes: real users confirm it suits their work.</b> User acceptance testing (UAT) looks at the solution from the user's side. Business stakeholders then sign it off."
     }
    ],
    "prompts": [
@@ -4341,11 +4480,25 @@
    "origin": [
     "Exam bank #18"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Testing",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Integration testing for the data exchange, and user acceptance testing for the workflows.** One checks the connection between the apps, and the other checks the fit with how people work.\n\n- **Properly exchanges data between the Dynamics 365 apps**: integration, because it covers data flows and interfaces between systems.\n- **Aligns with defined user workflows and business processes**: user acceptance, because business users judge the solution against their real needs.\n\n**Fast rule.** Systems talking to each other means integration. Users and business fit means UAT. Load or speed means performance.",
+   "sources": [
+    {
+     "title": "Test your Dynamics 365 solution before deployment",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/testing-strategy"
+    },
+    {
+     "title": "Types of tests",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/testing-strategy-test-types"
+    },
+    {
+     "title": "Create validation criteria for custom AI models",
+     "url": "https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/3-create-validation-criteria-custom-ai-models"
+    }
+   ]
   },
   {
    "id": "AB100-079",
@@ -4644,37 +4797,37 @@
      "id": "p1a",
      "text": "In each app, test isolated tasks without using workflows.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: isolated tasks never cross from one app to the other.</b> They're useful as early component checks. The agent has to coordinate work <i>across both Dynamics 365 apps</i>, and that handoff would go untested."
     },
     {
      "id": "p1b",
      "text": "Run task-based scenarios that involve both apps.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits Test scenario: a real task that touches both apps exercises the whole chain.</b> Learn says to test the full business process and not just single modules. One run shows whether the agent understood the request and moved the data correctly."
     },
     {
      "id": "p1c",
      "text": "Test visual consistency across both apps.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: matching screens tell you nothing about how the agent behaves.</b> Visual consistency is a design check. The stem asks about coordinating tasks, exchanging data and giving relevant answers."
     },
     {
      "id": "p2a",
      "text": "Measure the initial prompt response time for each app.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: a quick first reply can still be wrong or leave the job unfinished.</b> Latency is a valid side measurement. Taken for each app separately, it says nothing about the work that spans both."
     },
     {
      "id": "p2b",
      "text": "Track the average click rate across both apps.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: clicks measure activity on a screen, and the goal is a finished task.</b> People working with an agent mostly type or speak. A high click rate could even mean they gave up and did it by hand."
     },
     {
      "id": "p2c",
      "text": "Track the successful completion of cross-app tasks.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits Metric: finishing the cross-app task proves that every step worked.</b> Microsoft's agent evaluators include task completion, which asks whether the user got a usable result that meets the request."
     }
    ],
    "prompts": [
@@ -4693,11 +4846,25 @@
    "origin": [
     "Exam bank #23"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Testing",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Run task-based scenarios that involve both apps, and track how many cross-app tasks finish successfully.** The scenario covers the whole route through Customer Service and Sales. The metric tells you whether the agent reached the end of it.\n\n- **Test scenario**: run task-based scenarios that involve both apps, because end-to-end testing follows the business process across app boundaries.\n- **Metric**: track the successful completion of cross-app tasks, because it measures the outcome the user asked for.\n\n**Fast rule.** \"End-to-end\" and \"across apps\" call for a cross-app scenario and an outcome metric. Skip clicks, visuals and single-app speed.",
+   "sources": [
+    {
+     "title": "Design end-to-end test scenarios for AI solutions using multiple Dynamics 365 apps",
+     "url": "https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/5-design-test-scenarios-ai-solutions-multiple-dynamics-365-apps"
+    },
+    {
+     "title": "Agent evaluators",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators?view=foundry-classic"
+    },
+    {
+     "title": "Test and evaluate AI workloads on Azure",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/test"
+    }
+   ]
   },
   {
    "id": "AB100-084",
@@ -4785,37 +4952,37 @@
      "id": "p1a",
      "text": "Must be uploaded to the agent",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits Custom knowledge sources: uploading files is how you add your own content to this agent.</b> Learn describes adding PDF, RTF or Word files in Copilot Studio. The help agent can then answer from documents you've checked as well as Microsoft's product documentation."
     },
     {
      "id": "p1b",
      "text": "Must be excluded from the agent",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: leaving out your own content removes the trusted material you want answers built on.</b> Vetted company documents help keep responses accurate. With none added, the agent knows only the published product documentation."
     },
     {
      "id": "p1c",
      "text": "Are not supported",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: custom knowledge is a documented feature of this agent.</b> Files go straight in, and sources such as SharePoint work through a topic you add yourself. Dataverse virtual entities from these apps are the exception Learn calls unsupported."
     },
     {
      "id": "p2a",
      "text": "Must be enabled for the agent",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: turning it on raises the risk the stem wants to minimize.</b> General knowledge is whatever the model learned in training. Learn says it can make answers richer, and also more likely to contain incorrect content."
     },
     {
      "id": "p2b",
      "text": "Must be disabled for the agent",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits AI general knowledge: with it off, the agent sticks to the knowledge you gave it.</b> That directly serves <i>minimizing the likelihood of inaccurate responses</i>. It's also the default, so you leave the setting alone."
     },
     {
      "id": "p2c",
      "text": "Is not supported",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: the setting exists, and an admin can switch it on in Copilot Studio.</b> It's disabled by default, which is easy to confuse with unsupported. Learn asks you to test it carefully before you publish."
     }
    ],
    "prompts": [
@@ -4834,11 +5001,17 @@
    "origin": [
     "Exam bank #25"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Prebuilt agents and apps",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Upload custom knowledge sources, and keep AI general knowledge disabled.** The agent then answers from Microsoft's product documentation and your own vetted files, with no fallback to the model's general training.\n\n- **Custom knowledge sources**: must be uploaded to the agent, because file upload is the direct way to add your content.\n- **AI general knowledge**: must be disabled for the agent, because enabling it increases the risk of incorrect content.\n\n**Fast rule.** To cut inaccurate answers, add curated content and switch off general knowledge. \"Off by default\" doesn't mean \"not supported\".",
+   "sources": [
+    {
+     "title": "Add knowledge to generative help and guidance with Copilot",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help"
+    }
+   ]
   },
   {
    "id": "AB100-086",
@@ -5013,25 +5186,25 @@
      "id": "c1",
      "text": "Create a central model registry that uses version history.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Too narrow: a registry covers the models, and a release can break in other places.</b> A model registry is a catalog of model versions, so the reviewers would see older models. Data pipelines and system settings also change what a release exposes. The stem asks about <i>every production deployment</i>, so you need all of it."
     },
     {
      "id": "c2",
      "text": "Establish a promotion process by using a quality gate.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Different job: a quality gate decides whether a model may move forward.</b> Learn recommends gates so that only validated models reach production. That's a checkpoint before release. It doesn't keep the <i>earlier versions</i> that the security team must open, and it gives you nothing to restore after a bad release."
     },
     {
      "id": "c3",
      "text": "Implement version control for all the AI system components.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: it keeps every earlier state, so reviewers can compare and operations can roll back.</b> Learn lists this under AI business continuity and applies it to models, data pipelines and system configurations. The history gives the security team its <i>earlier versions</i>, and a quick restore keeps the business running."
     },
     {
      "id": "c4",
      "text": "Track model retirement schedules to prevent service disruptions.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Real continuity advice for another problem: vendors retiring old models.</b> Watching retirement dates stops a service from failing when support for a model ends. It tells the reviewers nothing about what changed in this release or what <i>potential exposures</i> it introduced."
     }
    ],
    "correct_count": 1,
@@ -5039,11 +5212,17 @@
    "origin": [
     "Exam bank #28"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "ALM process",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Implement version control for all the AI system components.** Reviewers need earlier versions to compare against, and the business needs a fast way back. Learn puts this exact recommendation under business continuity, covering models, data pipelines and configurations.\n\nThe model registry comes close, but it tracks only one part of the system.\n\n**Fast rule.** Earlier versions plus business continuity means version control for everything. A gate approves, a registry catalogs models, a retirement schedule warns.",
+   "sources": [
+    {
+     "title": "Manage AI - Guidance to set up your organization's AI management process",
+     "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/manage"
+    }
+   ]
   },
   {
    "id": "AB100-089",
@@ -5157,25 +5336,25 @@
      "id": "c1",
      "text": "Ensure that the size of the database does not exceed 100 GB.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Size says nothing about suitability: a small dataset can be just as lopsided as a large one.</b> Trimming data can help speed and cost. It can also make bias worse if you happen to cut the feedback from one group of customers. Nothing in the stem mentions a storage limit."
     },
     {
      "id": "c2",
      "text": "Translate the data into a single language.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Possible but not the best answer: translation helps only when the feedback is multilingual.</b> Learn lists it as one way to standardize text in several languages. The stem never mentions languages, and translating skewed feedback gives you the same skew in one language."
     },
     {
      "id": "c3",
      "text": "Identify and address biased data.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: feedback that over-represents some customers gives you a distorted picture of sentiment.</b> Bias here means the data leans toward one group or view. Learn says to audit data for bias and imbalance and to correct what you find. That makes it <i>appropriate for its intended use</i>, which is guiding product and marketing decisions."
     },
     {
      "id": "c4",
      "text": "Sort the database by customer last name.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Cosmetic: alphabetical order changes neither what the feedback says nor who gave it.</b> The agent reads the text of each review, so a sorted list gives the same result as an unsorted one. Any gap or imbalance in the data survives the sort untouched."
     }
    ],
    "correct_count": 1,
@@ -5185,11 +5364,25 @@
     "Exam bank #72",
     "Exam bank #120"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Plan AI-powered business solutions",
+   "topic": "Analyze requirements",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Identify and address biased data.** The reports will steer product and marketing choices, so the feedback has to represent the whole customer base. If one group dominates the data, the agent reports that group's mood as everyone's. Microsoft's responsible AI guidance says to check data for imbalances and correct them.\n\n**Fast rule.** Look for the option that improves what the data represents. Bias or missing values count. Sorting and size caps never do.",
+   "sources": [
+    {
+     "title": "Apply responsible AI principles",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/responsible-ai"
+    },
+    {
+     "title": "Design training data for AI workloads on Azure",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design"
+    },
+    {
+     "title": "Grounding Data Design for AI Workloads on Azure",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/grounding-data-design"
+    }
+   ]
   },
   {
    "id": "AB100-091",
@@ -5259,19 +5452,19 @@
      "id": "c2",
      "text": "custom models in Azure AI Studio",
      "correct": false,
-     "exp": "<b>Too much work for the problem: a custom model is a new thing to build, and the fault is in the screen automation.</b> The stem says runs fail because the <i>user interface changes frequently</i>. A model of your own doesn't operate the web app by itself, and adding one goes against the request for minimal change."
+     "exp": "<b>Too much work for the problem: a custom model is a new thing to build, and the fault is in the screen automation.</b> The stem says runs fail because the <i>user interface changes frequently</i>. In Copilot Studio, a model from Azure AI Studio (now Microsoft Foundry) powers a prompt, which generates a response. It doesn't click through a web app, and wiring one in means more change to the agent."
     },
     {
      "id": "c3",
      "text": "conversation topics in Copilot Studio",
      "correct": false,
-     "exp": "<b>Different job: topics steer the conversation with the user, and the failure happens in the web app.</b> A topic decides what the agent asks and says. Rewriting that dialog leaves the broken clicks exactly as they were, and you'd be editing the agent, which the stem wants to avoid."
+     "exp": "<b>Different job: topics steer the conversation with the user, and the failure happens in the web app.</b> A topic is one portion of that conversation, built from nodes that set the paths it can take. Rewriting that dialog leaves the broken clicks exactly as they were, and you'd be editing the agent, which the stem wants to avoid."
     },
     {
      "id": "c4",
      "text": "an agent flow in Copilot Studio",
      "correct": false,
-     "exp": "<b>Possible but not the best answer: a flow gives the automation fixed steps, and nothing in that copes with a moving screen.</b> The stem's problem is an interface that keeps shifting. You need a tool that adjusts to what it finds on the page, and computer use is the one Learn describes that way."
+     "exp": "<b>Possible but not the best answer: an agent flow follows a fixed, rule-based path.</b> Learn calls flows deterministic, so the same input always gives the same output. That's great for repeatable work across connected apps. The stem's problem is an interface that keeps shifting. You need a tool that adjusts to what it finds on the page, and computer use is the one Learn describes that way."
     }
    ],
    "correct_count": 1,
@@ -5288,6 +5481,18 @@
     {
      "title": "Automate web and desktop apps with computer use",
      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use"
+    },
+    {
+     "title": "Agent flows overview",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview"
+    },
+    {
+     "title": "Bring your own model for your prompts",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/bring-your-own-model-prompts"
+    },
+    {
+     "title": "Create and edit topics",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/topics-overview"
     }
    ]
   },
@@ -5302,25 +5507,25 @@
      "id": "c1",
      "text": "Combine all the fields into one custom field.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Makes things worse: one merged field hides the meaning that Copilot needs.</b> Copilot reads separate columns to understand a lead's source, status or value. Squeeze them together and it has to guess where each fact starts. You'd also have to build and maintain the merged field, which is extra work."
     },
     {
      "id": "c2",
      "text": "Map the field display names as business terms.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: display names are the readable labels people already use, so little extra work is needed.</b> A display name is what users see on the form, such as a plain-language column title. Learn describes mapping business terms to table columns so that Copilot follows your vocabulary. Reusing existing labels keeps <i>administrative effort</i> low."
     },
     {
      "id": "c3",
      "text": "Add the schema names as business terms.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong names: schema names are written for the system.</b> They're internal identifiers, often with a prefix and no spaces. Learn's own example of a cryptic column is <q>cr_123_abc</q>, which needs an explanation before AI can use it. Adding those as terms teaches Copilot nothing about your business."
     },
     {
      "id": "c4",
      "text": "Create new business terms for each field.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Possible but not the best answer: it works, and it's the most effort.</b> You can write a separate term for every field, and it helps where a label is unclear. But the stem says to <i>minimize administrative effort</i>, and writing and maintaining a full set by hand does the opposite."
     }
    ],
    "correct_count": 1,
@@ -5328,11 +5533,25 @@
    "origin": [
     "Exam bank #33"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Map the field display names as business terms.** The display names already say what each custom column means in everyday words. Mapping them gives Copilot your vocabulary without writing a new term for every field.\n\n📘 **How sure we are.** Learn confirms that you map business terms to columns and that cryptic column names need explaining. We didn't find a page that names display names as the least-effort choice, so that part is our inference.\n\n**Fast rule.** Teach Copilot the words people use. Display names speak to people, schema names speak to the system.",
+   "sources": [
+    {
+     "title": "Customize Copilot in Dynamics 365 Sales",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/sales/extend-copilot-chat"
+    },
+    {
+     "title": "Add Dataverse tables as a knowledge source",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse"
+    },
+    {
+     "title": "Design business terms for Copilot in Dynamics 365 Customer Service",
+     "url": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/3-design-business-terms-copilot-dynamics-365-apps-customer-experience-service"
+    }
+   ]
   },
   {
    "id": "AB100-094",
@@ -5684,37 +5903,37 @@
      "id": "c1",
      "text": "Copilot Service workspace",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong audience: this workspace is where customer service representatives handle cases and conversations.</b> The stem is about dispatchers and technicians. Their schedules and onsite jobs live in Field Service."
     },
     {
      "id": "c2",
      "text": "Copilot in Outlook",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Not where this work happens: Learn's Field Service Copilot features sit in the web app and the mobile app.</b> Outlook handles email and calendars. It doesn't give a technician the job context they need on site."
     },
     {
      "id": "c3",
      "text": "Dynamics 365 Customer Service",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Different app: Customer Service manages support cases, and onsite work orders belong to Field Service.</b> A case can lead to a work order. The option also names a whole app and no Copilot feature inside it."
     },
     {
      "id": "c4",
      "text": "Copilot in Customer Service",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Right idea, wrong app: this Copilot helps service representatives answer customer questions at their desk.</b> The stem asks for help to <i>organize and resolve work orders</i>, and those records live in Field Service."
     },
     {
      "id": "c5",
      "text": "Copilot in Field Service",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: Copilot in Field Service is the AI help built around work orders.</b> It summarizes them, answers plain-language questions about your data and suggests updates. That covers the <i>organize and resolve work orders</i> requirement."
     },
     {
      "id": "c6",
      "text": "the Dynamics 365 Field Service mobile app",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: technicians do their onsite work in this app, and Copilot is there with them.</b> It shows job steps, customer assets and service history. Copilot adds quick work order summaries and helps with updates, which suits <i>frontline workers</i>."
     }
    ],
    "correct_count": 2,
@@ -5722,11 +5941,25 @@
    "origin": [
     "Exam bank #40"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Prebuilt agents and apps",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Copilot in Field Service and the Dynamics 365 Field Service mobile app.** Work orders, dispatchers and onsite technicians all point to Field Service. One component brings the AI help, and the other puts it in the technician's hands.\n\n- **Copilot in Field Service**: summarizes work orders, answers questions about them and helps update them.\n- **The Dynamics 365 Field Service mobile app**: gives technicians the job details, customer history and Copilot summaries they need on site.\n\n**Fast rule.** Work orders, dispatchers or technicians mean Field Service. Cases and service representatives mean Customer Service.",
+   "sources": [
+    {
+     "title": "Overview of Dynamics 365 Field Service",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/overview"
+    },
+    {
+     "title": "Copilot features in Dynamics 365 Field Service",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/copilot-overview"
+    },
+    {
+     "title": "Agents, Copilot, and AI capabilities in Dynamics 365 apps",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"
+    }
+   ]
   },
   {
    "id": "AB100-100",
@@ -5796,7 +6029,7 @@
      "id": "c1",
      "text": "Model Context Protocol (MCP)",
      "correct": false,
-     "exp": "<b>Different route: MCP connects an agent to tools that a system exposes, and the stem describes working the screen.</b> The giveaway is <i>clicking buttons, entering text, and extracting information from screens</i>. That's what a person does when an app offers no other way in, so the agent needs something that can operate the interface itself."
+     "exp": "<b>Different route: MCP is a standard interface to external tools and data, and the stem describes working the screen.</b> It fits when a server already exposes those tools. The giveaway is <i>clicking buttons, entering text, and extracting information from screens</i>. That's what a person does when an app offers no other way in, so the agent needs something that can operate the interface itself."
     },
     {
      "id": "c2",
@@ -5814,7 +6047,7 @@
      "id": "c4",
      "text": "Copilot skills",
      "correct": false,
-     "exp": "<b>Too general: the name doesn't point to screen automation, which is the whole requirement.</b> The stem asks for an agent <i>simulating user interactions</i> in other companies' software. Copilot Studio has a dedicated tool that does precisely this, so the specific capability is the stronger recommendation."
+     "exp": "<b>Different job: a skill is a bot that another bot can call to extend what it does.</b> You import it into Copilot Studio, and somebody still has to build it. The stem asks for an agent <i>simulating user interactions</i> in other companies' software. Copilot Studio has a dedicated tool that does precisely this, so the specific capability is the stronger recommendation."
     }
    ],
    "correct_count": 1,
@@ -5835,6 +6068,14 @@
     {
      "title": "Natural language understanding (NLU) overview",
      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-overview"
+    },
+    {
+     "title": "Use agent tools to extend, automate, and enhance your agents",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools"
+    },
+    {
+     "title": "Implement a skill for use in Copilot Studio",
+     "url": "https://learn.microsoft.com/en-us/azure/bot-service/skill-pva?view=azure-bot-service-4.0"
     }
    ]
   },
@@ -5850,49 +6091,49 @@
      "id": "p1a",
      "text": "AI Summaries with Copilot",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits Provide AI-driven insights from customer orders: it puts a summary on the sales order page.</b> Sales orders are customer orders. The summary counts order lines by status and flags lines that are late or have no confirmed ship date."
     },
     {
      "id": "p1b",
      "text": "Generative insights for Demand planning",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used here: this feature studies demand patterns over time and doesn't describe individual orders.</b> It belongs to the planners' requirement. A manager who wants the key facts on an order needs a summary of that order."
     },
     {
      "id": "p1c",
      "text": "The Customer credit and collections workspace",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: credit and collections deals with customers who owe money.</b> That's a Finance job about overdue invoices and payments. The stem wants key information <i>from customer orders</i>."
     },
     {
      "id": "p1d",
      "text": "Workload insights with Copilot",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: workload insights describe warehouse work, such as items waiting to be picked or received.</b> The feature appears in the Warehouse Management mobile app. Its audience is warehouse staff."
     },
     {
      "id": "p2a",
      "text": "Generative insights for Demand planning",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits Anticipate future product needs: it uses AI to find patterns in demand data.</b> It groups products by seasonality and by how closely they follow outside signals. Planners get plain-language explanations to build better forecasts on."
     },
     {
      "id": "p2b",
      "text": "Microsoft Power BI",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: Power BI is a separate reporting tool, and the stem asks for a Copilot feature in this process.</b> Reports can chart past demand. Demand planning is where the forecasting work happens."
     },
     {
      "id": "p2c",
      "text": "Product information management",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: product information management covers the product records themselves.</b> Names, descriptions and attributes tell you what an item is. They don't tell a planner how many you'll need next quarter."
     },
     {
      "id": "p2d",
      "text": "The Supplier Communications Agent",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: this agent chats with vendors about purchase orders.</b> It takes over follow-ups and routine updates for purchasers. That work comes after someone has decided what to buy."
     }
    ],
    "prompts": [
@@ -5911,11 +6152,29 @@
    "origin": [
     "Exam bank #43"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Prebuilt agents and apps",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**AI Summaries with Copilot for the customer orders, and Generative insights for Demand planning for future needs.** The first describes orders you already have. The second explains the patterns behind the demand to come.\n\n- **Provide AI-driven insights from customer orders**: AI Summaries with Copilot, because it summarizes each sales order's status and late lines.\n- **Anticipate future product needs**: Generative insights for Demand planning, because it surfaces seasonality and links to outside signals.\n\n📘 **How sure we are.** Learn describes the patterns this feature finds and leaves the gain in forecast accuracy for you to infer. It's still the only demand forecasting choice on the list. Learn labels it a production-ready preview.\n\n**Fast rule.** Facts on a record page mean AI summaries. Seasonality, signals or forecasts mean Demand planning. Pick lines mean workload insights.",
+   "sources": [
+    {
+     "title": "AI summaries with Copilot",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/get-started/copilot-summaries-overview"
+    },
+    {
+     "title": "Generative insights for Demand planning (production-ready preview)",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/generative-insights"
+    },
+    {
+     "title": "Agents, Copilot, and AI capabilities in Dynamics 365 apps",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"
+    },
+    {
+     "title": "Collections coordinator summary",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary"
+    }
+   ]
   },
   {
    "id": "AB100-103",
@@ -6111,25 +6370,25 @@
      "id": "c1",
      "text": "Deploy an autonomous agent that closes non-fraud cases automatically.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Too much freedom: this agent decides cases by itself and closes them.</b> An autonomous agent acts without waiting for a person to prompt it. Learn wants a human kept in the loop when the stakes are high. A fraud case closed by mistake would never reach the analyst who's meant to make <i>the final decision</i>."
     },
     {
      "id": "c2",
      "text": "Use Microsoft 365 Copilot in Word to automatically finalize fraud detection policies.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong tool and wrong job: Word helps people write documents, and policies aren't transactions.</b> The stem wants to automate the review of <i>customer transaction histories</i>. Polishing a fraud policy leaves the support staff doing exactly the same manual checks as before."
     },
     {
      "id": "c3",
      "text": "Configure a task agent to generate fraud risk scores for the human analyst to review.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: the agent does the slow review, and a person makes the call.</b> A task agent completes a specific job on a user's behalf, here reading transactions and scoring the fraud risk. The score tells the analyst where to look first. The stem's need for a <i>human analyst for the final decision</i> stays intact."
     },
     {
      "id": "c4",
      "text": "Export the data to a data lake for analysis in Microsoft Power BI.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Moves the data and leaves the work: someone still has to study the reports.</b> A data lake stores large amounts of raw data, and Power BI charts it. That can reveal trends, but it doesn't review each customer's history or send a suspicious case to an analyst."
     }
    ],
    "correct_count": 1,
@@ -6137,11 +6396,25 @@
    "origin": [
     "Exam bank #47"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**A task agent that generates fraud risk scores for the human analyst to review.** It automates the repetitive part, reading transaction histories, and hands the judgment to a person. Learn's guidance for sensitive actions is the same: the agent prepares, and a human approves.\n\n📘 **How sure we are.** Learn gives no fraud-scoring example for task agents. The match comes from two documented ideas put together: task agents do one defined job, and high-stakes decisions keep a human in the loop.\n\n**Fast rule.** \"Human makes the final decision\" removes any option that closes, approves or finalizes by itself. Pick the agent that scores or recommends.",
+   "sources": [
+    {
+     "title": "Design autonomous agent capabilities",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/autonomous-agents"
+    },
+    {
+     "title": "Design task agents in Microsoft Copilot Studio",
+     "url": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/7-design-task-agents"
+    },
+    {
+     "title": "Artificial Intelligence Security",
+     "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security"
+    }
+   ]
   },
   {
    "id": "AB100-107",
@@ -6154,22 +6427,22 @@
     {
      "id": "c1",
      "text": "Effectiveness",
-     "exp": ""
+     "exp": "<b>Fits the CFO's credit concern: Effectiveness shows how each session ended, including abandoned ones.</b> The CFO wants <i>abandoned compared with resolved conversations</i>. The conversation outcomes chart in this area sorts sessions into outcomes such as resolved, escalated and abandoned, so wasted sessions stand out."
     },
     {
      "id": "c2",
      "text": "Tool use",
-     "exp": ""
+     "exp": "<b>Not used: Tool use tracks how often the agent calls its tools and whether those calls succeed.</b> A tool here is something the agent runs, such as a flow or a connector. That helps a maker debug integrations. It says nothing about abandoned chats or what users thought of an answer."
     },
     {
      "id": "c3",
      "text": "Satisfaction",
-     "exp": ""
+     "exp": "<b>Fits the CTO's feedback concern: satisfaction data shows what users thought of the answers.</b> The CTO wants to <i>track user feedback on the quality of AI agent responses</i>. Copilot Studio counts thumbs up and thumbs down on individual replies and reports survey scores, so a run of poor feedback is easy to spot."
     },
     {
      "id": "c4",
      "text": "Use",
-     "exp": ""
+     "exp": "<b>Not used, though the name is bait for the credit question.</b> Use covers how people interact with the agent, with details on answer quality, tools and knowledge sources. The CFO's test is <i>abandoned compared with resolved conversations</i>, and those outcomes sit under Effectiveness."
     }
    ],
    "prompts": [
@@ -6188,11 +6461,17 @@
    "origin": [
     "Exam bank #48"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Analyze, monitor, and tune",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**CFO: Effectiveness. CTO: Satisfaction.** The case study defines each concern precisely, so match the measurement and ignore the word \"usage\".\n\n- **CFO concerns about Copilot Studio credit usage**: Effectiveness, because it separates resolved sessions from abandoned ones.\n- **CTO concerns about poor feedback on AI agent responses**: Satisfaction, because it collects reactions and survey scores.\n\nLearn's current page places reactions and customer satisfaction inside the wider Effectiveness area. Satisfaction is still the more exact match for the CTO.\n\n**Fast rule.** Resolved versus abandoned means Effectiveness. Thumbs and survey scores mean Satisfaction.",
+   "sources": [
+    {
+     "title": "Monitor conversational agent effectiveness",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-improve-agent-effectiveness"
+    }
+   ]
   },
   {
    "id": "AB100-108",
@@ -6547,25 +6826,25 @@
      "id": "c1",
      "text": "Modify Solution1 to randomly generate emails for different traits.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Hides the problem: random variation is still different treatment, now without a reason.</b> Fairness means that similar customers get similar treatment. Shuffling the emails makes the pattern harder to see and to audit, and some customers would still receive worse messages than others."
     },
     {
      "id": "c2",
      "text": "Modify the system instructions of Solution1.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: system instructions tell the model how to behave on every request, so you can demand equal treatment.</b> The system message is a standing set of directions that the app sends with each prompt. Learn says that tuning it <q>can be an effective mitigation</q> for many kinds of harm. You can test and adjust it quickly in <i>production</i>."
     },
     {
      "id": "c3",
      "text": "Retrain the model by using a larger dataset.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Heavy and uncertain: more data can carry the same bias at a larger scale.</b> Size doesn't make data fair. Retraining also takes far more time and money than editing instructions, and the stem describes an app that <i>uses an Azure OpenAI model</i>, with no sign that the company trained it."
     },
     {
      "id": "c4",
      "text": "Modify the contents of the training dataset.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong layer: the company uses a ready-made model, so its training data isn't the first thing to change.</b> Cleaner data can reduce bias when you train or fine-tune a model yourself. <i>Solution1 uses an Azure OpenAI model</i>, and nothing in the stem mentions a training set that the team controls."
     }
    ],
    "correct_count": 1,
@@ -6573,11 +6852,17 @@
    "origin": [
     "Exam bank #56"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Responsible AI, security, governance, and compliance",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Modify the system instructions of Solution1.** The team controls the application, and the system message is its most direct way to steer the model. It can require the same tone, offers and quality for every customer, whatever their traits. Then measure the output again to confirm that the gap has closed.\n\n📘 **How sure we are.** Learn recommends system message tuning as an application-level mitigation for many harms. The page doesn't discuss bias by name, so applying it here is our inference.\n\n**Fast rule.** Biased output from a ready-made model: start with the system message. Touch training data only when you train the model.",
+   "sources": [
+    {
+     "title": "Overview of responsible AI practices for Azure OpenAI models",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/overview"
+    }
+   ]
   },
   {
    "id": "AB100-115",
@@ -6710,25 +6995,25 @@
      "id": "c1",
      "text": "IT Helpdesk in Microsoft Copilot Studio",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong scenario: IT Helpdesk is a ready-made starting point for technical support.</b> It does live in Copilot Studio, so the low-code part fits. But the sales team asks about <i>internal policies or customer data</i>, and does it by speaking. Nothing in a helpdesk template points to either need."
     },
     {
      "id": "c2",
      "text": "AI agents in Microsoft Foundry",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong platform: the stem asks for low-code development, and Copilot Studio is the low-code choice here.</b> Foundry is Microsoft's platform for teams building AI apps and agents with more engineering control. <i>Rapid adoption is a high priority</i> too, which favors the quicker, simpler builder."
     },
     {
      "id": "c3",
      "text": "Voice in Microsoft Copilot Studio",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: hands-free headsets need an agent that listens and talks, built with low-code tools.</b> A voice-enabled Copilot Studio agent takes speech as input and adds built-in topics for silence and unrecognized speech. That suits executives who use <i>hands-free headsets to ask the AI agent questions</i>."
     },
     {
      "id": "c4",
      "text": "AI chat in Microsoft Foundry",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong on both counts: it's chat, and it sits outside the low-code tool.</b> Chat suggests typing and reading, which defeats a hands-free headset. Foundry also moves the project away from the <i>low-code development</i> that Fabrikam has already chosen."
     }
    ],
    "correct_count": 1,
@@ -6736,11 +7021,22 @@
    "origin": [
     "Exam bank #59"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "retired": "Learn's current template list has no Voice template; voice is turned on in the agent's settings",
+   "answer": "**Voice in Microsoft Copilot Studio.** Two clues decide it: <i>hands-free headsets</i> means speech, and <i>low-code development</i> means Copilot Studio. Only the voice option meets both.\n\n📘 **How sure we are.** Learn confirms the voice features. Its current template list has no Voice entry, because you turn voice on in the agent's settings. The exam wording still points clearly to voice.\n\n**Fast rule.** Headset, phone or hands-free means voice. Low-code means Copilot Studio. Put the two together.",
+   "sources": [
+    {
+     "title": "Configure basic voice agents",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-configuration"
+    },
+    {
+     "title": "Create a custom agent from an agent template",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-build-from-template"
+    }
+   ]
   },
   {
    "id": "AB100-118",
@@ -6800,17 +7096,17 @@
     {
      "id": "c1",
      "text": "Autonomous",
-     "exp": ""
+     "exp": "<b>Fits both requirements: an autonomous agent acts on events without waiting for someone to ask.</b> A new order or a stock change can set it off. It then uses its instructions and tools to decide and finish the job, which suits both running an order through to shipping and keeping shelves filled."
     },
     {
      "id": "c2",
      "text": "Prompt-and-response",
-     "exp": ""
+     "exp": "<b>Not used: this type is built around answering what a person asks.</b> Someone types a question and the agent replies. Fulfilling orders and replenishing stock are ongoing processes, and they'd stall if somebody had to prompt each step."
     },
     {
      "id": "c3",
      "text": "Task",
-     "exp": ""
+     "exp": "<b>Not used: a task agent completes a specific action for a user, such as creating a record.</b> Learn's examples include order entry and checking inventory status. Those are single pieces of work. The stem wants an agent to <i>Orchestrate</i> a whole process and to act on trends."
     }
    ],
    "prompts": [
@@ -6829,11 +7125,25 @@
    "origin": [
     "Exam bank #61"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Autonomous for both requirements.** Each one describes an ongoing business process that should move forward without someone prompting it.\n\n- **Orchestrate the sales order fulfillment and shipping of goods to customers**: autonomous, because new orders trigger a chain of steps across the process.\n- **Analyze historical data and trends to replenish stock**: autonomous, because the agent watches the data, decides what's needed and acts.\n\n📘 **How sure we are.** Learn defines the agent types but doesn't classify these two scenarios. Task agents can also automate multi-step workflows, so the choice rests on the words \"orchestrate\" and \"replenish\", which describe independent action.\n\n**Fast rule.** Runs by itself on events: autonomous. One action for a user: task. A question and an answer: prompt-and-response.",
+   "sources": [
+    {
+     "title": "Design autonomous agent capabilities",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/autonomous-agents"
+    },
+    {
+     "title": "Design task agents in Microsoft Copilot Studio",
+     "url": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/7-design-task-agents"
+    },
+    {
+     "title": "Design prompt-driven agents using Copilot Studio",
+     "url": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/9-design-prompt-response-agents"
+    }
+   ]
   },
   {
    "id": "AB100-120",
@@ -7118,25 +7428,25 @@
      "id": "c1",
      "text": "Configure GitHub Actions for new agent versions.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Possible but not the best answer: as worded, it only automates something when a version appears.</b> GitHub Actions runs scripted steps after a code change. Learn does offer an evaluation action that compares agent versions with a baseline, but this option never mentions evaluation. The stem requires the agent to be <i>evaluated against baseline accuracy metrics</i>."
     },
     {
      "id": "c2",
      "text": "Deploy each new agent version directly to production.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Fails outright: it skips the check that the stem demands.</b> Going straight to production means your users find the mistakes first. The requirement is evaluation <i>before deployment</i>, so any process without a test stage is out."
     },
     {
      "id": "c3",
      "text": "Use Observability in Foundry Control Plane with evaluation and drift monitoring.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: it names evaluation, which is the requirement, and keeps watching afterward.</b> Observability here means measuring an agent's quality as well as its health. Learn describes testing with evaluation datasets before release, then scheduled evaluations that detect drift, which is quality slipping over time."
     },
     {
      "id": "c4",
      "text": "Enable Application Insights and use Azure Monitor.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Different job: these tools watch a running application.</b> Application Insights, part of Azure Monitor, collects traces, errors and timings. That's valuable once the agent is live. On its own it doesn't score answers against <i>baseline accuracy metrics</i> before the release."
     }
    ],
    "correct_count": 1,
@@ -7144,11 +7454,21 @@
    "origin": [
     "Exam bank #66"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "ALM process",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Use Observability in Foundry Control Plane with evaluation and drift monitoring.** It's the only option that states evaluation, so it's the only one that clearly checks accuracy before release. Drift monitoring then extends the same check into production.\n\n📘 **How sure we are.** Learn also documents a GitHub Action that evaluates agent versions against a baseline before release, so GitHub Actions could do this job. The option leaves that evaluation out, which is why the observability option fits better.\n\n**Fast rule.** Look for the word \"evaluation\". Pipelines move versions, monitoring watches them, and evaluation scores them.",
+   "sources": [
+    {
+     "title": "Observability in generative AI",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability"
+    },
+    {
+     "title": "How to run an evaluation in GitHub Action (preview)",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+    }
+   ]
   },
   {
    "id": "AB100-125",
@@ -7566,37 +7886,37 @@
      "id": "p1a",
      "text": "Publish the agent to a channel and test the agent on live users.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Too late: publishing is the release, so live users would become your testers.</b> The stem wants the changes checked <i>before the agent is released</i>. Once you publish, every connected channel gets the update, and any mistake is already in front of people."
     },
     {
      "id": "p1b",
      "text": "Run tests against the latest unpublished version of the agent.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits checking recent changes: the unpublished version is the one that holds your latest edits.</b> Copilot Studio keeps your working copy separate from what users see until you publish. Testing that copy covers <i>the agent’s most recent changes</i> while a fix is still cheap."
     },
     {
      "id": "p1c",
      "text": "Run tests against the production version of the agent.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Wrong version: production still runs the last published agent.</b> Edits you haven't published aren't in it, so every test could pass while your new change is broken. It's useful as a comparison point, but it can't validate <i>the agent’s most recent changes</i>."
     },
     {
      "id": "p2a",
      "text": "Add the flow to the agent as a tool.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits validating orchestration: as a tool, the flow becomes something the agent can choose and run.</b> Orchestration is the agent deciding which topic, tool or source to use. Learn says that for a flow added at agent level, <q>the agent orchestrator can trigger it directly at runtime.</q>"
     },
     {
      "id": "p2b",
      "text": "Add the flow to a canvas app.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Wrong caller: a canvas app is a separate app with its own screens and buttons.</b> The flow might run fine from there, but a person would be starting it. The agent's decision to call the flow, which is the part under test, never happens."
     },
     {
      "id": "p2c",
      "text": "Use the Power Automate for desktop console.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Tests half the story: the desktop console runs the flow by itself.</b> That shows whether the automation works on the machine. It leaves out how the agent picks the flow, passes values to it and uses the result, so <i>the agent’s orchestration</i> stays untested."
     }
    ],
    "prompts": [
@@ -7615,11 +7935,25 @@
    "origin": [
     "Exam bank #74"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Testing",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Recent changes: run tests against the latest unpublished version. Flow in orchestration: add the flow to the agent as a tool.** Test the copy that has the edits, and let the agent itself call the flow.\n\n- **Validate the most recent changes to the agent before release**: the latest unpublished version, because users don't get your edits until you publish.\n- **Validate the flow as part of the agent's orchestration**: add the flow as a tool, because then the agent decides when to run it.\n\n📘 **How sure we are.** The tool page describes agent flows and doesn't mention desktop flows by name. The same reasoning carries over, since the agent has to be the caller.\n\n**Fast rule.** Test the draft before you publish, and test a flow through the agent that calls it.",
+   "sources": [
+    {
+     "title": "Key concepts - Publish and deploy your agent",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels"
+    },
+    {
+     "title": "Add an agent flow as a tool to an agent",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent"
+    },
+    {
+     "title": "Design a testing strategy for your agents",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/sec-gov-phase4"
+    }
+   ]
   },
   {
    "id": "AB100-132",
@@ -8458,25 +8792,25 @@
      "id": "c1",
      "text": "Microsoft Dataverse",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Not the direct route: beyond uploaded files, this agent needs you to build a topic for the source.</b> Dataverse is the business data store behind Power Platform. Learn also says virtual entities that finance and operations apps publish to Dataverse aren't supported as knowledge here, so it fails the stem in two ways."
     },
     {
      "id": "c2",
      "text": "a public website",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Breaks the constraint: a website is a different source type, so it needs its own topic.</b> A topic is a scripted conversation path inside the agent. The stem says the solution must not <i>add new topics</i>, and a public site is also an odd home for <i>internal business processes</i>."
     },
     {
      "id": "c3",
      "text": "Azure AI Search",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Powerful but it needs a topic: a search index isn't a file you upload.</b> Azure AI Search indexes large sets of content so that AI apps can query them. For this agent, Learn sends every source other than files through a custom topic, which the stem forbids."
     },
     {
      "id": "c4",
      "text": "a file upload",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: uploaded files extend the built-in help directly, with no topic to build.</b> In Copilot Studio you open the finance and operations agent, choose to add knowledge, and upload PDF, RTF or Word documents. Once the file shows as ready, you test and publish. Process guides usually exist as documents already."
     }
    ],
    "correct_count": 1,
@@ -8484,11 +8818,17 @@
    "origin": [
     "Exam bank #90"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Prebuilt agents and apps",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**A file upload.** The help agent for finance and operations apps can use uploaded documents through its existing setup. Learn says other kinds of sources need a topic that you add to the agent yourself, and the stem rules that out.\n\n**Fast rule.** Extending generative help in finance and operations apps without new topics means uploading files. Every other source type brings a topic with it.",
+   "sources": [
+    {
+     "title": "Add knowledge to generative help and guidance with Copilot",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help"
+    }
+   ]
   },
   {
    "id": "AB100-147",
@@ -8682,37 +9022,37 @@
      "id": "p1a",
      "text": "Agent flows",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Different job: an agent flow carries out a fixed series of actions.</b> It takes values from the agent, does the work and returns a result. That's execution. The stem asks for something to <i>Define the rules and constraints the agent must follow</i>, which is about steering the agent's behavior."
     },
     {
      "id": "p1b",
      "text": "Conversation topics",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits rules and constraints: topics hold the logic that steers what the agent says and does.</b> A topic is a planned path for one kind of request. Its conditions can send the user down different branches based on their input, variables and business rules, so the agent stays on the route you designed."
     },
     {
      "id": "p1c",
      "text": "Microsoft Power Automate cloud flow",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Different job: a cloud flow automates work between services.</b> It reacts to a trigger, such as a new record, and runs its steps. It never shapes the conversation or limits what the agent may say, so it can't set the agent's rules."
     },
     {
      "id": "p2a",
      "text": "Conversation topics",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Wrong tool: topics manage a conversation, and this process has no conversation.</b> A topic can start a flow, but it only acts while someone is talking to the agent. The stem wants work that <i>runs independently of the agent’s reasoning steps</i>."
     },
     {
      "id": "p2b",
      "text": "Microsoft Power Automate cloud flow",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits the backend process: a cloud flow moves data between services on its own trigger.</b> Learn's comparison gives cloud flows the job of <q>Enterprise integration automation</q>. The steps are fixed in advance, so the agent doesn't have to think its way through the <i>data movement between services</i>."
     },
     {
      "id": "p2c",
      "text": "Microsoft Power Pages",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Wrong product: Power Pages builds websites.</b> A site gives outside users somewhere to view or enter information. It isn't the piece that quietly copies data from one service to another in the background, so it doesn't meet the requirement."
     }
    ],
    "prompts": [
@@ -8731,11 +9071,25 @@
    "origin": [
     "Exam bank #94"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Rules and constraints: conversation topics. Backend process: a Microsoft Power Automate cloud flow.** Topics steer the agent, and the cloud flow does the background work.\n\n- **Define rules and constraints**: conversation topics, because their conditions apply business rules to each conversation.\n- **Automate a backend process**: a cloud flow, because it connects services and runs fixed steps on its own trigger.\n\n📘 **How sure we are.** Learn says topic conditions can follow business rules. It also puts agent-wide behavior in the agent's instructions, which isn't an option here, so topics are the best fit among the three.\n\n**Fast rule.** Steering the conversation: topics. Moving data in the background: a flow.",
+   "sources": [
+    {
+     "title": "Design topics for Copilot Studio, including fallback",
+     "url": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/12-design-topics-copilot-studio-fallback"
+    },
+    {
+     "title": "Design agents and agent flows with Copilot Studio",
+     "url": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/17-design-agent-flows-copilot-studio"
+    },
+    {
+     "title": "Plan and design integration strategies",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/integrations"
+    }
+   ]
   },
   {
    "id": "AB100-151",
@@ -8852,37 +9206,37 @@
      "id": "p1a",
      "text": "Delegate department-specific prompt templates.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Pulls the wrong way: letting each department own its templates creates many styles.</b> The library is for <i>multiple business units</i>, and separate versions would drift apart. It also multiplies the upkeep, which clashes with <i>Minimize administrative effort</i>."
     },
     {
      "id": "p1b",
      "text": "Define standardized prompt templates.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits consistent AI responses: a standard template asks for the same thing in the same way every time.</b> A prompt template is a reusable instruction with blanks to fill in. When every unit starts from one format, the tone, structure and level of detail of the answers line up."
     },
     {
      "id": "p1c",
      "text": "Maintain a prompt history.",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Different job: a prompt history records what was used before.</b> That helps when you compare or restore old wording. It doesn't give anyone a shared format to start from, so the <i>reusable formats</i> requirement stays open."
     },
     {
      "id": "p2a",
      "text": "Define standardized prompt templates.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Right idea, wrong requirement: a template sets the format, and it doesn't track its own changes.</b> You'd still need to know who edited it, when, and how to go back. Governance and version control need a place that records every change."
     },
     {
      "id": "p2b",
      "text": "Store prompts in a Git repository.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits governance and version control: Git records every change and lets you review or undo it.</b> Git is the version control system behind GitHub. Learn teaches storing prompts this way for an <q>Audit trail: Complete history of who changed what and why</q>."
     },
     {
      "id": "p2c",
      "text": "Categorize prompts by business function.",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Helpful, but it only makes prompts easier to find.</b> Sorting by business function is good housekeeping, and folders can do it inside a repository. Labels alone hold no change history, no review step and no way back to an earlier version."
     }
    ],
    "prompts": [
@@ -8901,11 +9255,21 @@
    "origin": [
     "Exam bank #96"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Plan AI-powered business solutions",
+   "topic": "Overall AI strategy",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Consistent responses: define standardized prompt templates. Governance and version control: store prompts in a Git repository.** The template shapes the prompt, and the repository controls how it changes.\n\n- **Ensure consistent AI responses**: standardized templates, because everyone starts from one shared format.\n- **Support governance and version control**: a Git repository, because it keeps history, supports review and allows rollback.\n\n📘 **How sure we are.** Learn states the Git half directly. We found no page that ranks the template options, so that half rests on the stem's own words, <i>reusable formats</i>.\n\n**Fast rule.** Same output every time: standard template. Who changed it, and can we go back: Git.",
+   "sources": [
+    {
+     "title": "Apply version control to prompts",
+     "url": "https://learn.microsoft.com/en-us/training/modules/prompt-versioning-genaiops/2-version-control-for-prompts"
+    },
+    {
+     "title": "Organize prompts in GitHub repositories",
+     "url": "https://learn.microsoft.com/en-us/training/modules/prompt-versioning-genaiops/4-github-repository-structure"
+    }
+   ]
   },
   {
    "id": "AB100-153",
@@ -8918,22 +9282,22 @@
     {
      "id": "c1",
      "text": "Add a grounding data source.",
-     "exp": ""
+     "exp": "<b>Fits improving accuracy: grounding gives the agent your real domain facts to answer from.</b> Grounding means feeding the model trusted content, such as documents or a database, with each request. Learn ties knowledge sources to more accurate output, which helps an agent that <i>struggles with domain-specific reasoning</i>."
     },
     {
      "id": "c2",
      "text": "Add a prebuilt connector.",
-     "exp": ""
+     "exp": "<b>Not used: a prebuilt connector links the agent to another service, and that isn't the weakness here.</b> Connectors let an agent read from or act on outside systems. The agent already runs its tasks. It just does them slowly, partly and without enough domain knowledge, and a generic connector targets none of those."
     },
     {
      "id": "c3",
      "text": "Move to a multi-agent architecture.",
-     "exp": ""
+     "exp": "<b>Fits improving performance: several specialized agents share the work that one agent is choking on.</b> The stem describes <i>a single agent and a single prompt</i> handling a whole series of tasks. Learn names <q>frequently producing incomplete results, hitting reasoning bottlenecks</q> among the signs that it's time to split the work."
     },
     {
      "id": "c4",
      "text": "Upgrade to a larger generative AI model.",
-     "exp": ""
+     "exp": "<b>Not used: a larger model leaves the overloaded design exactly as it was.</b> One prompt would still carry every task, and the model still wouldn't know the company's domain facts. Learn's advice is to pick a model that suits the task, so bigger isn't automatically better or faster."
     }
    ],
    "prompts": [
@@ -8952,11 +9316,21 @@
    "origin": [
     "Exam bank #97"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Design AI and agents",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Performance: move to a multi-agent architecture. Accuracy: add a grounding data source.** One agent with one prompt is overloaded, so you split the work. It also lacks domain facts, so you supply them.\n\n- **To improve performance**: move to a multi-agent architecture, because each agent handles a smaller, specialized part of the job.\n- **To improve accuracy**: add a grounding data source, because answers then rest on real domain content.\n\n📘 **How sure we are.** Learn links incomplete results and heavy domain needs to a multi-agent design. It lists latency as something to monitor and doesn't promise faster replies, so the speed gain is our inference.\n\n**Fast rule.** One agent overloaded with many tasks: split it into several. Answers missing domain facts: ground them.",
+   "sources": [
+    {
+     "title": "Transparency Note for Foundry Agent Service",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/agents/transparency-note"
+    },
+    {
+     "title": "Plan and design integration strategies",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/integrations"
+    }
+   ]
   },
   {
    "id": "AB100-154",
@@ -9083,25 +9457,25 @@
      "id": "c1",
      "text": "Track resolution, deflection, and accuracy by using dashboards and use scripts to ensure consistent responses.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: it measures how well the agent helps and checks that its answers stay right.</b> Resolution is the share of sessions that end solved, and deflection is the share people finish through self-service. Dashboards show both, and scripted tests repeat the same questions to confirm <i>accurate and helpful responses</i>. The gaps tell you what to fix."
     },
     {
      "id": "c2",
      "text": "Perform load testing to validate how the agent scales under a high chat volume.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Different job: load testing shows whether the agent keeps up when many people chat at once.</b> Learn includes it in a testing strategy for response time and scale. An agent can answer quickly under pressure and still be wrong, so this can't show that it <i>provides accurate and helpful responses</i>."
     },
     {
      "id": "c3",
      "text": "Review historical tickets to find agents that have the shortest resolution times.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Wrong subject: old tickets describe people's past work, and the stem is about the AI agent today.</b> The requirement is to evaluate <i>agent effectiveness during active sessions</i>. Short resolution times also say little about quality, because a case can close fast with a poor answer."
     },
     {
      "id": "c4",
      "text": "Measure uptime and page load times.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Too technical: uptime and page speed show that the service is running, and stop there.</b> They're health checks for a website or platform. A perfectly available agent can still mislead a representative, so these numbers give no <i>measurable, actionable insights</i> about answers."
     }
    ],
    "correct_count": 1,
@@ -9109,11 +9483,21 @@
    "origin": [
     "Exam bank #100"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Testing",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Track resolution, deflection, and accuracy by using dashboards and use scripts to ensure consistent responses.** It's the only option that looks at outcomes and answer quality together. Learn advises reviewing the outcome metrics regularly to find gaps, and running automated and regression tests so that changes don't break good answers.\n\n**Fast rule.** Agent effectiveness means outcomes plus answer quality. Load, uptime and page speed only prove that the system runs.",
+   "sources": [
+    {
+     "title": "Measure and improve agent performance with KPIs and analytics",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/measuring-outcomes"
+    },
+    {
+     "title": "Design a testing strategy for your agents",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/sec-gov-phase4"
+    }
+   ]
   },
   {
    "id": "AB100-157",
@@ -9410,12 +9794,12 @@
     {
      "id": "c2",
      "text": "Azure Language in Foundry Tools",
-     "exp": "<b>Not used: a separate language service covers neither requirement as directly as the agent's own features.</b> The stem asks for spoken responses and better decisions in a Copilot Studio agent, and the agent has a built-in capability for each."
+     "exp": "<b>Not used: Azure Language analyzes text, for example to detect personal data or named entities.</b> That produces no speech and no deeper reasoning. The stem asks for spoken responses and better decisions in a Copilot Studio agent, and the agent has a built-in capability for each."
     },
     {
      "id": "c3",
      "text": "Azure AI Speech",
-     "exp": "<b>Not used: this names a separate Azure service, and the design is for a Copilot Studio agent.</b> It's tempting because of the word speech. The agent's own voice features already take spoken input and run the call, so they're the closer match."
+     "exp": "<b>Possible but not the best answer: Azure Speech is a separate service you reach through a Foundry resource.</b> It converts speech to text and back, and even supports live voice conversations. The agent's own voice features already take spoken input, so they're the closer match."
     },
     {
      "id": "c4",
@@ -9425,7 +9809,7 @@
     {
      "id": "c5",
      "text": "Speech Synthesis Markup Language (SSML)",
-     "exp": "<b>Not used: a markup language shapes how speech sounds, and the agent still needs a way to converse.</b> The requirement is <i>interactive speech responses</i>, which means listening as well as talking. The voice features supply that two-way exchange."
+     "exp": "<b>Not used: SSML fine-tunes how speech output sounds, such as pitch, speed and pronunciation.</b> It's an XML-based markup for text to speech. The requirement is <i>interactive speech responses</i>, which means listening as well as talking. The voice features supply that two-way exchange."
     }
    ],
    "prompts": [
@@ -9457,6 +9841,18 @@
     {
      "title": "Use interactive voice response in your agents",
      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-overview"
+    },
+    {
+     "title": "What is Azure Speech?",
+     "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview"
+    },
+    {
+     "title": "Speech Synthesis Markup Language (SSML) overview",
+     "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup"
+    },
+    {
+     "title": "What is Azure Language in Foundry Tools?",
+     "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview"
     }
    ]
   },
@@ -9529,49 +9925,49 @@
      "id": "p1a",
      "text": "Agent management",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: agent management is where you find, set up and control agents.</b> It's an admin feature for finance and operations apps. It won't tell staff which vendor invoices are late."
     },
     {
      "id": "p1b",
      "text": "AI Summaries with Copilot",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Fits Help identify vendor overdue invoices and outstanding balances: the vendor page gets its own summary.</b> It shows posted invoices, their payment status and how many are overdue, so staff see the position without running reports."
     },
     {
      "id": "p1c",
      "text": "The Account Reconciliation agent",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: this agent compares the subledger with the general ledger and helps fix differences.</b> A subledger holds the detail behind a ledger total. Matching the books is a separate job from spotting late vendor invoices."
     },
     {
      "id": "p1d",
      "text": "The Supplier Communication agent",
      "for": "p1",
-     "exp": ""
+     "exp": "<b>Not used: this agent handles purchase order follow-ups with vendors.</b> The word supplier makes it tempting. Its work is procurement messages and change requests, and overdue payables sit elsewhere."
     },
     {
      "id": "p2a",
      "text": "Analyze demand plans with Copilot",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: this looks at product demand and has no link to debt.</b> Planners use it to question demand plans about trends and anomalies. The requirement is about <i>overdue invoices and payment history</i>."
     },
     {
      "id": "p2b",
      "text": "Collections coordinator summary",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Fits Reduce how long it takes to review overdue invoices and payment history: Microsoft built it to save that time.</b> It sums up a customer's late invoices, payments and debt, and can draft a reminder email."
     },
     {
      "id": "p2c",
      "text": "The Account Reconciliation agent",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: reconciliation checks that two sets of books agree.</b> It says nothing about one customer's payment habits. The stem's <i>customer debt recovery</i> is collections work."
     },
     {
      "id": "p2d",
      "text": "The Supplier Communication agent",
      "for": "p2",
-     "exp": ""
+     "exp": "<b>Not used: it talks to vendors, and debt recovery concerns customers.</b> Vendors are the companies you pay. Customers owe you, so their payment history belongs in the collections workspace."
     }
    ],
    "prompts": [
@@ -9590,11 +9986,25 @@
    "origin": [
     "Exam bank #109"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Design AI-powered business solutions",
+   "topic": "Prebuilt agents and apps",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**AI Summaries with Copilot for the vendor invoices, and the Collections coordinator summary for overdue reviews.** The split is accounts payable against accounts receivable: money you owe, then money owed to you.\n\n- **Help identify vendor overdue invoices and outstanding balances**: AI Summaries with Copilot, because the vendor summary shows payment status and the number of overdue invoices.\n- **Reduce how long it takes to review overdue invoices and payment history**: Collections coordinator summary, because it condenses a customer's overdue invoices, payment history and debt.\n\n**Fast rule.** Vendor means AI summaries on the vendor page. Customer debt means Collections coordinator summary. Ledger differences mean Account Reconciliation.",
+   "sources": [
+    {
+     "title": "AI summaries with Copilot",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/get-started/copilot-summaries-overview"
+    },
+    {
+     "title": "Collections coordinator summary",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary"
+    },
+    {
+     "title": "Agents, Copilot, and AI capabilities in Dynamics 365 apps",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"
+    }
+   ]
   },
   {
    "id": "AB100-166",
@@ -9727,25 +10137,25 @@
      "id": "c1",
      "text": "the number of active users interacting with the model",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Measures popularity: plenty of people can use a model that writes poor reports.</b> Active users show adoption, which matters after launch. The stem asks whether the outputs are <i>suitable and meaningful</i>, and you can only judge that by looking at the outputs themselves."
     },
     {
      "id": "c2",
      "text": "alignment of the output to domain-specific tasks",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: it checks whether each report does the business job it was written for.</b> Domain-specific means tied to your field, such as the right figures and terms for a finance report. Learn's validation criteria include business alignment, which asks if the model's behavior matches the intended outcome. Its testing guidance also ties quality metrics to business goals."
     },
     {
      "id": "c3",
      "text": "the average system resource usage during inference",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Measures cost and capacity: inference is the moment the model generates an answer.</b> Processor and memory use help you size and budget the service. Learn handles them as performance testing. A model can run very efficiently and still produce a report that nobody can use."
     },
     {
      "id": "c4",
      "text": "the model training duration",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Measures the build effort: training time affects cost and schedule.</b> A long training run doesn't promise good reports, and a short one doesn't rule them out. Once the model is trained, this number tells a reviewer nothing about whether a report fits the business need."
     }
    ],
    "correct_count": 1,
@@ -9753,11 +10163,21 @@
    "origin": [
     "Exam bank #112"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Deploy AI-powered business solutions",
+   "topic": "Testing",
+   "verification": "confirmed",
+   "confidence": "medium",
+   "answer": "**Alignment of the output to domain-specific tasks.** It's the only choice that looks at what the model wrote and compares it with what the business needed. The others count users, resources or training hours, and none of those can tell a useful report from a useless one.\n\n**Fast rule.** Questions about output quality need a metric that reads the output. Usage, resource and training-time numbers are operational.",
+   "sources": [
+    {
+     "title": "Create validation criteria for custom AI models",
+     "url": "https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/3-create-validation-criteria-custom-ai-models"
+    },
+    {
+     "title": "Test and evaluate AI workloads on Azure",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/test"
+    }
+   ]
   },
   {
    "id": "AB100-169",
@@ -9770,25 +10190,25 @@
      "id": "c1",
      "text": "Identify and address missing or inconsistent data.",
      "correct": true,
-     "exp": ""
+     "exp": "<b>Correct: gaps and mismatched values are what make data unclean, so you fix them before the agent reads it.</b> Microsoft's data preparation guidance covers handling empty cells, removing duplicates and standardizing formats. Blank comments or mixed rating scales would skew every monthly sentiment report built on them."
     },
     {
      "id": "c2",
      "text": "Sort the database by customer last name.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Changes the order and nothing else: every blank, duplicate and error is still there afterwards.</b> Sorting helps a person scan a list. Sentiment comes from what customers wrote, so having the surnames in alphabetical order gives the agent no better input."
     },
     {
      "id": "c3",
      "text": "Ensure that the size of the database does not exceed 100 GB.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Size isn't quality: a small database can be full of errors, and a large one can be clean.</b> Learn's advice is to index only relevant data because bigger indexes use more resources. That's an efficiency concern, and it sets no 100 GB limit for clean data."
     },
     {
      "id": "c4",
      "text": "Verify data privacy and security compliance.",
      "correct": false,
-     "exp": ""
+     "exp": "<b>Possible but not the best answer: compliance protects the data, and it doesn't clean it.</b> You should check privacy whenever feedback contains personal details. A fully compliant database can still hold blank or conflicting records, so this misses the stem's word <i>clean</i>."
     }
    ],
    "correct_count": 1,
@@ -9796,11 +10216,25 @@
    "origin": [
     "Exam bank #115"
    ],
-   "verification": "unverified",
-   "topic_group": "Not checked yet",
-   "topic": "Not checked yet",
-   "sources": [],
-   "answer": "**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation."
+   "topic_group": "Plan AI-powered business solutions",
+   "topic": "Analyze requirements",
+   "verification": "confirmed",
+   "confidence": "high",
+   "answer": "**Identify and address missing or inconsistent data.** The stem asks for data that's clean and fit for sentiment reporting. Filling or removing blanks and standardizing values does exactly that. Privacy checks matter too, but they answer who may use the data, and this question asks whether the data is usable.\n\n**Fast rule.** \"Clean\" points to missing values, duplicates and inconsistent formats. Privacy is governance, and sorting or size limits are distractors.",
+   "sources": [
+    {
+     "title": "Prepare data to use with Finance Agent (preview)",
+     "url": "https://learn.microsoft.com/en-us/copilot/finance/prepare-data/data-preparation"
+    },
+    {
+     "title": "Grounding Data Design for AI Workloads on Azure",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/grounding-data-design"
+    },
+    {
+     "title": "Review data for grounding accuracy, relevance, timeliness, cleanliness, and availability",
+     "url": "https://learn.microsoft.com/en-us/training/modules/analyze-requirements-ai-powered-business-solutions/3-review-data-grounding-accuracy-relevance-timeliness-cleanliness-availability"
+    }
+   ]
   },
   {
    "id": "AB100-170",

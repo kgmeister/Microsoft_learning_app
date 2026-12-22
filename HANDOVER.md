@@ -65,6 +65,9 @@ Run these from the repository root (Python packages: `pip install scikit-learn p
    `python scripts/grounding/merge.py --partial --version N` (N = one higher than the bank has now; drop `--partial` when
    nothing is left), `python scripts/check_banks.py`, `python scripts/owner_review.py`, `python -m pytest`.
 
+**Several agents at once.** Tell each to keep scratch scripts in its own folder (`/tmp/<batch>/`). Two that shared one
+overwrote each other's files once.
+
 **Pace.** Claude's page reader allows about 800 reads an hour for everything running at once, reset on the hour. A batch of
 20 needs 30 to 40 reads, so start at most 20 batches an hour. `wait_for_hour.py` handles the waiting. Searches return
 titles only, so nearly every fact costs one read.
@@ -85,6 +88,13 @@ A new subject is a new folder in `Question_banks/` plus an entry in `scripts/sub
 An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/banks.py` and `schema` in the banks.
 
 ## Change log
+
+### 2026-12-23: 1.00
+- Every question is checked against Microsoft Learn (1,441 of 1,441).
+- Four AZ-104 questions (exam bank #430, 432, 433, 434) sat under the wrong scenario in the source file. The right one is
+  rebuilt from their own explanations: `GUESTS` in `scripts/import_banks.py`.
+- Seven code questions now show the whole sample instead of one line (`SHOW_CODE`), and two garbled prompt pairs are fixed.
+- Release step: "Re-run all jobs" now updates the existing release. Before, it failed because the number was taken.
 
 ### 2026-12-23: 0.90, first checkpoint
 - Built the app: one page and one server for PC and Android, subject menu, updater for the app and each subject, portable

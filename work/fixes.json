@@ -65,6 +65,11 @@
    "AI103-221",
    "Content Safety in Foundry Control Plane Studio",
    "Content Safety Studio"
+  ],
+  [
+   "AZ104-324",
+   "You have an Azure virtual machine named VM1 that is connected to a virtual network.\\n\\nYou need to connect VM1 to a different virtual network named VNET2.\\n\\nYou have an Azure virtual machine named VM1 that is connected to a virtual network.\\n\\nYou need to connect VM1 to a different virtual network named VNET2.",
+   "You have an Azure virtual machine named VM1 that is connected to a virtual network.\\n\\nYou need to connect VM1 to a different virtual network named VNET2."
   ]
  ]
 }

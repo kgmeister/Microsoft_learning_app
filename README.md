@@ -12,9 +12,6 @@ subject, the same interface on a PC and on Android. It works offline.
 | AB-100 | Agentic AI Business Solutions Architect | concise |
 | GH-600 | Developing in Agentic AI Systems | concise |
 
-**This is a preview (0.90).** `STATUS.md` shows how many questions are checked so far. The rest are in the app too, marked
-"Not checked yet", and you can leave them out under Topics.
-
 Pick a subject from the menu at the top left, on any screen. Each subject keeps its own quiz in progress, so you can
 switch and come back.
 
@@ -60,7 +57,6 @@ Microsoft Learn is the authority (for GH-600 also GitHub Docs). After you submit
 
 | Badge | Meaning |
 |---|---|
-| Not checked yet | Only in 0.x preview versions: the source's own answer, not yet compared with Learn |
 | Verified on Learn | Learn supports the source's answer |
 | Two answers accepted | Learn backs one answer, the exam source keyed another. Learn's is graded; the source's scores too, because an exam may still use it |
 | Answer corrected | An answer nobody had confirmed didn't match Learn, so it was replaced |
@@ -82,5 +78,21 @@ tests/                   python -m pytest (pip install -r requirements-dev.txt; 
 ```
 
 Every push to `main` runs `.github/workflows/build.yml`: tests, the portable apps, the APK, and a release named
-`<src/VERSION>.<run number>`. The APK is signed with the key in two repository secrets, `ANDROID_KEYSTORE_BASE64` and
-`ANDROID_KEYSTORE_PASSWORD` (the same way as Folder_and_media_processing). Without them the release simply has no APK.
+`<src/VERSION>.<run number>`. The APK is signed with the key in two repository secrets.
+Without them the Android job fails and the release has no APK; the PC versions still build.
+
+### Signing key for the APK (once)
+
+In Git Bash, in a folder outside this repository. It asks for a new password twice:
+
+```
+export MSYS_NO_PATHCONV=1
+openssl req -x509 -newkey rsa:2048 -nodes -days 10950 -keyout key.pem -out cert.pem -subj "/CN=Cert Quiz"
+openssl pkcs12 -export -inkey key.pem -in cert.pem -name upload -out cert-quiz-key.p12
+base64 -w0 cert-quiz-key.p12 > cert-quiz-key.txt
+rm key.pem cert.pem
+```
+
+On GitHub, **Settings > Secrets and variables > Actions**: `ANDROID_KEYSTORE_BASE64` = the content of `cert-quiz-key.txt`,
+`ANDROID_KEYSTORE_PASSWORD` = the password. Back up `cert-quiz-key.p12` and the password: an APK signed with another key
+can't be installed over the old one.

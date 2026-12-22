@@ -45,6 +45,28 @@ Learn doesn't settle it, or the question is ambiguous. The key stays graded.
   - Graded: Microsoft Power BI
   - Why: **Microsoft Power BI.** The company runs several agents over several channels, so the view has to roll them up. Learn documents a Power BI template, the Copilot Studio agents report, that shows adoption, sessions, resolution and satisfaction for agents across an organization's channels. ⚖️ **Where the sources disagree.** The bank keys Power BI here. Microsoft Learn also describes built-in analytics in every Copilot Studio agent, covering outcomes, usage and satisfaction one agent at a time. If you read the stem as "how do I see agent performance", the built-in view fits. If you stress multiple
 
+## AI-103
+
+### Both accepted (1)
+
+Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and the key scores too.
+
+- **Q174** (Exam bank #116): You are creating an enrichment pipeline that will use Azure AI Search. The knowledge store contains unstructured JSON data and the text from scanned PDF documents. Which projection type should you use for each data type?
+  - Graded: Extracted text data: → Object projection
+  - Also accepted: Extracted text data: → File projection
+  - Why: **Object projection for the JSON data, and object projection for the extracted text.** Learn reserves file projections for images. Object projections save whole enriched documents as JSON, and extracted text sits in that document as a field. - **JSON data**: object projection, because it writes JSON documents to Blob Storage. - **Extracted text data**: object projection, because the text belongs to the enriched document and isn't an image. ⚖️ **Two answers accepted.** The exam bank keys file projection for the extracted text. Learn says file projections take only binary image files, which back
+
+### Disputed (2)
+
+Learn doesn't settle it, or the question is ambiguous. The key stays graded.
+
+- **Q84** (Exam bank #24): You need to configure Agent1 so that it satisfies the security and compliance requirements. Which capability should you use?
+  - Graded: prompt shields
+  - Why: **Prompt Shields.** That's the source's key, and it stays the graded answer. It stops the agent from obeying instructions that someone hid in the product sheets, which is one of the case study's security requirements. ⚖️ **Where the sources disagree.** The case study sets two content-safety requirements, and the stem doesn't say which one it means. The exam bank reads it as the hidden instructions, so it keys Prompt Shields. Microsoft Learn describes PII detection as the filter that removes personal data from answers, and that fits the rule about never revealing customer information. A real de
+- **Q164** (Exam bank #105): You have an Azure subscription. You need to create a new resource that will generate fictional stories in response to user prompts. The solution must ensure that the resource uses a customer-managed key to protect data. 
+  - Graded: Blank 1 → OpenAI; Blank 2 → --encryption
+  - Why: **OpenAI for the kind, and --encryption for the key settings.** The first creates a resource that can write stories, and the second points it at your own key in Key Vault. - **Blank 1**: OpenAI, because it's the kind dedicated to OpenAI's generative models. - **Blank 2**: `--encryption`, because it accepts the `keySource` and `keyVaultProperties` JSON. ⚖️ **Where the sources disagree.** Blank 2 is settled. For blank 1, the exam bank keys OpenAI, and Learn does document that kind for this purpose. Learn also recommends the newer Foundry resource (kind AIServices) for most cases, and it runs the
+
 ## AI-200
 
 ### Both accepted (1)
@@ -66,7 +88,7 @@ Learn doesn't settle it, or the question is ambiguous. The key stays graded.
 
 ## AZ-104
 
-### Both accepted (2)
+### Both accepted (3)
 
 Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and the key scores too.
 
@@ -78,14 +100,21 @@ Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and t
   - Graded: Hyper-V site; Storage account; Azure Recovery Services Vault; Replication policy
   - Also accepted: Hyper-V site; Azure Recovery Services Vault; Replication policy
   - Why: **Hyper-V site, storage account, Recovery Services vault and replication policy.** Together they describe what to protect, where the data goes, who manages it and how often it copies. - **Hyper-V site**: groups and registers the on-premises host. - **Storage account**: receives the replicated data, according to Learn. - **Recovery Services vault**: runs Site Recovery. - **Replication policy**: sets copy frequency and retention. ⚖️ **Two answers accepted.** The source's key lists only the Hyper-V site, the vault and the replication policy. Learn's requirements also name a storage account, altho
+- **Q433** (Exam bank #417): Your company's Azure solution makes use of Multi-Factor Authentication for when users are not in the office. The Per Authentication option has been configured as the usage model. After the acquisition of a smaller busine
+  - Graded: No
+  - Also accepted: Yes
+  - Why: **No, by today's documentation.** The usage model can't be changed on an existing provider, so the old fix was a new one. Since September 1, 2018 new MFA providers can no longer be created, which removes that fix. ⚖️ **Two answers accepted.** The exam bank keys yes, which reflects the time when a replacement provider was the way to change the usage model. Learn now rules that out, so it backs no. The bank's key still scores here because an exam may still use the older version. **Fast rule.** The usage model of an MFA provider is locked. Editing it always fails, and older exams accept only "cre
 
-### Disputed (2)
+### Disputed (3)
 
 Learn doesn't settle it, or the question is ambiguous. The key stays graded.
 
 - **Q29** (MS Level Up Q29): You are deploying an app, at MediLink Health, that requires custom domains, SSL certificates, and daily backups. Which App Service Plan tiers support these requirements? (Choose 2)
   - Graded: Premium; Standard
   - Why: **Standard and Premium.** Both support custom domains, certificates and daily backups, and they're the everyday production tiers. The two base tiers fail: neither offers certificates for your own domain or any backups. - **Standard:** the lowest tier offered here that meets every requirement. - **Premium:** the same features with more power and more backups per day. ⚖️ **Where the sources disagree.** The source's key accepts only Standard and Premium. Learn's tables show that Isolated also has all three features, so three tiers qualify for a two-answer question. We keep the key because nothing
+- **Q153** (Exam bank #99): You have a Microsoft Entra tenant configured as shown in the following exhibit. [image] The tenant includes the identities shown in the following table. [image] You purchase a Microsoft Fabric license. To which identitie
+  - Graded: User1 only
+  - Why: **User1 only**, by the source's key. A user account can always take a license directly. The exhibit shows Microsoft Fabric being bought in a Free tenant, and the exam's logic is that assigning licenses through a group needs Microsoft Entra ID P1. ⚖️ **Where the sources disagree.** The exam bank says group-based licensing needs P1, so both groups drop out. Microsoft Learn's current page on group licensing accepts security groups and Microsoft 365 groups and states no edition, which would allow all three identities. Learn never confirms that a Free tenant qualifies, so the source's key stays gra
 - **Q251** (Exam bank #209): You have an Azure App Service web app named app1. You configure autoscaling as shown in the following exhibit. [image] You configure the autoscale rule criteria as shown in the following exhibit. [image] Use the drop-dow
   - Graded: After CPU usage has reached 80 percent for 15 minutes, → 3 instances; Once the first scale-out instance is created, the minimum time before an additional instan → 5 minutes
   - Why: **3 instances, then a 5-minute wait before another one.** Starting at 1, the source counts a scale-out once CPU has been high for the ten-minute duration, and a second after the cool down. - **After 15 minutes at 80 percent**: 3 instances, because the additions land at about minutes 10 and 15. - **Minimum gap**: 5 minutes, because that's the Cool down value and it alone blocks the rule. ⚖️ **Where the sources disagree.** The first exhibit labels the rule Average, which supports 3. The second sets Time aggregation to Maximum. Learn defines that setting as the way samples in the window are combi

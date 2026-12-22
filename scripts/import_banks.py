@@ -75,6 +75,14 @@ PORTAL_Q = {("AI-200", 1, 1), ("AI-200", 2, 7), ("AI-200", 2, 30), ("AZ-104", 1,
             ("AZ-305", 4, 40), ("GH-600", 2, 20)}
 
 SCENARIO_102 = {}
+# The scrape put these four under the scenario before them. Their own explanations name the right one: a CSV file with
+# 500 external users who each need a guest account.
+GUESTS = ("AZ-104", (430, 432, 433, 434), "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\n"
+          "You need to create a guest user account in the tenant for each of the 500 external users.")
+# Code samples with blank lines or labels of their own: show the whole sample and number the gaps.
+SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508)}
+LABELS = {("AZ-104", 507): ["User1 can _____ LB1.", "User1 can _____ the resource group."],
+          ("AZ-104", 229): ["The average CPU percentage is calculated _____ per day", "ASP1 must be _____ to optimize CPU usage"]}
 ALIAS = {}          # image file -> the copy that is kept ("" = a blank placeholder), filled by scan_images()
 def scan_images(code):
     import hashlib
@@ -139,6 +147,7 @@ def q_json(code, q):
         if area["type"] == "dropdown": d.update(template="", blanks=[{"id": f"b{i}", "label": l, "answer": a, "options": o} for i, (l, a, o) in enumerate(area["blanks"])])
     grp = d.get("group")
     if (code, n) == ("AB-100", 102): grp = SCENARIO_102      # the scrape dropped it here and kept it on 103 and 104
+    if code == GUESTS[0] and n in GUESTS[1]: grp = dict(grp, content=GUESTS[2])
     if grp and grp["type"] == "scenario":           # a Yes/No series must carry its scenario: questions are shuffled
         stem = grp["content"] + "\n\n" + stem
     out = {"_ref": f"J-{n}", "source": "exambank", "key_source": "exam-bank", "stem": re.sub(r"^#{1,6} (.+)$", r"**\1**", tidy(stem), flags=re.M),
@@ -151,12 +160,13 @@ def q_json(code, q):
         if n in v:
             out["case"] = k
     tpl = d["template"]
-    if tpl and n not in SEQUENCE.get(code, ()) and (q["type"] == "drag_drop" or "\n\n" not in tpl and not re.match(r"^\w[^\n]*\.$", tpl)) \
-            and not all(b["label"].strip() for b in d["blanks"] or [{"label": ""}]):        # code with gaps: show it, number the gaps
+    if (code, n) in SHOW_CODE or (tpl and n not in SEQUENCE.get(code, ()) and (q["type"] == "drag_drop" or "\n\n" not in tpl and not re.match(r"^\w[^\n]*\.$", tpl)) \
+            and not all(b["label"].strip() for b in d["blanks"] or [{"label": ""}])):        # code with gaps: show it, number the gaps
         ids = [b["id"] for b in d["blanks"]] or [s["id"] for s in d["slots"]]
         for i, b in enumerate(ids): tpl = tpl.replace("{{%s}}" % b, f"[blank {i+1}]")
         out["stem"] += "\n\n```\n" + tpl.replace("$$", "$").strip() + "\n```"
         d["blanks"] = [dict(b, label=f"Blank {i+1}") for i, b in enumerate(d["blanks"])]
+    if (code, n) in LABELS: d["blanks"] = [dict(b, label=l) for b, l in zip(d["blanks"], LABELS[code, n])]
     if area and "prompts" in area:
         out.update(type="matching", choices=[{"id": a, "text": b} for a, b in area["choices"]], prompts=[{"id": f"p{i+1}", "text": t, "answer": a} for i, (t, a) in enumerate(area["prompts"])])
     elif area and "right" in area:

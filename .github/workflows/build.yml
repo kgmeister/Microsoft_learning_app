@@ -159,10 +159,15 @@ jobs:
           printf '%s\n' "${files[@]}"
           android="Android: CertQuiz.apk. Open it on the phone and tap Install."
           [ -f artifacts/android/CertQuiz.apk ] || android="Android: no APK in this build (Android build: ${{ needs.android.result }})."
-          gh release create "$VERSION" "${files[@]}" \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION (${GITHUB_SHA::7})" \
-            --notes "Windows: CertQuiz-windows.zip. Before unzipping: right-click the zip > Properties > tick Unblock, then unzip anywhere and double-click 'Cert Quiz.cmd'.
+          notes="Windows: CertQuiz-windows.zip. Before unzipping: right-click the zip > Properties > tick Unblock, then unzip anywhere and double-click 'Cert Quiz.cmd'.
           macOS (Apple silicon) and Linux: CertQuiz-macos-arm64.tar.gz, CertQuiz-linux-x64.tar.gz. See the README for the first start.
           ${android}
           Later updates come from 'Updates' in the app: the app itself, or only the subjects you pick.
-          commit: ${GITHUB_SHA}" --latest
+          commit: ${GITHUB_SHA}"
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then      # "Re-run all jobs" keeps the number
+            gh release upload "$VERSION" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$VERSION" --notes "$notes" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$VERSION" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "$VERSION (${GITHUB_SHA::7})" --notes "$notes" --latest
+          fi

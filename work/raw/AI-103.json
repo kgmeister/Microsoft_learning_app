@@ -2679,7 +2679,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
-   "stem": "You have a Python application named App1 that integrates with a Microsoft Foundry project named Project1. You need App1 to meet the following requirements:\n\n- Authenticate by using a Microsoft Entra managed identity.\n- Send prompts to a deployed model using the Azure OpenAI Responses API.\n\nHow should you complete the Python code?",
+   "stem": "You have a Python application named App1 that integrates with a Microsoft Foundry project named Project1. You need App1 to meet the following requirements:\n\n- Authenticate by using a Microsoft Entra managed identity.\n- Send prompts to a deployed model using the Azure OpenAI Responses API.\n\nHow should you complete the Python code?\n\n```\nfrom azure.identity import DefaultAzureCredential\nfrom azure.ai.projects import AIProjectClient\n\ncredential = [blank 1]()\n\nproject_client = AIProjectClient(\n    endpoint=\"https://contosoai.services.ai.azure.com/api/projects/project1\",\n    credential=credential,\n)\n\nwith project_client.get_openai_client() as openai_client:\n    response = openai_client.responses.[blank 2](\n        model=\"trail-guide-chat\",\n        input=\"Create a 3-day hiking itinerary near Seattle.\",\n    )\n\n    print(response.output_text)\n```",
    "choices": [
     {
      "id": "p1a",
@@ -2715,12 +2715,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "credential = _____()",
+     "text": "Blank 1",
      "answer": "p1c"
     },
     {
      "id": "p2",
-     "text": "response = openai_client.responses._____(",
+     "text": "Blank 2",
      "answer": "p2b"
     }
    ],
@@ -4358,7 +4358,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
-   "stem": "You have a Microsoft Foundry project containing an agent named PaymentAgent. PaymentAgent has a function tool that issues customer refunds through an external API. You are authoring a workflow in YAML and need the workflow to pause for human approval, proceeding to the refund step only once approval has been granted.\n\nHow should you complete the workflow definition?",
+   "stem": "You have a Microsoft Foundry project containing an agent named PaymentAgent. PaymentAgent has a function tool that issues customer refunds through an external API. You are authoring a workflow in YAML and need the workflow to pause for human approval, proceeding to the refund step only once approval has been granted.\n\nHow should you complete the workflow definition?\n\n```\nsteps:\n  - id: propose_refund\n    type: agent\n    agent: PaymentAgent\n\n  - id: approval\n    type: [blank 1]\n\n  - id: execute_refund\n    type: agent\n    agent: PaymentAgent\n    condition: [blank 2]\n```",
    "choices": [
     {
      "id": "p1a",
@@ -4394,12 +4394,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "type: _____",
+     "text": "Blank 1",
      "answer": "p1a"
     },
     {
      "id": "p2",
-     "text": "condition: _____",
+     "text": "Blank 2",
      "answer": "p2a"
     }
    ],
@@ -4800,7 +4800,7 @@
    "source": "exambank",
    "original_format": "hotspot",
    "case": "contoso",
-   "stem": "Contoso needs the marketing department to be able to generate videos using the model deployed to Project2. Complete the Python code shown by selecting the correct method for each dropdown.",
+   "stem": "Contoso needs the marketing department to be able to generate videos using the model deployed to Project2. Complete the Python code shown by selecting the correct method for each dropdown.\n\n```\nimport time\nfrom openai import OpenAI\nclient = OpenAI(\n    base_url= \"https://Contoso.openai.azure.com/openai/v1/\",\n    api_key=…,\n)\nvideo = client.videos.[blank 1](\n    model=deployment_name,\n    prompt= \"A video of our products\",\n)\nwhile video.status not in [\"completed\", \"failed\", \"cancelled\"]:\n    time.sleep(20)\n    video = client.videos.[blank 2](video.id)\n\n    print(video.status)\n```",
    "choices": [
     {
      "id": "p1a",
@@ -4846,12 +4846,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "video = client.videos._____(",
+     "text": "Blank 1",
      "answer": "p1a"
     },
     {
      "id": "p2",
-     "text": "video = client.videos._____(video.id)",
+     "text": "Blank 2",
      "answer": "p2d"
     }
    ],
@@ -4909,7 +4909,7 @@
    "source": "exambank",
    "original_format": "hotspot",
    "case": "contoso",
-   "stem": "You need to ensure that Agent1Dev Team can access Agent1. The solution must meet the security and compliance requirements.\n\nHow should you complete the Python code?",
+   "stem": "You need to ensure that Agent1Dev Team can access Agent1. The solution must meet the security and compliance requirements.\n\nHow should you complete the Python code?\n\n```\nfrom azure.identity import DefaultAzureCredential\nfrom azure.ai.projects import AIProjectClient\nfrom azure.core.credentials import AzureKeyCredential\nmyEndpoint = \"https://contoso.services.ai.azure.com/api/projects/project1\"\nproject_client = AIProjectClient(\n    endpoint=myEndpoint,\n    credential=[blank 1],\n)\nmyAgent = \"Agent1\"\nagent = project_client.agents.[blank 2](agent_name=myAgent)\n\nprint(f \"Retrieved agent: {agent.name}\")\n```",
    "choices": [
     {
      "id": "p1a",
@@ -4945,12 +4945,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "from azure.core.credentials import AzureKeyCredential",
+     "text": "Blank 1",
      "answer": "p1b"
     },
     {
      "id": "p2",
-     "text": "agent = project_client.agents._____(agent_name=myAgent)",
+     "text": "Blank 2",
      "answer": "p2b"
     }
    ],
@@ -6873,7 +6873,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
-   "stem": "You need to create a new resource that will be used to perform sentiment analysis and optical character recognition (OCR). The solution must meet the following requirements:\n\n- Use a single key and endpoint to access multiple services.\n- Consolidate billing for future services that you might use.\n- Support the use of Azure Vision in Foundry Tools in the future.\n\nHow should you complete the HTTP request to create the new resource?",
+   "stem": "You need to create a new resource that will be used to perform sentiment analysis and optical character recognition (OCR). The solution must meet the following requirements:\n\n- Use a single key and endpoint to access multiple services.\n- Consolidate billing for future services that you might use.\n- Support the use of Azure Vision in Foundry Tools in the future.\n\nHow should you complete the HTTP request to create the new resource?\n\n```\n[blank 1] https://management.azure.com/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/RG1/providers/Microsoft.CognitiveService/accounts/CS1?api-version=2021-04-30\n{\n    \"location\": \"West US\",\n    \"kind\": \"[blank 2]\",\n\n    \"sku\": {\n        \"name\": \"S0\"\n    },\n    \"properties\": {},\n    \"identity\": {\n        \"type\": \"SystemAssigned\"\n    }\n}\n```",
    "choices": [
     {
      "id": "p1a",
@@ -6909,12 +6909,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "_____ https://management.azure.com/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/RG1/providers/Microsoft.CognitiveService/accounts/CS1?api-version=2021-04-30",
+     "text": "Blank 1",
      "answer": "p1c"
     },
     {
      "id": "p2",
-     "text": "\"kind\": \"_____\",",
+     "text": "Blank 2",
      "answer": "p2a"
     }
    ],
@@ -8523,7 +8523,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
-   "stem": "You have a configurable guardrail in a Microsoft Foundry project.\n\nA Python application has a text blocklist named `ConfidentialTerms` that already contains terms to detect in user messages. Each incoming user message is stored in `input_text`.\n\nYou plan to moderate `input_text` before sending the text to a language model.\n\nYou need to analyze `input_text` by using the existing blocklist.\n\nHow should you complete the code?",
+   "stem": "You have a configurable guardrail in a Microsoft Foundry project.\n\nA Python application has a text blocklist named `ConfidentialTerms` that already contains terms to detect in user messages. Each incoming user message is stored in `input_text`.\n\nYou plan to moderate `input_text` before sending the text to a language model.\n\nYou need to analyze `input_text` by using the existing blocklist.\n\nHow should you complete the code?\n\n```\n...\n\nblocklist_name = “ConfidentialTerms”\n\nclient = ContentSafetyClient(endpoint, credential)\n\nrequest = [blank 1] (\n\n    text=input_text,\n\n    blocklist_names=[blocklist_name],\n\n    halt_on_blocklist_hit=False\n\n)\n\nanalysis_result = [blank 2] (request)\n\n...\n```",
    "choices": [
     {
      "id": "p1a",
@@ -8569,12 +8569,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "request = _____ (",
+     "text": "Blank 1",
      "answer": "p1c"
     },
     {
      "id": "p2",
-     "text": "analysis_result = _____ (request)",
+     "text": "Blank 2",
      "answer": "p2c"
     }
    ],
