@@ -6,9 +6,9 @@ subject, the same interface on a PC and on Android. It works offline.
 | Subject | Exam | Explanations |
 |---|---|---|
 | AZ-305 | Designing Microsoft Azure Infrastructure Solutions | full lessons |
-| AZ-104 | Microsoft Azure Administrator | concise |
+| AZ-104 | Microsoft Azure Administrator | full lessons |
 | AI-200 | Developing AI Cloud Solutions on Azure | concise |
-| AI-103 | Developing AI Apps and Agents on Azure | concise |
+| AI-103 | Developing AI Apps and Agents on Azure | full lessons |
 | AB-100 | Agentic AI Business Solutions Architect | concise |
 | GH-600 | Developing in Agentic AI Systems | concise |
 

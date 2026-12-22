@@ -92,6 +92,12 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-23: Full lessons for AZ-104 and AI-103
+- Every AZ-104 and AI-103 question has the full PL-400 style lesson (walkthrough, table, beginner trap, exam technique).
+  AB-100, AI-200 and GH-600 follow the same way (`UPGRADE.md`).
+- Re-reading Learn also corrected small inaccuracies in the concise texts; `work/reports/AZ104-b1*.md` and
+  `AI103-b2*.md` list them. Verdicts changed: AZ-104 #162 is now disputed, #153 confirmed.
+
 ### 2026-12-23: Home button
 - **Home** on every screen goes to the list of subjects. The subject keeps its place, and its card says "Quiz in progress".
   Android's back button goes quiz > subject > Home > out.
