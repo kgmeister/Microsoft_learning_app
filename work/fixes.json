@@ -1,0 +1,70 @@
+{
+ "held": {
+  "AZ104-575": "It depends on a case study that the extraction doesn't include, so it can't be answered fairly. Add the case text to use it."
+ },
+ "case": {
+  "AZ305-147": "fabrikam"
+ },
+ "replace": [
+  [
+   "AZ305-319",
+   "(GZRSJ",
+   "(GZRS)"
+  ],
+  [
+   "AZ305-080",
+   "Litware.com.tenant",
+   "Litware.com tenant"
+  ],
+  [
+   "AZ305-178",
+   "onmicrosft.com",
+   "onmicrosoft.com"
+  ],
+  [
+   "AZ305-329",
+   "Vault!",
+   "Vault1."
+  ],
+  [
+   "AZ305-330",
+   "Vault!",
+   "Vault1."
+  ],
+  [
+   "AZ305-331",
+   "Vault!",
+   "Vault1."
+  ],
+  [
+   "AZ305-330",
+   "fabiikam.com",
+   "fabrikam.com"
+  ],
+  [
+   "AZ305-315",
+   "deploylfNotExists",
+   "deployIfNotExists"
+  ],
+  [
+   "AZ305-130",
+   "computer tier",
+   "compute tier"
+  ],
+  [
+   "AB100-067",
+   "(AIM)",
+   "(ALM)"
+  ],
+  [
+   "AI103-146",
+   "vendor contact documents",
+   "vendor contract documents"
+  ],
+  [
+   "AI103-221",
+   "Content Safety in Foundry Control Plane Studio",
+   "Content Safety Studio"
+  ]
+ ]
+}

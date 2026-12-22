@@ -1,0 +1,9 @@
+# The updater compares files with git's hash of the repository copy, so every checkout must hold the same bytes.
+* text=auto
+/src/** text eol=lf
+/src/**/*.png -text
+/src/**/*.ico -text
+/Question_banks/** -text
+/legacy/** -text
+*.cmd text eol=crlf
+*.sh text eol=lf

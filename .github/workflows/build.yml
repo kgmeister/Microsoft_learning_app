@@ -1,0 +1,168 @@
+# On every push to main: test, build the portable apps (Windows, macOS, Linux) and the Android APK, and publish them as
+# the latest GitHub release "<VERSION>.<run number>". The apps' "Updates" screen reads that release's manifest.json.
+# Do not rename this file: the run number restarts for a renamed workflow, and the APK's build number comes from it
+# (Android refuses an "update" with a lower build number).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write          # needed to create the release
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      apk_version: ${{ steps.v.outputs.apk_version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Version
+        id: v
+        run: |
+          base=$(cat src/VERSION)
+          echo "version=$base.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+          # Flutter wants numbers without leading zeros: 1.00.7 -> 1.0.7
+          echo "apk_version=$(echo "$base" | awk -F. '{print $1+0 "." $2+0}').$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+      - name: Tests
+        run: |
+          python -m pip install -q -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+          python -m pytest -q
+      - name: Release manifest
+        run: python scripts/make_manifest.py "${{ steps.v.outputs.version }}" "$GITHUB_SHA" manifest.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: manifest
+          path: manifest.json
+          if-no-files-found: error
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    env:
+      CERTQUIZ_VERSION: ${{ needs.test.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python scripts/make_portable.py --archive
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/CertQuiz-windows.zip
+          if-no-files-found: error
+
+  unix:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      CERTQUIZ_VERSION: ${{ needs.test.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Relocatable Python (python-build-standalone)
+        run: |
+          python -m pip install -q uv
+          uv python install 3.12 --install-dir "$RUNNER_TEMP/py"
+          echo "PORTABLE_PY=$(ls -d "$RUNNER_TEMP"/py/cpython-3.12.*-* | head -n 1)" >> "$GITHUB_ENV"
+      - run: python scripts/make_portable.py --archive --python "$PORTABLE_PY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}
+          path: dist/CertQuiz-*.tar.gz
+          if-no-files-found: error
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Flet build tools
+        run: python -m pip install "flet==1.1.2" "flet-cli==1.1.2"
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secrets ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD are not set. Every APK must be signed with the same key, or Android refuses to install it as an update."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload-keystore.p12"
+      - name: Put the question banks and the version into the app
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "src")
+          import updater
+          h = updater.tree_hash(updater.tree(updater.APP_DIR))
+          json.dump({"version": "${{ needs.test.outputs.version }}", "commit": os.environ["GITHUB_SHA"], "app_hash": h}, open("src/build_info.json", "w"))
+          PY
+          cp -r Question_banks src/Question_banks
+          rm -rf src/__pycache__
+          cat src/build_info.json
+      - name: Build APK
+        env:
+          FLET_ANDROID_SIGNING_KEY_STORE: ${{ runner.temp }}/upload-keystore.p12
+          FLET_ANDROID_SIGNING_KEY_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          FLET_ANDROID_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          FLET_ANDROID_SIGNING_KEY_ALIAS: upload
+        run: flet build apk --yes -v --build-number "$GITHUB_RUN_NUMBER" --build-version "${{ needs.test.outputs.apk_version }}" -o apk_out
+      - name: Name the APK and check what is inside
+        run: |
+          apk=$(ls apk_out/*.apk | head -n 1); test -n "$apk"; mv "$apk" CertQuiz.apk
+          unzip -p CertQuiz.apk assets/app.zip > app.zip
+          unzip -l app.zip | grep -E "web/app.js|Question_banks/AZ-305/AZ-305.json"
+          unzip -p app.zip build_info.json | grep -q "${{ needs.test.outputs.version }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: CertQuiz.apk
+          if-no-files-found: error
+
+  release:
+    needs: [test, windows, unix, android]
+    # Publish when the Windows build worked; the others are attached when their build worked too.
+    if: ${{ always() && needs.test.result == 'success' && needs.windows.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.test.outputs.version }}
+        run: |
+          mapfile -t files < <(find artifacts -type f | sort)
+          printf '%s\n' "${files[@]}"
+          android="Android: CertQuiz.apk. Open it on the phone and tap Install."
+          [ -f artifacts/android/CertQuiz.apk ] || android="Android: no APK in this build (Android build: ${{ needs.android.result }})."
+          gh release create "$VERSION" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION (${GITHUB_SHA::7})" \
+            --notes "Windows: CertQuiz-windows.zip. Before unzipping: right-click the zip > Properties > tick Unblock, then unzip anywhere and double-click 'Cert Quiz.cmd'.
+          macOS (Apple silicon) and Linux: CertQuiz-macos-arm64.tar.gz, CertQuiz-linux-x64.tar.gz. See the README for the first start.
+          ${android}
+          Later updates come from 'Updates' in the app: the app itself, or only the subjects you pick.
+          commit: ${GITHUB_SHA}" --latest

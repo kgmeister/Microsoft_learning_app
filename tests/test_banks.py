@@ -1,0 +1,23 @@
+"""Every question bank: structure, grounding fields, images, and the promises the app makes about them."""
+import json
+from pathlib import Path
+import pytest
+from check_banks import problems
+ROOT = Path(__file__).resolve().parents[1]
+FILES = sorted((ROOT / "Question_banks").glob("*/*.json"))
+
+def test_all_subjects_are_there():
+    assert {"AB-100", "AI-103", "AI-200", "AZ-104", "AZ-305", "GH-600"} <= {f.stem for f in FILES}
+
+@pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
+def test_bank(f):
+    assert f.parent.name == f.stem
+    assert b"\r" not in f.read_bytes(), "banks are stored with LF line ends: the updater compares exact bytes"
+    assert problems(json.loads(f.read_text(encoding="utf-8")), f.parent) == []
+
+@pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
+def test_quotes_stay_short(f):
+    import re
+    for q in json.loads(f.read_text(encoding="utf-8"))["questions"]:
+        t = " ".join([c["exp"] for c in q["choices"]] + [q.get(k, "") for k in ("answer", "walkthrough", "exam_technique")])
+        for x in re.findall(r"<q>(.*?)</q>", t, re.S): assert len(x.split()) <= 14, (q["id"], x)

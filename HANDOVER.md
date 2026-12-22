@@ -1,0 +1,94 @@
+# Handover
+
+Read this first, then `STATUS.md` (how far things are, what's next) and `README.md` (for users). Keep all three current:
+add a dated entry at the top of **Change log** with every change.
+
+## What this is
+
+Cert Quiz: one quiz app for several certifications. Interface and quiz behaviour come from the PL-400 quiz app
+(`SG_GECO-AI_PL-400-quizapp`), packaging and update logic from `Folder_and_media_processing`.
+
+## Design decisions
+
+- **One interface, one backend.** The page (`src/web/`) is plain HTML/CSS/JS. `src/server.py` serves it on 127.0.0.1 with
+  Python's standard library only. A PC shows it in a Chromium app window; the APK runs the same server inside Flet and
+  shows it in a web view (Flet's WebView doesn't exist on Windows or Linux, which is why the PC doesn't use Flet).
+- **No packages on a PC.** Portable builds carry a bare Python. Don't add a dependency without a strong reason.
+- **State lives in `data/state.json`**, not in the browser, so it travels with the portable folder.
+- **A bank is one JSON file** plus `assets/`. Text fields are markdown with four inline tags: `<q>` (Learn's words), `<i>`
+  (words from the question), `<b>`, `<code>`. `md()` in app.js neutralises every other tag.
+- **Explanations never name an option by letter.** That's what makes "Shuffle answer options" safe. Keep it that way.
+- **Quotes from Learn**: at most 14 words, at most one per source page per question. Tests enforce the length.
+- **Bank `version`**: a whole number. Raise it with every change to a bank, and set `updated`. The updater compares file
+  hashes, but it treats a bank with a higher local version as "newer than the release" and leaves it alone.
+- **Release = manifest.** `scripts/make_manifest.py` lists every app and bank file with git's hash. `src/updater.py`
+  compares with that list. Banks are stored `-text` in `.gitattributes`: a line-ending conversion would look like a change.
+- **Preview until 1.00.** While `src/VERSION` starts with `0.`, questions marked `unverified` are allowed and the app labels
+  them "Not checked yet". From 1.00 the tests reject them.
+- **Never change** `org` / `name` in `pyproject.toml` (Android package id) or the name of `build.yml` (build numbers).
+
+## Bank format
+
+`{schema, code, title, cert, emoji, exam, links, domains, version, updated, sources, cases, questions, held}`.
+A question: `id, number, type, source, stem, choices[{id, text, correct, exp, position, for}], prompts[{id, text, answer,
+dump_alt}], correct_count, dump_alt, case, key_source, origin, topic_group, topic, verification, confidence, retired,
+original_answer, answer, walkthrough, exam_technique, sources`. `scripts/check_banks.py` is the exact contract.
+
+- `type`: single-select, multi-select, yes-no, matching, ordering.
+- `verification`: confirmed, dual-accepted (`dump_alt` = the source's key, also scores), corrected (`original_answer`),
+  disputed.
+- `key_source`: portal (MS Level Up scored it), own (never confirmed), exam-bank.
+- `origin`: every source question merged into this one. `held`: questions kept out of quizzes, and why.
+
+## Continuing the Microsoft Learn check
+
+Every question has an ID that never changes (`AZ104-251`), also inside the finished bank.
+
+| Where | What |
+|---|---|
+| `legacy/question-bank-sources/` | the original .md and .json files with their pictures |
+| `work/raw/<CODE>.json` | those, merged and without repeats. Made by `scripts/import_banks.py work/raw` |
+| `work/out/<ID>.md` | one finished, checked question each. No file means not checked yet |
+| `work/reports/<batch>.md` | what each checking batch found odd |
+| `work/fixes.json` | typo fixes, questions to hold back, case studies to attach. Applied by `merge.py` |
+| `Question_banks/` | the result the app reads. Made by `merge.py`, never edited while the check is unfinished |
+
+Run these from the repository root (Python packages: `pip install scikit-learn pillow`):
+
+1. `python scripts/grounding/progress.py`: what's left per subject.
+2. `python scripts/grounding/make_batches.py`: writes the unchecked questions to `work/batches/*.md`, about 20 each.
+   For one subject: `make_batches.py AZ-104 50` (50 is the first batch number).
+3. For each batch, give a Claude agent this task: *Read `scripts/grounding/BRIEF.md` in full, then the teaching contract
+   and exemplar it names, then do batch NAME (`work/batches/NAME.md`) exactly as the brief says. Do the work yourself.*
+   It writes `work/out/<ID>.md` files, so stopping halfway loses nothing.
+4. `python scripts/grounding/check_item.py --all`, then
+   `python scripts/grounding/merge.py --partial --version N` (N = one higher than the bank has now; drop `--partial` when
+   nothing is left), `python scripts/check_banks.py`, `python scripts/owner_review.py`, `python -m pytest`.
+
+**Pace.** Claude's page reader allows about 800 reads an hour for everything running at once, reset on the hour. A batch of
+20 needs 30 to 40 reads, so start at most 20 batches an hour. `wait_for_hour.py` handles the waiting. Searches return
+titles only, so nearly every fact costs one read.
+
+**New source files.** Put them in `legacy/question-bank-sources/<CODE>/`, add the file to `JSON_BANK` in
+`scripts/import_banks.py`, list its repeats in `MERGE` and its case-study questions in `CASE_OF`, and import to a temporary
+folder first: existing IDs must not move (new questions go at the end). Then replace `work/raw`.
+
+## Adding or changing questions (once the check is finished)
+
+1. Edit `Question_banks/<CODE>/<CODE>.json`. Every new or changed answer needs a Learn page that supports it. The rules
+   are in `scripts/grounding/BRIEF.md`, the voice in `Teaching-model.md` and `exemplar.md` next to it.
+2. Raise `version`, set `updated`, run `python scripts/check_banks.py`, `python scripts/owner_review.py`, then
+   `python -m pytest`.
+3. Push. Users then see that subject under Updates.
+
+A new subject is a new folder in `Question_banks/` plus an entry in `scripts/subjects.py`. The app finds it by itself.
+An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/banks.py` and `schema` in the banks.
+
+## Change log
+
+### 2026-12-23: 0.90, first checkpoint
+- Built the app: one page and one server for PC and Android, subject menu, updater for the app and each subject, portable
+  builds and APK through GitHub Actions.
+- Merged 1,839 source questions into 1,441 (13 of the removed ones are repeats inside the second AI-103 and AB-100 files), plus 11 held back.
+- Put the case studies back on questions that had lost them (AZ-305, AZ-104, AI-103, AB-100).
+- Import fix: options that differ only in symbols are now kept apart (AI-103 bank #103, AB-100 bank #57 had a wrong key).

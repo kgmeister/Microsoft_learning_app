@@ -1,0 +1,2166 @@
+{
+ "schema": 1,
+ "code": "GH-600",
+ "title": "Developing in Agentic AI Systems",
+ "cert": "GitHub Certified: Agentic AI Developer",
+ "emoji": "🤖",
+ "exam": {
+  "minutes": 100,
+  "questions": "40-60",
+  "pass_mark": 70,
+  "skills_as_of": "2026-05-04"
+ },
+ "links": [
+  {
+   "label": "GH-600 study guide",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600"
+  }
+ ],
+ "domains": [
+  {
+   "name": "Prepare agent architecture and SDLC processes",
+   "weight": "15-20%",
+   "topics": [
+    "Agents in the SDLC",
+    "Planning, reasoning, and action boundaries",
+    "Observability and control"
+   ]
+  },
+  {
+   "name": "Implement tool use and environment interaction",
+   "weight": "20-25%",
+   "topics": [
+    "Agent tools",
+    "MCP servers",
+    "Development environments",
+    "Safe execution and error handling"
+   ]
+  },
+  {
+   "name": "Manage memory, state, and execution",
+   "weight": "10-15%",
+   "topics": [
+    "Agent memory strategies",
+    "State and context drift",
+    "Continuity across tools and environments"
+   ]
+  },
+  {
+   "name": "Perform evaluation, error analysis, and tuning",
+   "weight": "15-20%",
+   "topics": [
+    "Success criteria and evaluation signals",
+    "Failure analysis and root causes",
+    "Tuning agent behavior"
+   ]
+  },
+  {
+   "name": "Orchestrate multi-agent coordination",
+   "weight": "15-20%",
+   "topics": [
+    "Multi-agent workflows",
+    "Multi-agent observability",
+    "Multi-agent failures",
+    "Agent lifecycle"
+   ]
+  },
+  {
+   "name": "Implement guardrails and accountability",
+   "weight": "10-15%",
+   "topics": [
+    "Autonomy levels",
+    "Guardrails and human-in-the-loop"
+   ]
+  }
+ ],
+ "version": 1,
+ "updated": "2026-12-23",
+ "sources": [
+  {
+   "key": "levelup",
+   "label": "MS Level Up",
+   "note": "Practice sets from the MS Level Up portal"
+  }
+ ],
+ "cases": {
+  "zava": {
+   "title": "ZAVA",
+   "body": "### Company Background\nZAVA is a mid-size retail technology company that maintains internal tooling and customer-facing services in GitHub. Engineering leadership has approved a pilot to introduce agentic AI into the software development lifecycle to reduce repetitive engineering work while preserving governance and human accountability.\n### Current Environment\nAll ZAVA source code is hosted in GitHub repositories, and pull requests are the established unit of contribution for both human developers and any future agents. Release branches already carry branch protection rules. Several teams also operate internal enterprise systems and APIs that a future agent may need to reach.\n### Technologies Used\nGitHub repositories and pull requests; GitHub Actions; an agent following the Plan → Act → Evaluate lifecycle; MCP (Model Context Protocol) for tool discovery and invocation (MCP Client, MCP Server, and Agent roles); self-hosted infrastructure for internal enterprise system access; protected environments for production deployments.\n### Business Requirements\n- Reduce repetitive engineering work through agent automation without sacrificing code quality.\n- Allow a single pilot agent to independently propose repository changes for one service.\n- Ensure engineering leadership can review and approve the agent's proposed plan before any code changes are executed.\n- Keep accountability for approved changes with people, not the AI agent.\n### Technical Requirements\n- The agent must follow the Plan → Act → Evaluate lifecycle and produce a reviewable planning artifact before taking any action.\n- Because the underlying model cannot directly interact with external systems, the agent must use tools to read repository content, run workflows, and open pull requests.\n- Tool access must be implemented through MCP: an MCP Client requests available tools, an MCP Server exposes tools and resources, and the agent selects and invokes them.\n- The execution environment must match the task: GitHub Actions for repository automation, self-hosted infrastructure for internal enterprise system access, and protected environments for anything reaching production.\n- The agent's execution scope must be restricted to a specific repository and specific branches, with clear boundaries on which files or directories it may modify.\n### Security Requirements\n- Apply least-privilege access: separate read-only operations (searching repository files, analyzing issues) from write operations (creating branches, opening pull requests), and grant only what the current task requires.\n- Validate tool responses before the agent continues execution, and avoid connecting tools that are not required for the task.\n- Store any credentials the agent's tools need in managed secret stores rather than hardcoding them.\n- Require pull request review and branch protection before any agent-authored change can merge, and require environment approval before anything reaches production.\n- Maintain audit logs of all agent actions for traceability.\n### Challenges\n- An earlier informal proof-of-concept combined planning and execution in a single step with no review point, and granted the pilot agent broad repository permissions \"just in case\" — leadership wants this pattern avoided going forward.\n- Some engineers are unsure which execution environment (GitHub Actions, self-hosted infrastructure, or a protected environment) is appropriate for a given task.\n- There is uncertainty about how to prevent the agent from acting on tool responses that have not been verified as trustworthy.\n### Proposed Solution Context\nZAVA will pilot a single agent scoped to one repository. The agent will generate a structured, human-reviewable plan for each requested change, and only after a designated reviewer approves the plan will the agent be allowed to act, using MCP-registered tools scoped to least-privilege permissions. Repository automation tasks will run in GitHub Actions, tasks touching internal enterprise systems will run on self-hosted infrastructure, and any change destined for production will require a protected environment with required approvals. All agent-authored changes will route through the standard pull request model, with branch protection and audit logging in place throughout."
+  },
+  "contoso": {
+   "title": "Contoso",
+   "body": "### Company Background\nContoso is a larger enterprise that has already deployed a multi-agent system into production, using specialized agents (Planner, Developer, Tester, Security, and Reviewer) coordinated through GitHub. After several months of operation, Contoso is now addressing reliability, coordination, and governance issues and wants to formalize its evaluation, memory management, and guardrail practices.\n### Current Environment\nContoso runs a hierarchical multi-agent architecture in which an orchestrator agent assigns work to specialized agents and tracks progress across the workflow. Agents coordinate through GitHub-native artifacts — pull requests, issues, workflow outputs, and repository files — rather than free-form messaging. The system has been running long enough that some agents' accumulated context has grown very large.\n### Technologies Used\nGitHub Actions-based orchestration; GitHub-native coordination artifacts (Pull Requests, Issues, Workflow Outputs, Repository Files); persisted agent state stored outside the model and resumed after significant steps; GitHub Governance Controls (Rulesets, Branch Protection, CODEOWNERS, Required Checks, Environments).\n### Business Requirements\n- Reduce production incidents caused by agent coordination failures and stale or drifted context.\n- Ensure every agent decision remains explainable and traceable for compliance reviews.\n- Continuously improve agent behavior based on evidence from evaluation, not assumptions.\n- Ensure governance controls evolve alongside the agent system rather than being treated as a one-time setup.\n### Technical Requirements\n- When two agents' pull requests conflict and automated validation cannot resolve the disagreement, the conflict must be escalated to a human reviewer rather than merged automatically.\n- If a specialized agent (for example, the Security Agent) fails mid-workflow, recovery must preserve previous outputs, capture failure details, and retry with updated context — never restart the entire workflow from the beginning.\n- Agent memory must be treated as curated knowledge rather than a full conversation transcript, with stale or irrelevant information removed regularly and long conversations summarized to prevent context drift.\n- Durable agent state — completed tasks and decisions, pending actions and dependencies, intermediate results, tool execution history, and validation outcomes — must be captured as artifacts so workflows can resume without repeating completed work.\n- Agent performance must be evaluated on both the final outcome and the execution process, using signals such as task success, accuracy, tool usage, efficiency, and policy compliance.\n### Security Requirements\n- Route pull requests touching sensitive paths to the correct reviewers using CODEOWNERS, and require passing status checks before merge.\n- Require Environment approvals for any change reaching production.\n- Prevent unsafe agent actions before execution — such as accessing unauthorized resources or bypassing required reviews — rather than only detecting them afterward.\n- Review agent permissions regularly, and use enforced GitHub-native technical controls instead of relying only on instructions given to the agent.\n- Maintain audit logs and workflow history, and review them regularly rather than treating governance as a one-time activity.\n### Challenges\n- Two agents recently submitted pull requests that repeatedly conflicted because they modified the same files, and automated validation could not determine which change was correct.\n- The Security Agent failed mid-workflow last month, and the on-call engineer's first instinct was to restart the entire pipeline from scratch, discarding all completed work.\n- An audit found that one long-running agent's response quality had degraded over time, traced to a growing accumulation of outdated memories and irrelevant retrieved context.\n- A governance review found that some teams were relying solely on instructions given to the agent (for example, \"please don't touch production files\") instead of enforced technical controls.\n### Proposed Solution Context\nContoso will formalize a recovery strategy for specialized-agent failures that preserves completed progress and escalates unresolved validation conflicts to human reviewers instead of auto-merging or restarting workflows. Memory lifecycle management will be introduced to periodically prune stale or incorrect memories and summarize long conversations, curbing context drift. Evaluation will be redesigned to score both outcomes and process using the five defined signals, feeding a continuous measure → identify → apply → test → monitor tuning cycle grounded in evidence. Governance will shift from prompt-based instructions to enforced GitHub-native controls (CODEOWNERS, Required Checks, Environments, Rulesets), with regular permission reviews and audit-log inspection treated as an ongoing lifecycle rather than a one-time setup."
+  }
+ },
+ "questions": [
+  {
+   "id": "GH600-001",
+   "number": 1,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "In the deck's Multi-Agent Recovery example, a Security Agent fails mid-workflow. Which of the following actions is NOT part of the deck's recommended recovery sequence for this scenario?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Capture failure details",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Retry with updated context, escalating if validation cannot complete",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Preserve previous outputs",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Restart the entire workflow from the beginning",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q1",
+    "MS Level Up set 2 Q10"
+   ]
+  },
+  {
+   "id": "GH600-002",
+   "number": 2,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "The deck's best practice for plan validation recommends executing an agent's plan immediately after it is generated, before any review, in order to save time.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q2",
+    "MS Level Up set 2 Q18"
+   ]
+  },
+  {
+   "id": "GH600-003",
+   "number": 3,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "Per the deck, governance should be treated as a one-time setup activity completed before an agent's initial deployment.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q3",
+    "MS Level Up set 2 Q2"
+   ]
+  },
+  {
+   "id": "GH600-004",
+   "number": 4,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "In the Agent Lifecycle (Plan → Act → Evaluate), what happens specifically during the **Act** stage?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "The agent captures approval decisions as reviewable artifacts.",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "The agent verifies results against the defined success criteria.",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "The agent defines the tasks required to achieve the objective.",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "The agent executes approved tasks using the appropriate tools.",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q4",
+    "MS Level Up set 2 Q52"
+   ],
+   "_notes": [
+    "Note: the stem shows literal asterisks around \"Act\" (unrendered markdown in the portal)."
+   ]
+  },
+  {
+   "id": "GH600-005",
+   "number": 5,
+   "type": "yes-no",
+   "source": "levelup",
+   "case": "contoso",
+   "stem": "Per Contoso's business requirements, governance controls should evolve continuously alongside the agent system rather than being configured once during the initial rollout.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q5",
+    "MS Level Up set 2 Q48"
+   ]
+  },
+  {
+   "id": "GH600-006",
+   "number": 6,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "An agent's response quality degrades over a long-running session as irrelevant retrieved information and outdated memories accumulate in its context window. Which best practice from the deck most directly addresses this problem?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Retrieve only relevant context, remove stale information regularly, and summarize long conversations",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Persist all agent state exclusively inside the model's context so nothing is ever lost",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Combine all specialized agents into a single agent to simplify context management",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Grant the agent broader tool permissions so it can re-fetch data as needed",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q6",
+    "MS Level Up set 2 Q51"
+   ]
+  },
+  {
+   "id": "GH600-007",
+   "number": 7,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "The deck states that multi-agent architectures should avoid assigning clear responsibilities to individual agents so that the system remains flexible.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q7",
+    "MS Level Up set 2 Q29"
+   ]
+  },
+  {
+   "id": "GH600-008",
+   "number": 8,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Per the deck's \"Architecture Best Practices,\" which of the following are recommended when designing agent architecture? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Delay governance until after the architecture is finalized and deployed",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Prefer modular components over monolithic designs",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Design integrations around well-defined interfaces",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Continuously evaluate and improve agent performance",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q8",
+    "MS Level Up set 2 Q5"
+   ]
+  },
+  {
+   "id": "GH600-009",
+   "number": 9,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "According to the deck's best practice for tuning agent behavior, agents should be tuned based on assumptions about likely failure modes rather than waiting for evidence from evaluation.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q9",
+    "MS Level Up set 2 Q45"
+   ]
+  },
+  {
+   "id": "GH600-010",
+   "number": 10,
+   "type": "single-select",
+   "source": "levelup",
+   "case": "contoso",
+   "stem": "Two of Contoso's agents submit pull requests that repeatedly conflict because they change the same files, and automated validation cannot determine which change is correct. Per Contoso's technical requirements, what should happen next?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Disable branch protection so either agent's change can overwrite the other",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Re-run both agents simultaneously until they happen to agree",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Escalate the unresolved conflict to a human reviewer",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Automatically merge whichever pull request passed its checks first",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q10",
+    "MS Level Up set 2 Q32"
+   ]
+  },
+  {
+   "id": "GH600-011",
+   "number": 11,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Which of the following does the deck identify as a common governance pitfall? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Ignoring audit logs and workflow history",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Reviewing permissions regularly",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Granting agents excessive permissions",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Treating governance as a one-time activity",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q11",
+    "MS Level Up set 2 Q54"
+   ]
+  },
+  {
+   "id": "GH600-012",
+   "number": 12,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "A team separates its agent's responsibilities into distinct Planning, Reasoning, and Action stages. According to the deck's recommended best practice for this separation, when should the Action stage be allowed to begin?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Continuously, running in parallel with Planning",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "As soon as the Reasoning stage identifies a viable option",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Only after the plan has been validated",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Only once the Evaluate stage of a prior task has finished",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q12",
+    "MS Level Up set 2 Q44"
+   ]
+  },
+  {
+   "id": "GH600-013",
+   "number": 13,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "Per the deck's Architecture Best Practices, governance should be added only after an agent's architecture has been finalized and deployed.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q13",
+    "MS Level Up set 2 Q50"
+   ]
+  },
+  {
+   "id": "GH600-014",
+   "number": 14,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "Per the deck's guidance on defining agent objectives, what should be established before an agent is allowed to begin autonomous execution?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "The agent's underlying model version",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "The size of the target repository",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Measurable outcomes",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "The number of tools the agent has access to",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q14",
+    "MS Level Up set 2 Q33"
+   ]
+  },
+  {
+   "id": "GH600-015",
+   "number": 15,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Per the deck's \"GitHub Governance Controls\" table, which of the following are GitHub-native controls used to enforce agent governance? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "CODEOWNERS",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Rulesets",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Environments",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Prompt instructions",
+     "correct": false
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q15",
+    "MS Level Up set 2 Q42"
+   ]
+  },
+  {
+   "id": "GH600-016",
+   "number": 16,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each GitHub element (Column A) to its role in making GitHub the system of record and control plane for agent activity, per the deck (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Enable collaboration between agents and developers"
+    },
+    {
+     "id": "c2",
+     "text": "Provide the source of truth for code and documentation"
+    },
+    {
+     "id": "c3",
+     "text": "Provides visibility into every agent action"
+    },
+    {
+     "id": "c4",
+     "text": "Automate validation and deployment activities"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Repositories",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "Pull Requests",
+     "answer": "c1"
+    },
+    {
+     "id": "p3",
+     "text": "GitHub Actions",
+     "answer": "c4"
+    },
+    {
+     "id": "p4",
+     "text": "Audit history",
+     "answer": "c3"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q16",
+    "MS Level Up set 2 Q59"
+   ]
+  },
+  {
+   "id": "GH600-017",
+   "number": 17,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "Per the deck's Human-in-the-Loop guidance, accountability for agent actions remains with people, not with the AI agents themselves.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q17",
+    "MS Level Up set 2 Q21"
+   ]
+  },
+  {
+   "id": "GH600-018",
+   "number": 18,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Which of the following does the deck identify as a risk of Agentic AI? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Improper permissions can expose sensitive resources",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Agents may produce incorrect or incomplete solutions",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Agents remove the need for organizational governance controls",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "External tools may introduce security or compliance risks",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q18",
+    "MS Level Up set 2 Q27"
+   ]
+  },
+  {
+   "id": "GH600-019",
+   "number": 19,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "A team requires manual human approval for every single agent action — including low-risk, repetitive, read-only operations — which significantly slows delivery. Which best practice from the deck does this design violate?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Human review should reduce risk, not become a bottleneck",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Analyze why an agent failed before changing the workflow",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Governance evolves alongside the agent system",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Treat every agent as a separate identity",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q19",
+    "MS Level Up set 2 Q60"
+   ]
+  },
+  {
+   "id": "GH600-020",
+   "number": 20,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "A team evaluates an agent purely by checking whether its final pull request was merged, without reviewing which tools it used, whether it followed organizational policy, or how efficiently it completed the workflow. Which of the deck's evaluation best practices does this violate?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Prevent unsafe actions before execution rather than detecting them afterward",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Treat every agent as a separate identity",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Evaluate both the final outcome and the execution process",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Tune agents based on evidence, not assumptions",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q20",
+    "MS Level Up set 2 Q49"
+   ]
+  },
+  {
+   "id": "GH600-021",
+   "number": 21,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "Statement: According to the deck, accountability for agent-generated work remains with people, not with AI agents.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q21",
+    "MS Level Up set 2 Q38"
+   ]
+  },
+  {
+   "id": "GH600-022",
+   "number": 22,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "A team is reviewing how GitHub functions as the system of record and control plane for agentic development. Which capabilities does the deck attribute to GitHub in this role? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "GitHub removes the need for human reviewers on agent-generated pull requests",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Repositories provide the source of truth for code and documentation",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Audit history provides visibility into every agent action",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "GitHub Actions automate validation and deployment activities",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q22",
+    "MS Level Up set 2 Q39"
+   ]
+  },
+  {
+   "id": "GH600-023",
+   "number": 23,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Which of the following are listed in the deck as characteristics of Agentic AI? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Breaks complex goals into smaller, manageable tasks",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Selects the appropriate tools for each step",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Requires continuous user input for every action",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Adapts when conditions or requirements change",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q23",
+    "MS Level Up set 2 Q19"
+   ]
+  },
+  {
+   "id": "GH600-024",
+   "number": 24,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Per the deck's \"Risks of Agentic AI\" and \"Common Agent Design Mistakes,\" which of the following does the deck warn against? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Automating high-risk actions without approval",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Improper permissions that can expose sensitive resources",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Reviewing a proposed plan before execution begins",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Combining planning and execution into a single step",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q24",
+    "MS Level Up set 2 Q11"
+   ]
+  },
+  {
+   "id": "GH600-025",
+   "number": 25,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each agent failure type (Column A) to its example, per the deck's Common Root Causes table (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Missing or outdated information"
+    },
+    {
+     "id": "c2",
+     "text": "Wrong API or command selected"
+    },
+    {
+     "id": "c3",
+     "text": "Permission or configuration failure"
+    },
+    {
+     "id": "c4",
+     "text": "Incorrect implementation approach"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Reasoning error",
+     "answer": "c4"
+    },
+    {
+     "id": "p2",
+     "text": "Tool misuse",
+     "answer": "c2"
+    },
+    {
+     "id": "p3",
+     "text": "Context issue",
+     "answer": "c1"
+    },
+    {
+     "id": "p4",
+     "text": "Environment issue",
+     "answer": "c3"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q25",
+    "MS Level Up set 1 Q30",
+    "MS Level Up set 2 Q1",
+    "MS Level Up set 2 Q56"
+   ],
+   "_notes": [
+    "Note: the question number was not visible on this screenshot. Q30 is assigned by sequence (it follows Q29 and precedes Q31)."
+   ]
+  },
+  {
+   "id": "GH600-026",
+   "number": 26,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Per the deck's \"Common Agent Responsibilities,\" which of the following are listed as responsibilities an agent may perform? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Execute workflows, tests, and validation processes",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Set organization-wide compliance policy without any review",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Create issues, pull requests, and documentation updates",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Analyze repositories and understand project context",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q26",
+    "MS Level Up set 2 Q55"
+   ]
+  },
+  {
+   "id": "GH600-027",
+   "number": 27,
+   "type": "yes-no",
+   "source": "levelup",
+   "case": "zava",
+   "stem": "Per ZAVA's security requirements, the pilot agent should be granted broad repository permissions upfront so that future tasks won't require reconfiguration.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q27",
+    "MS Level Up set 2 Q31"
+   ]
+  },
+  {
+   "id": "GH600-028",
+   "number": 28,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "A reviewer is auditing a multi-agent design for common mistakes. Which of the following does the deck identify as a common design pitfall? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Sharing excessive permissions across agents",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Isolating each agent's execution using dedicated branches",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Running agents without observability",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Building one \"super agent\" instead of specialists",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q28",
+    "MS Level Up set 2 Q7"
+   ]
+  },
+  {
+   "id": "GH600-029",
+   "number": 29,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "Per the deck's best practice for planning, reasoning, and action, when should an agent be allowed to execute approved changes using tools?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Only after the plan has been validated",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Only after the action has already begun",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Continuously, in parallel with planning",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "As soon as reasoning is complete, without further validation",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q29",
+    "MS Level Up set 2 Q43"
+   ]
+  },
+  {
+   "id": "GH600-030",
+   "number": 30,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "Two agents in a workflow submit conflicting recommendations, and automated validation is unable to determine which one is correct. Per the deck's guidance on detecting and resolving conflicts, what should happen next?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Re-run both agents simultaneously until they agree",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Escalate the unresolved conflict to a human for review",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Disable branch protection so either agent can overwrite the other",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Merge both recommendations automatically to save time",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q31",
+    "MS Level Up set 2 Q53"
+   ]
+  },
+  {
+   "id": "GH600-031",
+   "number": 31,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each stage (Column A) to its purpose, per the deck's \"Planning, Reasoning, and Action\" table (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Analyze options and make decisions"
+    },
+    {
+     "id": "c2",
+     "text": "Define the tasks and execution strategy"
+    },
+    {
+     "id": "c3",
+     "text": "Execute approved changes using tools"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Planning",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "Reasoning",
+     "answer": "c1"
+    },
+    {
+     "id": "p3",
+     "text": "Action",
+     "answer": "c3"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q32",
+    "MS Level Up set 2 Q8"
+   ],
+   "_notes": [
+    "Note (sic): the second and third options are identical in the portal.",
+    "Flag: Options 2 and 3 show identical text."
+   ]
+  },
+  {
+   "id": "GH600-032",
+   "number": 32,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "A team wants a system that pursues a defined goal and can execute a multi-step workflow on its own, rather than one that simply responds to a single prompt and waits for the next instruction. Which type of system does this describe?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "AI Agent",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Planning component",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "AI Assistant",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Orchestrator component",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q34",
+    "MS Level Up set 2 Q47"
+   ]
+  },
+  {
+   "id": "GH600-033",
+   "number": 33,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "A team is deciding what to persist so a multi-agent workflow can survive a restart without losing progress. Per the deck's \"Capturing Agent State as Artifacts\" guidance, which of the following should durable state capture? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Completed tasks and decisions",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Tool execution history",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Validation outcomes",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "A complete, permanent transcript of every prior conversation",
+     "correct": false
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q35",
+    "MS Level Up set 2 Q23"
+   ]
+  },
+  {
+   "id": "GH600-034",
+   "number": 34,
+   "type": "single-select",
+   "source": "levelup",
+   "case": "zava",
+   "stem": "ZAVA's pilot agent needs to query an internal enterprise system (not a public repository or a production service) as part of a workflow step. Per ZAVA's technical requirements, which execution environment should this specific task use?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "GitHub Actions",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "A protected environment",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Self-hosted infrastructure",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Whichever environment is fastest to configure",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q36",
+    "MS Level Up set 2 Q24"
+   ]
+  },
+  {
+   "id": "GH600-035",
+   "number": 35,
+   "type": "matching",
+   "source": "levelup",
+   "case": "zava",
+   "stem": "ZAVA is implementing tool access through MCP. Match each MCP role (Column A) to its function in ZAVA's design (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Selects and invokes the tools needed for the current task"
+    },
+    {
+     "id": "c2",
+     "text": "Requests the tools that are available"
+    },
+    {
+     "id": "c3",
+     "text": "Exposes the tools and resources the agent can use"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "MCP Client",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "MCP Server",
+     "answer": "c3"
+    },
+    {
+     "id": "p3",
+     "text": "Agent",
+     "answer": "c1"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q37",
+    "MS Level Up set 2 Q25"
+   ]
+  },
+  {
+   "id": "GH600-036",
+   "number": 36,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "An agent produces a logically sound plan and has the correct tools available, but at execution time it invokes the wrong API endpoint to complete the task. Per the deck's \"Common Root Causes\" table for agent failure analysis, which failure type does this best represent?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Context issue",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Tool misuse",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Reasoning error",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Environment issue",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q38",
+    "MS Level Up set 2 Q28"
+   ]
+  },
+  {
+   "id": "GH600-037",
+   "number": 37,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each evaluation metric (Column A) to what it measures, per the deck's \"Designing Evaluation Signals\" table (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Correctness of results"
+    },
+    {
+     "id": "c2",
+     "text": "Appropriate tool selection"
+    },
+    {
+     "id": "c3",
+     "text": "Goal completion"
+    },
+    {
+     "id": "c4",
+     "text": "Adherence to organizational rules"
+    },
+    {
+     "id": "c5",
+     "text": "Time and resource consumption"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Task Success",
+     "answer": "c3"
+    },
+    {
+     "id": "p2",
+     "text": "Accuracy",
+     "answer": "c1"
+    },
+    {
+     "id": "p3",
+     "text": "Tool Usage",
+     "answer": "c2"
+    },
+    {
+     "id": "p4",
+     "text": "Efficiency",
+     "answer": "c5"
+    },
+    {
+     "id": "p5",
+     "text": "Policy Compliance",
+     "answer": "c4"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q39",
+    "MS Level Up set 2 Q4"
+   ]
+  },
+  {
+   "id": "GH600-038",
+   "number": 38,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each stage of the Agent Lifecycle (Column A) to what it does (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Executes approved tasks using the appropriate tools"
+    },
+    {
+     "id": "c2",
+     "text": "Defines the tasks required to achieve the objective"
+    },
+    {
+     "id": "c3",
+     "text": "Verifies results against the defined success criteria"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Plan",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "Act",
+     "answer": "c1"
+    },
+    {
+     "id": "p3",
+     "text": "Evaluate",
+     "answer": "c3"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q40",
+    "MS Level Up set 2 Q22"
+   ],
+   "_notes": [
+    "Note (sic): the second option reads \"2-v\" in the portal. This question has three options, not four.",
+    "Flag: Option 1 contains the typo \"2-v\" (sic)."
+   ]
+  },
+  {
+   "id": "GH600-039",
+   "number": 39,
+   "type": "yes-no",
+   "source": "levelup",
+   "case": "zava",
+   "stem": "Per ZAVA's technical requirements, a task that automates repository actions such as creating a branch or opening a pull request should run in GitHub Actions.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q41",
+    "MS Level Up set 2 Q30"
+   ]
+  },
+  {
+   "id": "GH600-040",
+   "number": 40,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each governance mechanism (Column A) to its purpose as described in the deck (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Prevent unauthorized changes"
+    },
+    {
+     "id": "c2",
+     "text": "Applied to tools and resources to limit exposure"
+    },
+    {
+     "id": "c3",
+     "text": "Monitor agent activity"
+    },
+    {
+     "id": "c4",
+     "text": "Required for important decisions and high-risk operations"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Least-privilege access",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "Protected branches",
+     "answer": "c1"
+    },
+    {
+     "id": "p3",
+     "text": "Audit logs",
+     "answer": "c3"
+    },
+    {
+     "id": "p4",
+     "text": "Human approval",
+     "answer": "c4"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q42",
+    "MS Level Up set 2 Q46"
+   ],
+   "_notes": [
+    "Note (sic): the fourth option is missing a comma after \"1-a\" in the portal.",
+    "Flag: Option 4 is rendered \"1-a 2-c, 3-b, 4-b\" (sic), with a missing comma and choice b used twice."
+   ]
+  },
+  {
+   "id": "GH600-041",
+   "number": 41,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "Per the deck, combining planning and execution into a single step is a recommended way to improve an agent's efficiency.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q43",
+    "MS Level Up set 2 Q37"
+   ]
+  },
+  {
+   "id": "GH600-042",
+   "number": 42,
+   "type": "single-select",
+   "source": "levelup",
+   "case": "contoso",
+   "stem": "Contoso's Security Agent fails mid-workflow, and the on-call engineer's instinct is to restart the entire pipeline from the beginning. Per Contoso's technical requirements, what should the recovery process do instead?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Preserve previous outputs, capture failure details, and retry with updated context",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Restart the entire workflow from the beginning to guarantee consistency",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Permanently disable the Security Agent",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Skip the Security Agent's task and continue with the next agent",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q44",
+    "MS Level Up set 2 Q40"
+   ]
+  },
+  {
+   "id": "GH600-043",
+   "number": 43,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Per the deck's \"Human-in-the-Loop\" guidance, which of the following are stated as part of keeping humans involved in agent workflows? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Humans define objectives and approve important decisions",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Protected branches prevent unauthorized changes",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Accountability shifts to the AI agent once it is deployed",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Reviews ensure code quality and security before deployment",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q45",
+    "MS Level Up set 2 Q26"
+   ]
+  },
+  {
+   "id": "GH600-044",
+   "number": 44,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Per the deck's \"Blocking Unsafe Actions\" guidance, which of the following should agents be prevented from doing? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Accessing unauthorized resources",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Bypassing required reviews",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Performing irreversible actions without approval",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Using automated checks before human approval",
+     "correct": false
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q46",
+    "MS Level Up set 2 Q58"
+   ]
+  },
+  {
+   "id": "GH600-045",
+   "number": 45,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "An agent is midway through a multi-step task. Per the deck's \"Characteristics of Agentic AI,\" what does it do immediately after completing a step and before moving to the next one?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Adapts its plan without reviewing the result",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Evaluates the outcome of that step",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Restarts the entire task from the beginning",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Escalates automatically to a human reviewer",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q47",
+    "MS Level Up set 2 Q16"
+   ]
+  },
+  {
+   "id": "GH600-046",
+   "number": 46,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "A Planner Agent is handing off an implementation plan to a Developer Agent. Which of the following are listed in the deck as requirements for an effective agent handoff? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Allow agents to exchange informal, free-text messages instead of structured data",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Validate outputs before passing work forward",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Preserve decisions and intermediate results",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Define clear inputs and outputs between agents",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q48",
+    "MS Level Up set 2 Q14"
+   ]
+  },
+  {
+   "id": "GH600-047",
+   "number": 47,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "A team is separating an agent's responsibilities into distinct stages, per the deck's \"Planning, Reasoning, and Action\" model. Which stage is responsible for analyzing options and making decisions?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Action",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Planning",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Reasoning",
+     "correct": true
+    },
+    {
+     "id": "c4",
+     "text": "Evaluation",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q49",
+    "MS Level Up set 2 Q35"
+   ]
+  },
+  {
+   "id": "GH600-048",
+   "number": 48,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "The deck recommends limiting an agent to only the repositories required for its task as part of defining its execution scope.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q50",
+    "MS Level Up set 2 Q41"
+   ]
+  },
+  {
+   "id": "GH600-049",
+   "number": 49,
+   "type": "yes-no",
+   "source": "levelup",
+   "case": "contoso",
+   "stem": "Per Contoso's technical requirements, agents should retain a complete, permanent transcript of every conversation so that maximum context is always available for future tasks.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q51",
+    "MS Level Up set 2 Q13"
+   ]
+  },
+  {
+   "id": "GH600-050",
+   "number": 50,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "The deck recommends preventing unsafe agent actions before execution through technical controls, rather than relying solely on detecting violations after they occur.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q52",
+    "MS Level Up set 2 Q15"
+   ]
+  },
+  {
+   "id": "GH600-051",
+   "number": 51,
+   "type": "single-select",
+   "source": "levelup",
+   "case": "zava",
+   "stem": "ZAVA's earlier proof-of-concept let the pilot agent execute changes immediately after planning, with no review step in between. Which practice from ZAVA's technical requirements most directly corrects this specific gap?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Registering additional MCP servers for the agent to use",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Granting the agent read-only access to every repository",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Running the agent exclusively inside a protected environment",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Requiring the agent to produce a reviewable plan and obtaining approval before any action is taken",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q53",
+    "MS Level Up set 2 Q6"
+   ]
+  },
+  {
+   "id": "GH600-052",
+   "number": 52,
+   "type": "multi-select",
+   "source": "levelup",
+   "stem": "Which of the following are identified in the deck as agent architecture anti-patterns? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Designing agents without measurable outcomes",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Creating one agent responsible for every task",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Assigning clear responsibilities to each agent",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Combining planning and execution without controls",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q54",
+    "MS Level Up set 2 Q57"
+   ]
+  },
+  {
+   "id": "GH600-053",
+   "number": 53,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each element every agent should define (Column A) to its description, per the deck's \"Defining Agent Objectives\" (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "How completion of the task is measured"
+    },
+    {
+     "id": "c2",
+     "text": "What must be provided before execution starts"
+    },
+    {
+     "id": "c3",
+     "text": "The artifacts the agent is expected to generate"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Required inputs",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "Expected outputs",
+     "answer": "c3"
+    },
+    {
+     "id": "p3",
+     "text": "Success criteria",
+     "answer": "c1"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q55",
+    "MS Level Up set 2 Q12"
+   ],
+   "_notes": [
+    "Note (sic): the first option assigns \"c\" twice in the portal."
+   ]
+  },
+  {
+   "id": "GH600-054",
+   "number": 54,
+   "type": "single-select",
+   "source": "levelup",
+   "stem": "An agent must carry information forward across multiple steps of a long-running workflow so that earlier decisions and context are not lost. Which building block of an agent's architecture is directly responsible for this?",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Tools",
+     "correct": false
+    },
+    {
+     "id": "c2",
+     "text": "Orchestrator",
+     "correct": false
+    },
+    {
+     "id": "c3",
+     "text": "Model",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Memory",
+     "correct": true
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q56",
+    "MS Level Up set 2 Q36"
+   ]
+  },
+  {
+   "id": "GH600-055",
+   "number": 55,
+   "type": "yes-no",
+   "source": "levelup",
+   "stem": "Per the deck, GitHub Actions automate validation and deployment activities as part of GitHub's role as the system of record and control plane.",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "True",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "correct_count": 1,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q57",
+    "MS Level Up set 2 Q17"
+   ]
+  },
+  {
+   "id": "GH600-056",
+   "number": 56,
+   "type": "multi-select",
+   "source": "levelup",
+   "case": "zava",
+   "stem": "Per ZAVA's security requirements, which of the following controls must be in place before an agent-authored change can reach production? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Environment approval before the change reaches production",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Pull request review and branch protection before merge",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Unrestricted write access for the agent to simplify implementation",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Audit logging of the agent's actions",
+     "correct": true
+    }
+   ],
+   "correct_count": 3,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q58",
+    "MS Level Up set 2 Q9"
+   ]
+  },
+  {
+   "id": "GH600-057",
+   "number": 57,
+   "type": "multi-select",
+   "source": "levelup",
+   "case": "contoso",
+   "stem": "Contoso's governance review identified practices that need to be corrected. Based on the case study's challenges and security requirements, which of the following are practices Contoso needs to move away from? (Select all that apply)",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Treating governance as a one-time activity instead of an ongoing lifecycle",
+     "correct": true
+    },
+    {
+     "id": "c2",
+     "text": "Relying only on prompt instructions instead of enforced technical controls",
+     "correct": true
+    },
+    {
+     "id": "c3",
+     "text": "Escalating unresolved pull request conflicts to human reviewers",
+     "correct": false
+    },
+    {
+     "id": "c4",
+     "text": "Reviewing agent permissions regularly",
+     "correct": false
+    }
+   ],
+   "correct_count": 2,
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q59",
+    "MS Level Up set 2 Q3"
+   ]
+  },
+  {
+   "id": "GH600-058",
+   "number": 58,
+   "type": "matching",
+   "source": "levelup",
+   "stem": "Match each GitHub-native governance control (Column A) to its purpose (Column B).",
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Protect deployments with approvals"
+    },
+    {
+     "id": "c2",
+     "text": "Enforce repository policies"
+    },
+    {
+     "id": "c3",
+     "text": "Protect critical branches"
+    },
+    {
+     "id": "c4",
+     "text": "Require designated reviewers"
+    },
+    {
+     "id": "c5",
+     "text": "Validate changes before merging"
+    }
+   ],
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "Rulesets",
+     "answer": "c2"
+    },
+    {
+     "id": "p2",
+     "text": "Branch Protection",
+     "answer": "c3"
+    },
+    {
+     "id": "p3",
+     "text": "CODEOWNERS",
+     "answer": "c4"
+    },
+    {
+     "id": "p4",
+     "text": "Required Checks",
+     "answer": "c5"
+    },
+    {
+     "id": "p5",
+     "text": "Environments",
+     "answer": "c1"
+    }
+   ],
+   "key_source": "portal",
+   "origin": [
+    "MS Level Up set 1 Q60",
+    "MS Level Up set 2 Q34"
+   ],
+   "_notes": [
+    "Note: this question has five options."
+   ]
+  }
+ ],
+ "held": [
+  {
+   "origin": [
+    "MS Level Up set 1 Q33",
+    "MS Level Up set 2 Q20"
+   ],
+   "stem": "Match each agent architecture component (Column A) to its function (Column B).\n\nColumn A is not shown in the portal.",
+   "choices": [
+    "Maintains context",
+    "Generates reasoning and decisions",
+    "Coordinates the workflow",
+    "Breaks goals into tasks",
+    "Executes external actions"
+   ],
+   "why": "The portal shows a matching question without its Column A, over checkboxes. The stem can't be recovered, so it can't be answered fairly."
+  }
+ ]
+}

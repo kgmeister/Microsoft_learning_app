@@ -1,0 +1,23 @@
+# everything the app writes when it runs from this clone: settings, quiz in progress, update token and backups
+/data/
+# builds
+/dist/
+/apk_out/
+/build/
+/manifest.json
+src/build_info.json
+src/Question_banks/
+# grounding: work/raw, work/out, work/reports and work/fixes.json are kept, the rest can be made again
+/work/batches*/
+/work/devbanks/
+/work/raw.bak/
+/work/limit_hit_hour
+__pycache__/
+*.pyc
+.pytest_cache/
+# signing keys: never commit
+*.p12
+*.jks
+*.keystore
+update_config.json
+/_tmp_preview/
