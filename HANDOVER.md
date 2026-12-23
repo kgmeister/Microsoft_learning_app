@@ -92,6 +92,11 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-23: First 30 AB-100 full lessons
+- Batches `AB100-b300` to `b302`. #122 went from disputed to confirmed: Learn says Copilot search in Power BI ranks endorsed
+  items higher. Small corrections in the old texts are listed in `work/reports/AB100-b30*.md`. AB-100 bank version 3.
+- Cost, for planning: one batch of ten full lessons takes an agent about 200,000 tokens and 7 minutes.
+
 ### 2026-12-23: Second AI-200 bank checked and released
 - All 141 questions are checked on Learn: 134 confirmed, 2 with two accepted answers (#67, #120), 5 disputed (#86, #94, #99,
   #180, #200). They have concise explanations. AI-200 bank version 3.

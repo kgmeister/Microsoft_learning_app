@@ -13,13 +13,13 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 <!-- progress -->
 | Subject | Questions | Checked | Full lessons | Both accepted | Disputed | Corrected |
 |---|---|---|---|---|---|---|
-| AB-100 | 170 | 170 | 0 | 4 | 5 | 0 |
+| AB-100 | 170 | 170 | 30 | 4 | 4 | 0 |
 | AI-103 | 223 | 223 | 223 | 1 | 2 | 0 |
 | AI-200 | 201 | 201 | 10 | 3 | 6 | 0 |
 | AZ-104 | 590 | 590 | 590 | 3 | 3 | 0 |
 | AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
 | GH-600 | 58 | 58 | 0 | 0 | 0 | 0 |
-| **Total** | **1582** | **1582** | **1163** | 20 | 25 | 0 |
+| **Total** | **1582** | **1582** | **1193** | 20 | 24 | 0 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is 0: no answer of
@@ -29,7 +29,7 @@ your own that you hadn't confirmed turned out wrong.
 
 Owner's order (23 December 2026): AB-100 first, then AI-103. Everything else is on the back burner.
 
-1. Full lessons for AB-100: 170 questions, none done yet (steps in `HANDOVER.md`, "From concise to full lessons").
+1. Full lessons for AB-100: 30 of 170 done, 14 batches left (`AB100-b303` to `b316`; steps in `HANDOVER.md`, "From concise to full lessons").
 2. AI-103 already has full lessons on all 223. What's open there: the 18 questions missing at the source.
 3. Try the app on a real Windows PC and an Android phone.
 4. Read `OWNER-REVIEW.md` and decide on anything you see differently. For AI-200, start with #94 (the exam bank's labels look
