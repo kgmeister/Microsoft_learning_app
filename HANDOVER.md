@@ -94,6 +94,10 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-23: Updates screen says why there's nothing to tick
+- A release that only changes question banks has a higher number but the same app, so the app keeps its own version number.
+  The screen now says so (`app_same` in `updater.check()`), and rows without an update show a faded tick box and a note.
+
 ### 2026-12-23: Releases no longer wait for macOS
 - `build.yml` builds Windows, Linux and Android and publishes. `macos.yml` runs after it and adds the macOS file. Before, a
   release and the next push waited up to 15 minutes for a free Mac at GitHub. If none comes free, only "macOS app" turns red.

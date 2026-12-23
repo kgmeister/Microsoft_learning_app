@@ -147,12 +147,13 @@ def check() -> dict:
     subjects.sort(key=lambda s: s["code"])
     git = is_git_checkout()
     app_new = _app_hash() != tree_hash(man["app"]["files"])
+    same = not app_new                                  # the release has exactly this app: only question banks changed since
     if git and app_new:                                 # local commits the release doesn't have yet are not "an update"
         app_new = _git("merge-base", "--is-ancestor", man["commit"], "HEAD").returncode != 0
     apk = assets.get(APK_ASSET, {}).get("browser_download_url", "")
     if ANDROID and not apk: app_new = False             # that build produced no APK: nothing to install yet
     return {"version": local_version(), "latest": man["version"], "commit": man["commit"], "published": rel.get("published_at", ""),
-            "app": "update" if app_new else "current", "kind": "git" if git else "android" if ANDROID else "portable",
+            "app": "update" if app_new else "current", "app_same": same, "kind": "git" if git else "android" if ANDROID else "portable",
             "apk": apk, "subjects": subjects, "manifest": man}
 
 # ---------------------------------------------------------------- apply

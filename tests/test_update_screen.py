@@ -33,5 +33,8 @@ def test_update_one_subject_from_the_screen(world, monkeypatch, tmp_path):
         pg.click("[data-act=updates]"); pg.wait_for_selector(".up"); pg.click('.up[data-code="AZ-104"]'); pg.click("[data-act=upgo]")
         pg.wait_for_selector("[data-act=restart]"); assert (world.pc / "app/app.py").read_text() == "x = 2\n"
         import shutil; shutil.copy(tmp_path / "updates.png", "/tmp/updates.png")
+        world.publish("1.00.6"); pg.reload(); pg.wait_for_selector("[data-act=updates]"); pg.click("[data-act=updates]"); pg.wait_for_selector(".up")   # same app, new release number
+        assert "newest app" in pg.inner_text(".up[data-act=upapp]") and "1.00.6 only changed question banks" in pg.inner_text(".up[data-act=upapp]")
+        assert "Only subjects with something new can be ticked" in pg.inner_text(".dlg"); pg.screenshot(path="/tmp/updates2.png")
         assert errs == []; b.close()
     s.shutdown()

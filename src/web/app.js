@@ -501,13 +501,14 @@ function renderUpdates(){
     const row=(on,can,act,data,title,sub,pill,cls)=>{if(on&&can)n++;return `<button class="up ${on&&can?"on":""}" data-act="${act}" ${data} aria-pressed="${!!(on&&can)}" ${can&&!busy?"":"disabled"}><span class="box ${can?"":"none"}">✓</span>
       <span class="mid"><b>${title}</b><small>${sub}</small></span><span class="pill ${cls}">${pill}</span></button>`;};
     const appNew=r.app==="update";
-    body+=`<div class="up-h">App</div>`+row(UP.pickApp,appNew,"upapp","","Cert Quiz",`This version ${esc(r.version)} · latest ${esc(r.latest)}`,appNew?"Update":"Up to date",appNew?"new":"ok");
+    body+=`<div class="up-h">App</div>`+row(UP.pickApp,appNew,"upapp","","Cert Quiz",r.app_same?`You have the newest app (${esc(r.version)}).${r.version===r.latest||r.kind==="git"?"":` Release ${esc(r.latest)} only changed question banks.`}`:`This version ${esc(r.version)} · latest ${esc(r.latest)}`,appNew?"Update":"Up to date",appNew?"new":"ok");
     if(r.kind==="android"&&appNew) body+=`<p class="panel-note" style="margin:0 0 6px">The app update downloads as an APK in your browser. Open it to install over this one; your settings stay.</p>`;
     const L={update:["Update","new"],new:["Not installed","new"],current:["Up to date","ok"],ahead:["Newer than release","ok"],"local-only":["Only on this device","ok"],"needs-app":["Update the app first","new"]};
     const can=s=>s.state==="update"||s.state==="new",news=r.subjects.filter(can);
     body+=`<div class="up-h"><span>Question banks</span>${news.length>1&&!busy?`<button class="tool-btn" data-act="upall">${news.every(s=>UP.pick.has(s.code))?"Clear all":"Select all"}</button>`:""}</div>`
       +r.subjects.map(s=>row(UP.pick.has(s.code),can(s),"upsub",`data-code="${esc(s.code)}"`,`${s.emoji||""} ${esc(s.code)}`,
         `${esc(s.title)}<br>${s.local?`Yours: version ${s.local} (${s.local_date}), ${s.local_count} questions`:`Download ${size(s.bytes)}`}${s.remote&&s.remote!==s.local?` · Latest: version ${s.remote} (${s.remote_date}), ${s.remote_count} questions`:""}`,...L[s.state])).join("");
+    if(r.subjects.some(s=>!can(s))) body+=`<p class="panel-note">Only subjects with something new can be ticked.</p>`;
     if(r.kind==="git") body+=`<p class="panel-note">This copy is a git clone, so one <b>git pull</b> updates the app and every subject together.</p>`;
   }
   const btns=UP.restart?`<button class="btn" data-act="close">Later</button><button class="btn btn-primary" data-act="restart">Restart now</button>`
