@@ -1,6 +1,6 @@
 # Microsoft Certification Strategy: Summary
 
-*Updated 22 Dec 2026. Partner Program rules and exam statuses change often, so re-check Microsoft Learn before booking.*
+*Updated 23 Dec 2026. Partner Program rules and exam statuses change often, so re-check Microsoft Learn before booking.*
 
 ---
 
@@ -8,22 +8,28 @@
 
 **Already held:** PL-400 (Power Platform Developer Associate). AB-400 is now the exam for the same certification.
 
-**Order:** AZ-104 → AZ-305 → AB-100 → AI-103
+**Order:** AZ-104 → AZ-305 → AB-100 → AI-103, then AZ-700, AZ-140 and GH-300
 
-| # | Exam | Earns | Why here |
+### A. To open every gate (3 exams)
+
+| # | Exam | Earns | Opens |
 |---|---|---|---|
 | 1 | AZ-104 | Azure Administrator Associate | Step 1 in all three Azure designations |
-| 2 | AZ-305 | Azure Solutions Architect Expert (with AZ-104) | Completes the Azure gates |
-| 3 | AB-100 | Agentic AI Business Solutions Architect Expert (with PL-400) | Completes the Business Applications gate |
-| 4 | AI-103 | Azure AI Apps and Agents Developer Associate | Adds Data & AI points |
+| 2 | AZ-305 | Azure Solutions Architect Expert (with AZ-104) | Data & AI Step 2, and both Azure advanced metrics |
+| 3 | AB-100 | Agentic AI Business Solutions Architect Expert (with PL-400) | Business Applications advanced |
 
-**Later, for full individual fulfilment:**
+PL-400 already covers Business Applications intermediate.
 
-| Exam | Adds |
-|---|---|
-| AZ-700 (Network Engineer) | Infrastructure intermediate, 4 points |
-| AZ-140 (Virtual Desktop) | Infrastructure advanced, 4 points |
-| GH-300 (GitHub Copilot) | Digital & App Innovation advanced, 4 points |
+### B. For maximum personal contribution (4 more, 7 in total)
+
+| # | Exam | Adds | Alternatives for the same points |
+|---|---|---|---|
+| 4 | AI-103 | Data & AI intermediate, Step 3, 4 points | Other Step 3 certifications, such as DP-600 |
+| 5 | AZ-700 (Network Engineer) | Infrastructure intermediate, 4 points | AZ-802 (Windows Server), see note |
+| 6 | AZ-140 (Virtual Desktop) | Infrastructure advanced, 4 points | AZ-120 (Azure for SAP Workloads) |
+| 7 | GH-300 (GitHub Copilot) | Digital & App Innovation advanced, 4 points | GitHub Actions, Administration or Advanced Security |
+
+**AZ-802 note:** the certification page now says Windows Server Administrator Associate, but the partner page lists the old name with "Hybrid". Confirm that the renamed certification scores before choosing it over AZ-700.
 
 ---
 
