@@ -1,6 +1,7 @@
 {
  "held": {
-  "AZ104-575": "It depends on a case study that the extraction doesn't include, so it can't be answered fairly. Add the case text to use it."
+  "AZ104-575": "It depends on a case study that the extraction doesn't include, so it can't be answered fairly. Add the case text to use it.",
+  "AI200-094": "Its two labels look swapped: Microsoft Learn uses SAS tokens for publishing and the validation code handshake for webhook delivery. None of its options fixes that, so it can't be answered fairly."
  },
  "case": {
   "AZ305-147": "fabrikam"

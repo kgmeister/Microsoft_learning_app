@@ -85,7 +85,7 @@ for i, v in enumerate(["Total", None, None, *[f"=SUM({c}2:{c}{r-1})" for c in "D
 over.cell(r, 6).number_format = "0%"; over.freeze_panes = "A2"
 for i, s in enumerate(["Made from Question_banks/ by scripts/master_list.py. Run it again after a change: anything typed here is lost.",
                        "Click a subject to open its sheet. Q# is the number the app uses. Answers are left out so you can use this list to study.",
-                       "Yellow status: disputed. Blue status: two answers accepted. OWNER-REVIEW.md gives the reasons."], r + 2):
+                       "Yellow status: disputed. Blue status: two answers accepted, or corrected. OWNER-REVIEW.md gives the reasons."], r + 2):
     over.cell(i, 1, s).font = F(italic=True, color="595959")
 
 ws = wb.create_sheet("Summary by topic"); head(ws, [("Subject", 12), ("Topic group", 56), ("Exam weight", 13), ("Topic", 44), ("Questions", 11), ("Full lessons", 13)]); ws.freeze_panes = "A2"

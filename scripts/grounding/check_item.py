@@ -28,7 +28,7 @@ def check(q, b, it):
     E, W = [], []
     m, t = it["meta"], q["type"]
     full = b["code"] in FULL or "--full" in sys.argv or bool(it.get("walkthrough") or it.get("exam"))
-    bad = set(m) - {"verification", "confidence", "topic_group", "topic", "key", "retired", "note", "duplicate_of"}
+    bad = set(m) - {"verification", "confidence", "topic_group", "topic", "key", "retired", "note", "duplicate_of", "owner"}
     if bad: E.append(f"unknown header lines {bad}")
     ver = m.get("verification")
     if ver not in VER: E.append(f"verification '{ver}'")
@@ -51,7 +51,7 @@ def check(q, b, it):
             if not changed: E.append("key equals the source's key: leave the line out")
         except Exception as x: E.append(f"key line unreadable: {x}")
     if changed != (ver in ("corrected", "dual-accepted")): E.append(f"{ver} and the key line don't fit together")
-    if ver == "corrected" and q["key_source"] != "own": E.append("a portal or exam-bank key becomes dual-accepted, never corrected")
+    if ver == "corrected" and q["key_source"] != "own" and not m.get("owner"): E.append("a portal or exam-bank key becomes dual-accepted, never corrected (only the owner can drop it: an `owner:` line)")
     if ver == "dual-accepted" and q["key_source"] == "own": E.append("an 'own' key becomes corrected, never dual-accepted")
     if list(it["exp"]) != ids: E.append(f"exp sections {list(it['exp'])} must be {ids}")
     case = b["cases"].get(q.get("case"), {}).get("body", "")

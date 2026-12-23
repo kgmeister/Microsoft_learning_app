@@ -53,7 +53,8 @@ trailing " - Azure ..." part. Read until the deciding fact AND the reason each d
 
 If an `exam-bank` key can't be right under any version (code that wouldn't run, a value that isn't a real setting), it's
 probably an extraction error. Still write `dual-accepted`, and list the question in your report under **Suspected
-extraction error** so the owner can drop the second answer.
+extraction error** so the owner can drop the second answer. (Once the owner has: `corrected` plus a line
+`owner: <date>, <decision>`. Never write that line yourself.)
 
 Be fair to the key: exam wording is loose, so "Learn clearly backs another answer" needs a page that says so. A renamed
 or retired product doesn't make a key wrong: keep it `confirmed` and use the `retired:` line. Don't defend a wrong key

@@ -94,6 +94,17 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-23: Two owner decisions in AI-200
+- #120: the exam bank's answer can't work as printed, so it no longer scores (`corrected`, with an `owner:` line in the file).
+- #94 (exam bank #34) is held back: its labels are swapped at the source. The number stays unused. A saved AI-200 quiz that
+  contains it can't be resumed. 1,581 questions are left in the app.
+
+### 2026-12-23: Full lessons for AI-200 and GH-600: every subject is complete
+- AI-200 batches `b500` to `b518`, GH-600 batches `b300` to `b305`. No graded answer or verdict changed. Corrections to the old
+  texts are in `work/reports/`.
+- Where Learn contradicts itself, the lessons say so: changing a vector policy after creation (new container, or drop and add
+  back) and whether `/home` storage is on by default for Linux custom containers.
+
 ### 2026-12-23: Updates screen says why there's nothing to tick
 - A release that only changes question banks has a higher number but the same app, so the app keeps its own version number.
   The screen now says so (`app_same` in `updater.check()`), and rows without an update show a faded tick box and a note.

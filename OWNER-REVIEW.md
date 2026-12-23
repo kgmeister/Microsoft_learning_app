@@ -63,7 +63,16 @@ Learn doesn't settle it, or the question is ambiguous. The key stays graded.
 
 ## AI-200
 
-### Both accepted (3)
+### Corrected (1)
+
+Microsoft Learn contradicts the original answer, which nobody had confirmed.
+
+- **Q120** (Exam bank #60): You are developing a new website page that uses Azure Cosmos DB for data storage. The feature uses documents in the following format: [image] You must show data for the new page in a specified order. You create the follo
+  - Graded: Blank 1 → compositeIndexes; Blank 2 → ascending
+  - Was: Blank 1 → compositeIndexes; Blank 2 → ascending
+  - Why: **`compositeIndexes` for the first blank, `ascending` for the second.** The query sorts by name ascending, then city descending. The policy already lists name as descending, so it only works as a full mirror image, with city ascending. - **Blank 1**: `compositeIndexes`, because sorting on two properties needs a composite index. - **Blank 2**: `ascending`, because the index has to reverse the query on both paths. ✏️ **Corrected.** The exam bank keys `descending` for the second blank, which copies the query's DESC. Microsoft Learn says a composite index supports the same directions as the query 
+
+### Both accepted (2)
 
 Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and the key scores too.
 
@@ -75,12 +84,8 @@ Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and t
   - Graded: Create a B-tree index on metadata filter columns.
   - Also accepted: Create an IVFFlat index on the embedding column.
   - Why: **Create a B-tree index on the metadata filter columns.** The case study wants similarity calculated only for products that pass the metadata filter. Learn's pattern for that is to index the filter columns, find the matching rows first, then compare vectors for those rows alone. ⚖️ **Two answers accepted.** The exam bank keys an IVFFlat index on the embedding column, which does speed up vector search on large tables. Learn's PostgreSQL training links filter-first search to B-tree indexes, which matches the requirement's wording. The bank's key also scores here because an exam may still use it,
-- **Q120** (Exam bank #60): You are developing a new website page that uses Azure Cosmos DB for data storage. The feature uses documents in the following format: [image] You must show data for the new page in a specified order. You create the follo
-  - Graded: Blank 2 → ascending
-  - Also accepted: Blank 2 → descending
-  - Why: **`compositeIndexes` for the first blank, `ascending` for the second.** The query sorts by name ascending, then city descending. The policy already lists name as descending, so it only works as a full mirror image, with city ascending. - **Blank 1**: `compositeIndexes`, because sorting on two properties needs a composite index. - **Blank 2**: `ascending`, because the index has to reverse the query on both paths. ⚖️ **Two answers accepted.** The exam bank keys `descending` for the second blank, which copies the query's DESC. Microsoft Learn says a composite index supports the same directions as
 
-### Disputed (6)
+### Disputed (5)
 
 Learn doesn't settle it, or the question is ambiguous. The key stays graded.
 
@@ -90,18 +95,20 @@ Learn doesn't settle it, or the question is ambiguous. The key stays graded.
 - **Q86** (Exam bank #26): You need to configure image build automation in accordance with the technical requirements. Which settings should you configure?
   - Graded: Trigger for container images build → Base image update; Implementation of image builds → ACR Task
   - Why: **Base image update as the trigger, and an ACR task for the build.** The build location is clear. The trigger can be read two ways, and the source's key stays the graded answer. - **Trigger for container images build**: base image update, because the case study wants images rebuilt when their Docker Hub base images change. - **Implementation of image builds**: ACR task, because builds must run inside Azure Container Registry. ⚖️ **Where the sources disagree.** The source's key follows the architecture section, which asks for rebuilds on base image updates. The question, though, says "technical
-- **Q94** (Exam bank #34): You are creating an app that uses Event Grid to connect with other services. Your app’s event data will be sent to a serverless function that performs compliance checks and is maintained by your company. You create a new
-  - Graded: WebHook event delivery → SAS tokens; Topic publishing → ValidationCode handshake
-  - Why: **SAS tokens and the ValidationCode handshake.** SAS tokens expire at a time you set, and the code handshake suits a function whose code your company controls. - **WebHook event delivery**: SAS tokens in the source's key, because the stem asks for something that expires. - **Topic publishing**: ValidationCode handshake in the source's key, because your own code can echo the code back. ⚖️ **Where the sources disagree.** The source's key puts SAS tokens under webhook delivery and the handshake under publishing. Microsoft Learn describes them the other way round: SAS tokens sign in publishers, an
 - **Q99** (Exam bank #39): You need to troubleshoot connectivity failures between microservices running in AKS. Which troubleshooting actions should you perform? Each action may be used once, more than once, or not at all.
   - Graded: Service fails to communicate with another service. → Inspect Kubernetes service endpoints.; Pod restarts repeatedly. → Inspect container logs.; Readiness probe failures are observed. → Inspect Pod descriptions.
   - Why: **Service endpoints for the failed connection, container logs for the restarts, pod descriptions for the readiness failures.** Each action shows the evidence closest to its symptom. - **Service fails to communicate with another service.**: Inspect Kubernetes service endpoints, because they show whether the Service points at ready pods. - **Pod restarts repeatedly.**: Inspect container logs, because the previous container's output shows the error before the restart. - **Readiness probe failures are observed.**: Inspect Pod descriptions, because they show the probe settings with recent events. ⚖
 - **Q180** (Exam bank #120): You are developing a hospital solution using Azure Cosmos DB for NoSQL. The database account’s default consistency level is **Strong**, and its Indexing Mode is set to **Consistent**. Override consistency at the query le
   - Graded: Return the most recent patient status. → Strong; Return health monitoring data that is no less than one version behind. → Bounded Staleness; After patient is discharged and all charges are assessed, retrieve the correct billing dat → Eventual
-  - Why: **Strong for patient status, bounded staleness for monitoring data, and eventual for the settled bill.** Each prompt asks for a different level of freshness: the latest version, a limited lag, or a record that has stopped changing. - **Return the most recent patient status.**: Strong, because reads return the latest committed version. - **Return health monitoring data that is no less than one version behind.**: Bounded Staleness, because its lag has a set limit. - **After patient is discharged and all charges are assessed, retrieve the correct billing data with the final charges.**: Eventual, 
+  - Why: **Strong for patient status, bounded staleness for monitoring data, and eventual for the settled bill.** Each prompt asks for a different kind of freshness: the latest version, a limited lag, or a record that has stopped changing. - **Return the most recent patient status.**: Strong, because reads return the latest committed version. - **Return health monitoring data that is no less than one version behind.**: Bounded Staleness, because its lag has a set limit. - **After patient is discharged and all charges are assessed, retrieve the correct billing data with the final charges.**: Eventual, b
 - **Q200** (Exam bank #146): You administer an Azure Cosmos DB for NoSQL API account called account1. The account includes a database named db1, which includes a container named container1. You configure account1 to use session consistency. You plan
   - Graded: Document response
-  - Why: **Document response.** Under session consistency, every write returns an updated session token in its response. A node that wants others to join its session takes the token from there and passes it on, so the response is where sharing starts. ⚖️ **Where the sources disagree.** The source keys the document response, and Learn does say to send the token from the write's response to the other nodes. The same Learn pages then set that token on the request options of the next call, which fits the stem's "configure an object" wording. The process needs both, so the key stays graded. **Fast rule.** T
+  - Why: **Document response.** Under session consistency, every write returns an updated session token in its response. A node that wants others to join its session takes the token from there and passes it on, so the response is where sharing starts. ⚖️ **Where the sources disagree.** The source keys the document response, and Learn does say to send the token from the write's response so that several nodes can join one session. The sample on the same Learn page then sets that token on the request options of the next call, which fits the stem's "configure an object" wording. The process needs both, so 
+
+### Kept out of quizzes (1)
+
+- Exam bank #34: You are creating an app that uses Event Grid to connect with other services. Your app’s event data will be sent to a serverless function that performs complianc
+  - Why: Its two labels look swapped: Microsoft Learn uses SAS tokens for publishing and the validation code handshake for webhook delivery. None of its options fixes that, so it can't be answered fairly.
 
 ## AZ-104
 
