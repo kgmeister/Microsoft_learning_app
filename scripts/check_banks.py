@@ -5,7 +5,7 @@ import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {"single-select", "multi-select", "yes-no", "matching", "ordering"}
-VERIF = {"confirmed", "corrected", "dual-accepted", "disputed", "unverified"}
+VERIF = {"confirmed", "corrected", "dual-accepted", "disputed", "learn-keyed", "practice", "unverified"}
 NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 
 def problems(bank, folder=None, final=True, preview=None):
@@ -54,7 +54,7 @@ def problems(bank, folder=None, final=True, preview=None):
              tuple(sorted(p["text"].lower() for p in q.get("prompts", []))))
         if s in sigs: err(q, f"duplicate of {sigs[s]}")
         sigs[s] = q["id"]
-        imgs |= set(re.findall(r"\]\((assets/[^)]+)\)", q["stem"]))
+        imgs |= set(re.findall(r"\]\((assets/[^)]+)\)", " ".join(str(q.get(k, "")) for k in ("stem", "answer", "walkthrough", "exam_technique"))))
         if not final: continue
         if any(k.startswith("_") for k in q): err(q, "working field left in")
         if preview and q.get("verification") == "unverified": continue

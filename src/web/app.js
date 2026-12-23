@@ -30,6 +30,8 @@ const VERIF={"confirmed":["✔ Verified on Learn","b-ok","Microsoft Learn suppor
   "corrected":["✔ Answer corrected","b-corrected","The earlier answer didn't match Microsoft Learn, so it was replaced"],
   "dual-accepted":["⚖ Two answers accepted","b-disputed","Microsoft Learn and the source disagree; both score"],
   "disputed":["⚠ Answer disputed","b-disputed","Microsoft Learn can be read more than one way"],
+  "learn-keyed":["✔ Answered from Learn","b-ok","The source printed no answer, so this one comes straight from Microsoft Learn"],
+  "practice":["✎ Practice question","b-ok","Written for this app from Microsoft Learn, not taken from an exam bank"],
   "unverified":["… Not checked yet","b-disputed","This is the source's own answer, not yet compared with Microsoft Learn"]};
 const SEP="::";
 

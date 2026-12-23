@@ -91,4 +91,14 @@ SUBJECTS = {s["code"]: s for s in [
         ("Improve developer productivity with GitHub Copilot", "10-15%", ["Productivity and code quality", "Testing and security"]),
         ("Configure privacy, content exclusions, and safeguards", "10-15%", [
             "Privacy settings and exclusions", "Safeguards and troubleshooting"])]),
+    _s("AB-400", "Extending Microsoft Power Platform Solutions with Code and AI", "Power Platform Developer Associate", "\U0001F9E9", "2026-10-16", [
+        ("Build Microsoft Power Platform solutions", "15-20%", [
+            "Technical architecture", "Solution components", "Application lifecycle management"]),
+        ("Extend the user experience", "25-30%", [
+            "Client scripting in model-driven apps", "PCF code components", "Build code apps", "Deploy and manage code apps"]),
+        ("Extend Microsoft Power Platform", "35-40%", [
+            "Dataverse plug-ins", "Platform APIs", "Azure Functions", "Cloud flows and Copilot Studio workflows", "Microsoft Foundry agents"]),
+        ("Develop integrations", "10-15%", ["Dataverse events", "Dataverse data synchronization", "Custom connectors"]),
+        ("PL-400 only: no longer in the outline", "", [
+            "Canvas apps and Power Fx", "App performance and troubleshooting", "Copilot Studio topics and chatbots", "Power Pages", "Power BI"])]),
 ]}

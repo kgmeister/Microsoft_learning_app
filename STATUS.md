@@ -1,13 +1,13 @@
 # Status
 
-Checkpoint: **24 December 2026**, version **1.00**. How everything works is in `HANDOVER.md`.
+Checkpoint: **24 December 2026**, version **1.10**. How everything works is in `HANDOVER.md`.
 
 ## Where it stands
 
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
-- **Question banks**: eight subjects, one JSON each, repeats removed, case studies and pictures attached.
+- **Question banks**: nine subjects, one JSON each, repeats removed, case studies and pictures attached.
 - **Microsoft Learn check**: finished, including the second AI-200 bank (141 questions, `AI200-061` to `AI200-201`).
-- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all eight subjects.
+- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all nine subjects.
 - **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
 <!-- progress -->
@@ -21,18 +21,20 @@ Checkpoint: **24 December 2026**, version **1.00**. How everything works is in `
 | AZ-700 | 400 | 400 | 400 | 16 | 6 | 0 |
 | GH-300 | 184 | 184 | 184 | 2 | 2 | 0 |
 | GH-600 | 58 | 58 | 58 | 0 | 0 | 0 |
-| **Total** | **2165** | **2165** | **2165** | 37 | 30 | 1 |
+| AB-400 | 643 | 643 | 643 | 28 | 3 | 10 |
+| **Total** | **2808** | **2808** | **2808** | 65 | 33 | 11 |
 <!-- /progress -->
 
-"Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is AI-200
-#120: the exam bank's answer can't work as printed, so you dropped it. No answer of your own turned out wrong.
+"Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is ten
+PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the exam bank's answer can't work as printed, so you dropped it. No answer of your own turned out wrong.
 
 ## Next steps
 
 1. Study. Every subject is complete.
 2. Read `OWNER-REVIEW.md` and decide on anything you see differently.
 3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15).
-4. Then: rename PL-400 to AB-400 and add it as version **1.10**, once this release is out.
+4. AB-400 has no questions on what the new outline added: Power Apps code apps (two topics) and Microsoft Foundry agents, and only one on
+   "Solution components". Write practice questions for them before anyone sits AB-400.
 
 ## About AZ-700 and GH-300
 

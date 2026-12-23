@@ -10,6 +10,7 @@ subject, the same interface on a PC and on Android. It works offline.
 | AI-200 | Developing AI Cloud Solutions on Azure | full lessons |
 | AI-103 | Developing AI Apps and Agents on Azure | full lessons |
 | AB-100 | Agentic AI Business Solutions Architect | full lessons |
+| AB-400 | Extending Microsoft Power Platform Solutions with Code and AI (was PL-400) | full lessons |
 | GH-600 | Developing in Agentic AI Systems | full lessons |
 | AZ-700 | Designing and Implementing Microsoft Azure Networking Solutions | full lessons |
 | GH-300 | GitHub Copilot | full lessons |
@@ -61,6 +62,8 @@ Microsoft Learn is the authority (for GH-600 and GH-300 also GitHub Docs). After
 |---|---|
 | Verified on Learn | Learn supports the source's answer |
 | Two answers accepted | Learn backs one answer, the exam source keyed another. Learn's is graded; the source's scores too, because an exam may still use it |
+| Answered from Learn | AB-400 only: the exam bank printed no answer, so it comes straight from Learn |
+| Practice question | AB-400 only: written for the app from Learn |
 | Answer corrected | An answer nobody had confirmed didn't match Learn, so it was replaced |
 | Answer disputed | Learn can be read both ways; the source's answer is graded and both readings are explained |
 

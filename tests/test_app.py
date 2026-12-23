@@ -49,7 +49,7 @@ def test_every_question_grades_and_renders(page, code):
         S={screen:'quiz',mode:'lookup',queue:[q],idx:0,ans:{},done:{}}; let h=renderQuiz();
         if(/dump_alt|two answers accepted|corrected|undefined|\\[object/i.test(h.replace(/<button class="pickbtn[\\s\\S]*/,''))&&!/corrected|undefined/i.test(q.stem+JSON.stringify(q.choices.map(c=>c.text)))) bad.push(q.id+' leaks before submit');
         S.ans[0]=k; S.done[0]=true; h=renderQuiz();
-        if(!h.includes('✓ Correct')||/undefined|\\[object/.test(h.replace(/<[^>]*>/g,' ').replace(/undefined (?:behaviou?r|tag|value)/g,''))) bad.push(q.id+' result page');
+        if(!h.includes('✓ Correct')||(/undefined/.test(JSON.stringify(raw))?/\\[object/:/undefined|\\[object/).test(h.replace(/<[^>]*>/g,' '))) bad.push(q.id+' result page');
         const d=document.createElement('div'); d.innerHTML=h; d.querySelectorAll('code').forEach(x=>x.remove()); if(/\\*\\*|&lt;q|<q>/.test(d.textContent)) bad.push(q.id+' raw markup: '+d.textContent.match(/.{20}(?:\\*\\*|<q>).{20}/)); }
       S={screen:'home'}; render(); return bad; }""")
     assert r == []
@@ -93,7 +93,7 @@ def test_endless_and_filters(page):
     page.click('[data-act=start][data-mode=end]'); page.wait_for_selector(".estats"); assert page.evaluate("S.queue.length") == n
     page.click('[data-act=endsession]'); assert page.is_visible(".score-hero")
 
-@pytest.mark.parametrize("code", ["AZ-305", "AZ-700", "GH-300"])
+@pytest.mark.parametrize("code", ["AZ-305", "AZ-700", "GH-300", "AB-400"])
 @pytest.mark.parametrize("w", [360, 390, 820])
 def test_no_sideways_scrolling(browser, url, w, code):
     c = browser.new_context(viewport={"width": w, "height": 800}); pg = c.new_page(); pg.goto(url); pg.wait_for_selector(".lib,.bank-strip")

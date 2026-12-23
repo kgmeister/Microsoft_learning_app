@@ -37,7 +37,7 @@ original_answer, answer, walkthrough, exam_technique, sources`. `scripts/check_b
 
 - `type`: single-select, multi-select, yes-no, matching, ordering.
 - `verification`: confirmed, dual-accepted (`dump_alt` = the source's key, also scores), corrected (`original_answer`),
-  disputed.
+  disputed, and in AB-400 learn-keyed and practice.
 - `key_source`: portal (MS Level Up scored it), own (never confirmed), exam-bank.
 - `origin`: every source question merged into this one. `held`: questions kept out of quizzes, and why.
 
@@ -93,6 +93,15 @@ A new subject is a new folder in `Question_banks/` plus an entry in `scripts/sub
 An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/banks.py` and `schema` in the banks.
 
 ## Change log
+
+### 2026-12-24: 1.10, PL-400 joins as AB-400
+- Microsoft replaced exam PL-400 by AB-400 on 16 October 2026. All 643 questions of the PL-400 app (its v3.2.0) are here as subject AB-400, with answers and
+  lessons unchanged and the same question numbers. `scripts/import_pl400.py` made the bank once; from now on edit `AB-400.json`. It has no files in `work/`.
+- Every question got a topic from the AB-400 outline (`GROUP` and `MOVE` in the importer). 101 questions on topics Microsoft dropped (canvas apps, Power Pages,
+  Power BI, chatbots, app troubleshooting) sit under "PL-400 only: no longer in the outline", so a click leaves them out.
+- Two new values of `verification`: `learn-keyed` (the source printed no answer) and `practice` (written for the app). The PL-400 app's AI-corrected ones are `corrected`.
+- The 14-word quote limit doesn't apply to AB-400: its lessons quote Learn at more length. Keep to the limit in anything new.
+- `check_banks.py` accepts pictures in answers and lessons too. `shrink()` moved to `scripts/shrink.py`.
 
 ### 2026-12-24: AZ-700 complete
 - 400 questions checked on Microsoft Learn, all with the full lesson (`AZ700-b100` to `b139`), 193 pictures. AZ-700 bank version 1.

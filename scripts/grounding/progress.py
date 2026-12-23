@@ -16,6 +16,11 @@ for f in sorted(RAW.glob("*.json")):
         if p.exists(): d = parse(p); c["done"] += 1; c["full"] += bool(d.get("walkthrough")); c[d["meta"]["verification"]] += 1
     T += c
     L.append(f"| {b['code']} | {c['n']} | {c['done']} | {c['full']} | {c['dual-accepted']} | {c['disputed']} | {c['corrected']} |")
+for f in sorted((REPO / "Question_banks").glob("*/*.json")):          # AB-400 came over finished: it has no files in work/
+    if (RAW / f.name).exists(): continue
+    b = json.loads(f.read_text(encoding="utf-8")); v = Counter(q["verification"] for q in b["questions"]); n = len(b["questions"])
+    c = Counter({"n": n, "done": n - v["unverified"], "full": sum(bool(q.get("walkthrough")) for q in b["questions"])}); c.update({k: v[k] for k in ("dual-accepted", "disputed", "corrected")}); T += c
+    L.append(f"| {b['code']} | {n} | {c['done']} | {c['full']} | {c['dual-accepted']} | {c['disputed']} | {c['corrected']} |")
 L.append(f"| **Total** | **{T['n']}** | **{T['done']}** | **{T['full']}** | {T['dual-accepted']} | {T['disputed']} | {T['corrected']} |")
 print("\n".join(L))
 if "--write" in sys.argv:

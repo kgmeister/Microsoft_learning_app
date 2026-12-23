@@ -16,7 +16,7 @@ from subjects import SUBJECTS
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Question Master List.xlsx"
 FIRST = ["AB-100", "AI-103"]                                   # study priority; the other subjects follow
-STATUS = {"confirmed": "Verified on Learn", "dual-accepted": "Two answers accepted", "disputed": "Disputed", "corrected": "Corrected"}
+STATUS = {"confirmed": "Verified on Learn", "dual-accepted": "Two answers accepted", "disputed": "Disputed", "corrected": "Corrected", "learn-keyed": "Answered from Learn", "practice": "Practice question"}
 COLS = [("Topic group", 34), ("Topic", 30), ("Q#", 7), ("Type", 14), ("Source", 24), ("Case study", 20), ("Answer status", 20),
         ("Full lesson", 11), ("Question", 90), ("Microsoft Learn page", 46), ("All sources", 60)]
 TINTS = ["E2EFDA", "FFF2CC", "DDEBF7", "FCE4D6", "EAD1DC", "EDEDED"]
@@ -62,7 +62,7 @@ for code in order:
             else: text(c, v)
             c.font, c.border, c.alignment = F(), LINE, Alignment(vertical="top", horizontal="center") if i in (3, 8) else TOP
         for i in (1, 2): ws.cell(r, i).fill = fill(TINTS[doms.index(q["topic_group"]) % len(TINTS)])
-        if q["verification"] != "confirmed": ws.cell(r, 7).fill = fill("FFE699" if q["verification"] == "disputed" else "BDD7EE")
+        if q["verification"] in ("disputed", "dual-accepted", "corrected"): ws.cell(r, 7).fill = fill("FFE699" if q["verification"] == "disputed" else "BDD7EE")
         if src: ws.cell(r, 10).hyperlink = src[0]["url"]; ws.cell(r, 10).font = F(color="0563C1", underline="single")
         lines = lambda s, w: sum(max(1, math.ceil(len(x) / w)) for x in s.split("\n"))
         ws.row_dimensions[r].height = min(300, 13 * max(lines(stem, 92), lines(vals[4], 23), lines(vals[0], 33), lines(vals[1], 29), lines(vals[9], 44), 2) + 4)

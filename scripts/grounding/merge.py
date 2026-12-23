@@ -3,28 +3,16 @@
 or --checked-only (they stay out of the bank until they're checked: the way to release while a new batch is in progress).
 
     python merge.py [--only CODE] [--partial | --checked-only] [--dest DIR] [--version N, default: one higher for every bank that changed] [--date YYYY-MM-DD]"""
-import json, re, shutil, sys, datetime
+import json, re, sys, datetime
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parents[1]))
 from items import RAW, OUT, REPO, parse, apply
+from shrink import shrink
 arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 only = arg("--only", None)          # one subject: the way to release it while another one is still being checked
 partial, checked_only = "--partial" in sys.argv, "--checked-only" in sys.argv
 dest = Path(arg("--dest", REPO / "Question_banks"))
 version, date = arg("--version", "auto"), arg("--date", datetime.date.today().isoformat())
-def shrink(src, dst):
-    """Exhibits are tables and portal screenshots: 1100 px and 64 colours stay sharp at a fraction of the size."""
-    from PIL import Image
-    im = Image.open(src)
-    if dst.suffix.lower() in (".jpg", ".jpeg"):
-        im = im.convert("RGB")
-        if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
-        im.save(dst, quality=82, optimize=True)
-    else:
-        bg = Image.new("RGBA", im.size, "white"); bg.alpha_composite(im.convert("RGBA")); im = bg.convert("RGB")
-        if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
-        im.quantize(64, dither=Image.Dither.NONE).save(dst, optimize=True)
-    if dst.stat().st_size >= src.stat().st_size: shutil.copyfile(src, dst)
 FIX = REPO / "work" / "fixes.json"          # decisions made after review: {"drop": {id: kept_id}, "stem": {id: text}, ...}
 fix = json.loads(FIX.read_text(encoding="utf-8")) if FIX.exists() else {}
 missing, TODO = 0, "Not checked yet"
