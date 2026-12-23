@@ -156,9 +156,9 @@ function keyMatch(q,a){          // "key" = Learn's answer, "alt" = the source's
     }
     return alt?"alt":"key";
   }
-  if(q.type==="ordering"){
+  if(q.type==="ordering"){      // also_orders: other sequences the source itself calls correct
     const got=(a&&a.seq)||[],same=ids=>got.length===ids.length&&got.every((id,i)=>id===ids[i]);
-    return same(orderWant(q))?"key":hasAlt(q)&&same(q.dump_alt)?"alt":null;
+    return same(orderWant(q))||(q.also_orders||[]).some(same)?"key":hasAlt(q)&&same(q.dump_alt)?"alt":null;
   }
   const sel=new Set((a&&a.sel)||[]),want=new Set((q.choices||[]).filter(c=>c.correct).map(c=>c.id));
   return eqSet(sel,want)?"key":hasAlt(q)&&eqSet(sel,new Set(q.dump_alt))?"alt":null;
@@ -365,7 +365,7 @@ function renderMatching(q,a,done){
   }).join("");
 }
 function renderOrdering(q,a,done){
-  const seq=(a&&a.seq)||[],want=orderWant(q),byId=id=>q.choices.find(c=>c.id===id),ref=done&&keyMatch(q,a)==="alt"?q.dump_alt:want;
+  const seq=(a&&a.seq)||[],want=orderWant(q),byId=id=>q.choices.find(c=>c.id===id),ref=done&&grade(q,a)?seq:want;
   const chosen=seq.map((id,i)=>`<div class="order-item${done?(ref[i]===id?" slot-ok":" slot-no"):""}" ${done?"":`role="button" tabindex="0" data-act="unpick" data-cid="${id}"`}><span class="pos">${i+1}</span><span>${esc(byId(id).text)}</span></div>`).join("")
     ||`<div style="color:var(--faint);font-size:13px;padding:6px">Click the steps below in the right order.</div>`;
   const avail=q._choices.filter(c=>!seq.includes(c.id)).map(c=>`<div class="order-item" role="button" tabindex="0" data-act="pickorder" data-cid="${c.id}"><span class="pos" style="background:var(--panel2);color:var(--faint)">+</span><span>${esc(c.text)}</span></div>`).join("");

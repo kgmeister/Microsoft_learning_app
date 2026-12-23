@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""work/raw + work/out -> Question_banks/. Refuses questions that aren't grounded unless --partial (they stay 'unverified').
+"""work/raw + work/out -> Question_banks/. Refuses questions that aren't grounded unless --partial (they stay 'unverified')
+or --checked-only (they stay out of the bank until they're checked: the way to release while a new batch is in progress).
 
-    python merge.py [--partial] [--dest DIR] [--version N, default: one higher for every bank that changed] [--date YYYY-MM-DD]"""
+    python merge.py [--partial | --checked-only] [--dest DIR] [--version N, default: one higher for every bank that changed] [--date YYYY-MM-DD]"""
 import json, re, shutil, sys, datetime
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parents[1]))
 from items import RAW, OUT, REPO, parse, apply
 arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
-partial, dest = "--partial" in sys.argv, Path(arg("--dest", REPO / "Question_banks"))
+partial, checked_only = "--partial" in sys.argv, "--checked-only" in sys.argv
+dest = Path(arg("--dest", REPO / "Question_banks"))
 version, date = arg("--version", "auto"), arg("--date", datetime.date.today().isoformat())
 def shrink(src, dst):
     """Exhibits are tables and portal screenshots: 1100 px and 64 colours stay sharp at a fraction of the size."""
@@ -46,9 +48,12 @@ for f in sorted(RAW.glob("*.json")):
         for cid, t in fix.get("option", {}).get(q["id"], {}).items():
             next(c for c in q["choices"] if c["id"] == cid)["text"] = t
         p = OUT / f"{q['id']}.md"
-        if p.exists(): out.append(apply(q, parse(p)))
+        if p.exists():
+            out.append(apply(q, parse(p)))
+            if q["id"] in fix.get("also_orders", {}): out[-1]["also_orders"] = fix["also_orders"][q["id"]]
         else:
             missing += 1
+            if checked_only: continue
             q = {k: v for k, v in q.items() if not k.startswith("_")}
             q.update(verification="unverified", topic_group=TODO, topic=TODO, sources=[],
                      answer="**The answer above is the source's own.** It hasn't been compared with Microsoft Learn yet, so there's no explanation.")
@@ -56,6 +61,9 @@ for f in sorted(RAW.glob("*.json")):
             todo += 1
             out.append(q)
     out = [fixed(q) for q in out]                       # ids stay as they are, gaps included: saved quizzes use them
+    if checked_only:                                    # nothing in the bank may point at a question that isn't there yet
+        b["cases"] = {k: v for k, v in b["cases"].items() if any(q.get("case") == k for q in out)}
+        b["sources"] = [s for s in b["sources"] if any(q["source"] == s["key"] for q in out)]
     if todo: b["domains"].append({"name": TODO, "weight": "", "topics": [TODO]})
     d = dest / code; d.mkdir(parents=True, exist_ok=True); old = d / f"{code}.json"
     old = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {"version": 0}
@@ -71,4 +79,4 @@ for f in sorted(RAW.glob("*.json")):
             if not (d / "assets" / u).exists(): shrink(REPO / "legacy/question-bank-sources" / code / "assets" / u, d / "assets" / u)
     print(code, len(out), "questions,", len(used), "images,", (d / f"{code}.json").stat().st_size // 1024, "KB")
 if missing: print(f"{missing} questions are not grounded")
-sys.exit(1 if missing and not partial else 0)
+sys.exit(1 if missing and not (partial or checked_only) else 0)

@@ -39,19 +39,21 @@ MERGE = {
         "J-186": ["J-212", "J-48", "J-134", "J-211", "J-217", "J-264", "J-153", "J-268"],               # Queue Storage
     },
 }
-JSON_BANK = {"AZ-305": "AZ-305-partial.json", "AZ-104": "AZ-104.json", "AI-103": "AI-103-partial.json", "AB-100": "AB-100-partial.json"}
+JSON_BANK = {"AZ-305": "AZ-305-partial.json", "AZ-104": "AZ-104.json", "AI-200": "AI-200-partial.json", "AI-103": "AI-103-partial.json", "AB-100": "AB-100-partial.json"}
 # Case-study questions the scrape left without their case (the text is in the same file, on their siblings).
 CASE_OF = {"AZ-305": {"litware": [27, 34, 65, 107, 111, 118, 123, 219, 251, 288, 289],
            "fabrikam": [44, 66, 198, 235, 275], "contoso": [16, 67, 81, 90, 127, 155, 182, 216]},
            "AZ-104": {"adatum": [79, 196, 197, 198, 199, 200, 201]},
-           "AI-103": {"contoso": [23, 24, 25, 26, 27, 28, 29, 66, 67, 68, 158, 172]},
+           "AI-200": {"fabrikam": [6, 7, 8, 9, 10, 38, 39, 105, 106, 127], "proseware": [25, 26, 27, 40, 41, 86, 89, 103, 121, 128]},
+         "AI-103": {"contoso": [23, 24, 25, 26, 27, 28, 29, 66, 67, 68, 158, 172]},
            "AB-100": {"contoso": [6, 7, 37, 73], "fabrikam": [5, 67, 69, 86, 93]}}
-CASE_TITLE = {"litware": "Litware, Inc.", "fabrikam": "Fabrikam, Inc.", "contoso": "Contoso, Ltd.", "adatum": "ADatum Corporation"}
+CASE_TITLE = {"litware": "Litware, Inc.", "fabrikam": "Fabrikam, Inc.", "contoso": "Contoso, Ltd.", "adatum": "ADatum Corporation", "proseware": "Proseware, Inc."}
 # Drag-and-drop that asks for an order; the rest are matching, or "pick these N" (UNORDERED).
-SEQUENCE = {"AZ-305": {51, 233, 251}, "AZ-104": {18, 42, 110, 119, 139, 210, 253, 275, 284, 327, 350, 357, 362, 466, 526, 568}, "AI-103": {106, 110, 132, 141, 151}}
+SEQUENCE = {"AZ-305": {51, 233, 251}, "AZ-104": {18, 42, 110, 119, 139, 210, 253, 275, 284, 327, 350, 357, 362, 466, 526, 568}, "AI-103": {106, 110, 132, 141, 151},
+            "AI-200": {5, 8, 37, 40, 62, 63, 67, 70, 83, 99, 102, 108, 117}}
 UNORDERED = {"AZ-104": {223, 360}}
 SLOT_LABELS = {("AZ-305", 6): ["First service (receives the events)", "Second service (writes to Azure Cosmos DB)"],
-               ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"]}
+               ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"], ("AI-200", 60): ["Blank 1", "Blank 2"]}
 STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is the maximum number of additional access policies that you can create for cont2?"}
 # "The answer is a picture": transcribed by hand from the images.
 _YN = lambda *t: {"type": "matching", "choices": [("yes", "Yes"), ("no", "No")], "prompts": [(x, "no") for x in t]}
@@ -80,7 +82,7 @@ SCENARIO_102 = {}
 GUESTS = ("AZ-104", (430, 432, 433, 434), "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\n"
           "You need to create a guest user account in the tenant for each of the 500 external users.")
 # Code samples with blank lines or labels of their own: show the whole sample and number the gaps.
-SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508)}
+SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508), ("AI-200", 77), ("AI-200", 131)}
 LABELS = {("AZ-104", 507): ["User1 can _____ LB1.", "User1 can _____ the resource group."],
           ("AZ-104", 229): ["The average CPU percentage is calculated _____ per day", "ASP1 must be _____ to optimize CPU usage"]}
 ALIAS = {}          # image file -> the copy that is kept ("" = a blank placeholder), filled by scan_images()
@@ -148,6 +150,9 @@ def q_json(code, q):
     grp = d.get("group")
     if (code, n) == ("AB-100", 102): grp = SCENARIO_102      # the scrape dropped it here and kept it on 103 and 104
     if code == GUESTS[0] and n in GUESTS[1]: grp = dict(grp, content=GUESTS[2])
+    if grp and code == "AI-200":                     # bullets typed as characters, and a query with a blank line after every line
+        body = re.sub(r"^•\s*", "- ", grp["content"], flags=re.M)
+        grp = dict(grp, content=re.sub(r"```.*?```", lambda m: re.sub(r"\n\s*\n", "\n", m.group(0)), body, flags=re.S))
     if grp and grp["type"] == "scenario":           # a Yes/No series must carry its scenario: questions are shuffled
         stem = grp["content"] + "\n\n" + stem
     out = {"_ref": f"J-{n}", "source": "exambank", "key_source": "exam-bank", "stem": re.sub(r"^#{1,6} (.+)$", r"**\1**", tidy(stem), flags=re.M),
@@ -251,7 +256,7 @@ def build(code):
         qs += [q_json(code, q) for q in raw]
         for k, ns in CASE_OF[code].items():
             g = next(q["definition"]["group"] for q in raw if q["number"] in ns and q["definition"].get("group"))
-            body = tidy(g["content"])
+            body = tidy(re.sub(r"!\[Scenario Image\]\(assets/q025-[^)]*\)", "", g["content"]))      # AI-200: the answer area of bank #128, not part of the case
             if k == "adatum":                         # this one came without heading marks
                 body = re.sub(r"^(Overview|Existing Environment|Azure Environment|Azure Key Vault|Microsoft Entra Environment|Planned Changes|Technical Requirements)$", r"### \1", body, flags=re.M)
             cases[k] = {"title": CASE_TITLE[k], "body": body}

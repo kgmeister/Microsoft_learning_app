@@ -31,7 +31,7 @@ Cert Quiz: one quiz app for several certifications. Interface and quiz behaviour
 
 `{schema, code, title, cert, emoji, exam, links, domains, version, updated, sources, cases, questions, held}`.
 A question: `id, number, type, source, stem, choices[{id, text, correct, exp, position, for}], prompts[{id, text, answer,
-dump_alt}], correct_count, dump_alt, case, key_source, origin, topic_group, topic, verification, confidence, retired,
+dump_alt}], correct_count, dump_alt, case, key_source, origin, topic_group, topic, verification, confidence, retired, also_orders,
 original_answer, answer, walkthrough, exam_technique, sources`. `scripts/check_banks.py` is the exact contract.
 
 - `type`: single-select, multi-select, yes-no, matching, ordering.
@@ -75,7 +75,7 @@ overwrote each other's files once.
 20 needs 30 to 40 reads, so start at most 20 batches an hour. `wait_for_hour.py` handles the waiting. Searches return
 titles only, so nearly every fact costs one read.
 
-**New source files.** Put them in `legacy/question-bank-sources/<CODE>/`, add the file to `JSON_BANK` in
+**New source files.** Never put them in `Question_banks/`, the app's tests fail on files there. Put them in `legacy/question-bank-sources/<CODE>/`, add the file to `JSON_BANK` in
 `scripts/import_banks.py`, list its repeats in `MERGE` and its case-study questions in `CASE_OF`, and import to a temporary
 folder first: existing IDs must not move (new questions go at the end). Then replace `work/raw`.
 
@@ -91,6 +91,21 @@ A new subject is a new folder in `Question_banks/` plus an entry in `scripts/sub
 An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/banks.py` and `schema` in the banks.
 
 ## Change log
+
+### 2026-12-23: Second AI-200 bank checked and released
+- All 141 questions are checked on Learn: 134 confirmed, 2 with two accepted answers (#67, #120), 5 disputed (#86, #94, #99,
+  #180, #200). They have concise explanations. AI-200 bank version 3.
+- `also_orders` on an ordering question: other sequences the source itself calls correct. They score like the key. Set in
+  `work/fixes.json`, first used on #100.
+- The browser test fails on the word "undefined" in an explanation, even in a sensible sentence. Word it differently.
+
+### 2026-12-23: Second AI-200 bank imported, first AI-200 full lessons
+- `AI-200-partial.json` gave 141 new questions, none of them a repeat. IDs 001 to 060 didn't move. They went
+  into `work/raw` first and stayed out of the app until they were checked.
+- `merge.py --checked-only` leaves unchecked questions out of the banks. Use it while a new batch is in progress: from 1.00
+  the tests reject unchecked questions, and every push to `main` is a release.
+- The scrape attached the answer area of bank #128 to the whole Proseware case study. The importer removes it.
+- Ten AI-200 questions have the full lesson (`work/reports/AI200-b300.md`). AI-200 bank version 2.
 
 ### 2026-12-23: Full lessons for AZ-104 and AI-103
 - Every AZ-104 and AI-103 question has the full PL-400 style lesson (walkthrough, table, beginner trap, exam technique).

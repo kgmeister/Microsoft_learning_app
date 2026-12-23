@@ -43,6 +43,7 @@ def test_every_question_grades_and_renders(page, code):
       for(const raw of BANK.questions){ const q=prep(raw), k=key(q);
         if(keyMatch(q,k)!=='key'||!answered(q,k)) bad.push(q.id+' key');
         if(hasAlt(q)&&keyMatch(q,key(q,true))!=='alt') bad.push(q.id+' alt');
+        if((q.also_orders||[]).some(s=>keyMatch(q,{seq:s})!=='key'||s.length!==orderWant(q).length)) bad.push(q.id+' also_orders');
         const wrong=q.type==='matching'?{map:{}}:q.type==='ordering'?{seq:[...orderWant(q)].reverse()}:{sel:[]};
         if(keyMatch(q,wrong)!==null) bad.push(q.id+' wrong answer scores');
         S={screen:'quiz',mode:'lookup',queue:[q],idx:0,ans:{},done:{}}; let h=renderQuiz();

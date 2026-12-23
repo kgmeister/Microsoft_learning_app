@@ -70,6 +70,70 @@
    "AZ104-324",
    "You have an Azure virtual machine named VM1 that is connected to a virtual network.\\n\\nYou need to connect VM1 to a different virtual network named VNET2.\\n\\nYou have an Azure virtual machine named VM1 that is connected to a virtual network.\\n\\nYou need to connect VM1 to a different virtual network named VNET2.",
    "You have an Azure virtual machine named VM1 that is connected to a virtual network.\\n\\nYou need to connect VM1 to a different virtual network named VNET2."
+  ],
+  [
+   "AI200-120",
+   "ngMode",
+   "indexingMode"
+  ],
+  [
+   "AI200-120",
+   "or der By",
+   "orderBy"
+  ],
+  [
+   "AI200-150",
+   "KOL query",
+   "KQL query"
+  ],
+  [
+   "AI200-190",
+   "--enable-mtls--",
+   "--enable-mtls"
+  ],
+  [
+   "AI200-190",
+   "--internal-only--",
+   "--internal-only"
+  ],
+  [
+   "AI200-190",
+   "--enable-workload-profiles--",
+   "--enable-workload-profiles"
+  ],
+  [
+   "AI200-163",
+   "type from Oat to",
+   "type from flat to"
+  ],
+  [
+   "AI200-201",
+   "change teed",
+   "change feed"
+  ],
+  [
+   "AI200-201",
+   "charge feed",
+   "change feed"
+  ],
+  [
+   "AI200-201",
+   "Feedlterator",
+   "FeedIterator"
+  ],
+  [
+   "AI200-201",
+   "paralleli7e",
+   "parallelize"
   ]
- ]
+ ],
+ "also_orders": {
+  "AI200-100": [
+   [
+    "c2",
+    "c5",
+    "c1"
+   ]
+  ]
+ }
 }
