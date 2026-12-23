@@ -18,8 +18,10 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 | AI-200 | 200 | 200 | 200 | 2 | 5 | 1 |
 | AZ-104 | 590 | 590 | 590 | 3 | 3 | 0 |
 | AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
+| AZ-700 | 402 | 0 | 0 | 0 | 0 | 0 |
+| GH-300 | 184 | 94 | 94 | 0 | 0 | 0 |
 | GH-600 | 58 | 58 | 58 | 0 | 0 | 0 |
-| **Total** | **1581** | **1581** | **1581** | 19 | 22 | 1 |
+| **Total** | **2167** | **1675** | **1675** | 19 | 22 | 1 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is AI-200
