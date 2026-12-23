@@ -9,7 +9,7 @@ subject, the same interface on a PC and on Android. It works offline.
 | AZ-104 | Microsoft Azure Administrator | full lessons |
 | AI-200 | Developing AI Cloud Solutions on Azure | concise |
 | AI-103 | Developing AI Apps and Agents on Azure | full lessons |
-| AB-100 | Agentic AI Business Solutions Architect | concise |
+| AB-100 | Agentic AI Business Solutions Architect | full lessons |
 | GH-600 | Developing in Agentic AI Systems | concise |
 
 Pick a subject from the menu at the top left, on any screen. Each subject keeps its own quiz in progress, so you can

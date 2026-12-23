@@ -7,19 +7,20 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
 - **Question banks**: six subjects, one JSON each, repeats removed, case studies and pictures attached.
 - **Microsoft Learn check**: finished, including the second AI-200 bank (141 questions, `AI200-061` to `AI200-201`).
-- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): AZ-305, AZ-104 and AI-103 have
-  them. The others follow. Until then their questions show the concise explanation.
+- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): AZ-305, AZ-104, AI-103 and AB-100
+  have them on every question. AI-200 (10 so far) and GH-600 show the concise explanation.
+- **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
 <!-- progress -->
 | Subject | Questions | Checked | Full lessons | Both accepted | Disputed | Corrected |
 |---|---|---|---|---|---|---|
-| AB-100 | 170 | 170 | 30 | 4 | 4 | 0 |
+| AB-100 | 170 | 170 | 170 | 4 | 3 | 0 |
 | AI-103 | 223 | 223 | 223 | 1 | 2 | 0 |
 | AI-200 | 201 | 201 | 10 | 3 | 6 | 0 |
 | AZ-104 | 590 | 590 | 590 | 3 | 3 | 0 |
 | AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
 | GH-600 | 58 | 58 | 0 | 0 | 0 | 0 |
-| **Total** | **1582** | **1582** | **1193** | 20 | 24 | 0 |
+| **Total** | **1582** | **1582** | **1333** | 20 | 23 | 0 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is 0: no answer of
@@ -29,8 +30,8 @@ your own that you hadn't confirmed turned out wrong.
 
 Owner's order (23 December 2026): AB-100 first, then AI-103. Everything else is on the back burner.
 
-1. Full lessons for AB-100: 30 of 170 done, 14 batches left (`AB100-b303` to `b316`; steps in `HANDOVER.md`, "From concise to full lessons").
-2. AI-103 already has full lessons on all 223. What's open there: the 18 questions missing at the source.
+1. Study AB-100 and AI-103: both are complete, with full lessons on every question.
+2. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18).
 3. Try the app on a real Windows PC and an Android phone.
 4. Read `OWNER-REVIEW.md` and decide on anything you see differently. For AI-200, start with #94 (the exam bank's labels look
    swapped) and #120 (the exam bank's key can't work as printed).

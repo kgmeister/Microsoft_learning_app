@@ -63,7 +63,8 @@ Run these from the repository root (Python packages: `pip install scikit-learn p
    It writes `work/out/<ID>.md` files, so stopping halfway loses nothing.
 4. `python scripts/grounding/check_item.py --all`, then `python scripts/grounding/merge.py` (add `--partial` while some
    questions are unchecked). It raises the version of every bank that changed. Then `python scripts/check_banks.py`,
-   `python scripts/owner_review.py`, `python scripts/grounding/progress.py --write` and `python -m pytest`.
+   `python scripts/owner_review.py`, `python scripts/grounding/progress.py --write`, `python scripts/master_list.py` and
+   `python -m pytest`.
 
 **From concise to full lessons.** `make_batches.py AZ-104 100 --upgrade` writes batches of ten checked questions that
 don't have the full lesson yet. The agent's task is `scripts/grounding/UPGRADE.md`. Finish with the same step 4.
@@ -92,10 +93,13 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
-### 2026-12-23: First 30 AB-100 full lessons
-- Batches `AB100-b300` to `b302`. #122 went from disputed to confirmed: Learn says Copilot search in Power BI ranks endorsed
-  items higher. Small corrections in the old texts are listed in `work/reports/AB100-b30*.md`. AB-100 bank version 3.
-- Cost, for planning: one batch of ten full lessons takes an agent about 200,000 tokens and 7 minutes.
+### 2026-12-23: AB-100 full lessons, master list
+- All 170 AB-100 questions have the full lesson: batches `AB100-b300` to `b316`. #141 went from disputed to confirmed: Learn's
+  ROI forecasting guide starts with the cost steps. #122 went from disputed to confirmed: Learn says Copilot search in Power BI ranks endorsed
+  items higher. Small corrections in the old texts are listed in `work/reports/AB100-b30*.md`. AB-100 bank version 4.
+- Cost, for planning: one batch of ten full lessons takes an agent about 180,000 to 200,000 tokens and 6 minutes. Fourteen at once
+  reached the owner's 5-hour usage limit. Files saved until then were complete, and the agents could be resumed.
+- `scripts/master_list.py` writes `Question Master List.xlsx`. Run it after every `merge.py`.
 
 ### 2026-12-23: Second AI-200 bank checked and released
 - All 141 questions are checked on Learn: 134 confirmed, 2 with two accepted answers (#67, #120), 5 disputed (#86, #94, #99,
