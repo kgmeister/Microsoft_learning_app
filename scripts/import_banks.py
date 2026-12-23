@@ -48,8 +48,8 @@ CASE_OF = {"AZ-305": {"litware": [27, 34, 65, 107, 111, 118, 123, 219, 251, 288,
            "AI-200": {"fabrikam": [6, 7, 8, 9, 10, 38, 39, 105, 106, 127], "proseware": [25, 26, 27, 40, 41, 86, 89, 103, 121, 128]},
          "AI-103": {"contoso": [23, 24, 25, 26, 27, 28, 29, 66, 67, 68, 158, 172]},
            "AB-100": {"contoso": [6, 7, 37, 73], "fabrikam": [5, 67, 69, 86, 93]},
-           # 104, 133 and 161 came without the link: 104 and 161 repeat the Contoso case (same pictures) in their own text
-           "AZ-700": {"litware": [26, 54, 106, 133, 182, 188, 226, 277, 335], "proseware": list(range(42, 53)), "contoso": [104, 161, 266, 352, 360, 387]}}
+           # 104, 133, 161, 246, 258, 312 and 320 came without the link: 104 and 161 repeat the Contoso case (same pictures) in their own text
+           "AZ-700": {"litware": [26, 54, 106, 133, 182, 188, 226, 258, 277, 312, 335], "proseware": list(range(42, 53)), "contoso": [104, 161, 246, 266, 320, 352, 360, 387]}}
 CASE_TITLE = {"litware": "Litware, Inc.", "fabrikam": "Fabrikam, Inc.", "contoso": "Contoso, Ltd.", "adatum": "ADatum Corporation", "proseware": "Proseware, Inc."}
 # Drag-and-drop that asks for an order; the rest are matching, or "pick these N" (UNORDERED).
 SEQUENCE = {"AZ-305": {51, 233, 251}, "AZ-104": {18, 42, 110, 119, 139, 210, 253, 275, 284, 327, 350, 357, 362, 466, 526, 568}, "AI-103": {106, 110, 132, 141, 151},

@@ -12587,6 +12587,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
+   "case": "contoso",
    "stem": "You are implementing the virtual-network requirements for VM-Analyze.\n\nWhat should you include in a custom route linked to Subnet2?",
    "choices": [
     {
@@ -13187,6 +13188,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
+   "case": "litware",
    "stem": "Recommend a configuration for the ExpressRoute connection from the Boston datacenter that meets the hybrid-networking and business requirements.",
    "choices": [
     {
@@ -15100,6 +15102,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
+   "case": "litware",
    "stem": "You must restrict traffic from VMScaleSet1 to VMScaleSet2 while meeting the virtual-networking requirements.\n\nWhat are the minimum numbers of custom NSG rules and NSG assignments required?",
    "choices": [
     {
@@ -15500,6 +15503,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
+   "case": "contoso",
    "stem": "In which NSGs can ASG1 be used, and with which virtual-machine network interfaces can ASG1 be associated?",
    "choices": [
     {

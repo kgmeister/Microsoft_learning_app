@@ -1,7 +1,8 @@
 {
  "held": {
   "AZ104-575": "It depends on a case study that the extraction doesn't include, so it can't be answered fairly. Add the case text to use it.",
-  "AI200-094": "Its two labels look swapped: Microsoft Learn uses SAS tokens for publishing and the validation code handshake for webhook delivery. None of its options fixes that, so it can't be answered fairly."
+  "AI200-094": "Its two labels look swapped: Microsoft Learn uses SAS tokens for publishing and the validation code handshake for webhook delivery. None of its options fixes that, so it can't be answered fairly.",
+  "AZ700-275": "Its exhibit is missing at the source, and all three statements are about that exhibit, so it can't be answered fairly."
  },
  "case": {
   "AZ305-147": "fabrikam"
@@ -126,12 +127,34 @@
    "AI200-201",
    "paralleli7e",
    "parallelize"
+  ],
+  [
+   "AZ700-351",
+   "private endpoint to Subnet.",
+   "private endpoint to Subnet1."
+  ],
+  [
+   "AZ700-401",
+   "a subnet named Subnet.",
+   "a subnet named Subnet1."
+  ],
+  [
+   "AZ700-367",
+   "20.231231.174",
+   "20.231.231.174"
   ]
  ],
  "also_orders": {
   "AI200-100": [
    [
     "c2",
+    "c5",
+    "c1"
+   ]
+  ],
+  "AZ700-091": [
+   [
+    "c4",
     "c5",
     "c1"
    ]
