@@ -32,20 +32,18 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15).
 4. Then: rename PL-400 to AB-400 and add it as version **1.10**.
 
-## Waiting to be added
+## In progress: AZ-700 and GH-300
 
-- **AZ-700**: `legacy/question-bank-sources/AZ-700/AZ-700.json`, 343 questions after removing 13 repeats (listed in the file under
-  `removedRepeats`). `AZ-700-original.json` is the scrape as it came, 356 questions. Not checked on Learn, not in the app.
-  - The same question with different answers, both kept: #92 and #107 (Windows activation behind a firewall), #18 and #220 (which
-    resource needs subnet IP addresses), #133 and #335 (peering, old and new portal wording).
-  - Near twins, both kept: #65 and #295 (ExpressRoute steps). Look alike but have different exhibits: #67 and #97, #371 and #384.
-  - #198 asks for two answers and has one. #254 and #273 are lab simulations whose answer is a picture. #104, #133 and #161 lost
-    the link to their case study.
+Merged and imported on 23 December 2026: **AZ-700 402 questions** (60 MS Level Up + 343 exam bank, one repeat) and **GH-300 184** (60 + 124, no
+repeats). `work/raw/` has both, `work/batches/` can be made again. Every question goes straight to the full lesson (batches `AZ700-b100` to `b139`,
+`GH300-b200` to `b217`). A question is finished when `work/out/<ID>.md` exists. A subject goes into `Question_banks/` when all its questions are done.
 
-- **GH-300**: `legacy/question-bank-sources/GH-300/GH-300.json`, 124 questions, no pictures or case studies. All of it was read for
-  repeats and none were found, so the file is the scrape as it came. Not checked on Learn or GitHub Docs, not in the app.
-  - Closest pair, both kept: #31 and #40 (blocking public code matches; #40 is about getting IP protection from Microsoft and GitHub).
-  - Several answers describe older plans (Copilot Individual) and commands (`gh copilot suggest`): check for `retired`.
+To continue after a stop: `make_batches.py AZ-700 100` and `make_batches.py GH-300 200` write batches of whatever is still missing.
+
+- Kept apart on purpose (AZ-700, exam bank numbers): #92 and #107, #18 and #220, #133 and #335, #65 and #295, #67 and #97, #371 and #384.
+- GH-300: the pairs that your notes call "same concept, separate questions" stay separate (05/13, 08/47, 11/59, 25/42, 32/40, 49/54, 55/56).
+- Changed on import: #198 asked for two resources and offers one, #235 asked for three actions and needs two. #254 and #273 were lab simulations
+  and are drop-down questions now. #104, #133 and #161 have their case study back.
 
 ## Tested, and not tested yet
 

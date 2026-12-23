@@ -94,6 +94,14 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-23: AZ-700 and GH-300 merged and imported
+- Sources are in `legacy/question-bank-sources/`, with the MS Level Up sets next to the exam banks. `import_banks.py` merges them; the six older
+  subjects come out byte for byte the same.
+- `bank_sources.py` now reads answer lines like "- Option 2: its text" and stops if the number and the text disagree. Before, it read
+  49 of the 60 AZ-700 answers as "no answer".
+- Both MS Level Up sets count as `portal` keys, because every answer was confirmed after the set. If Learn disagrees, both answers score.
+- GH-300 may cite GitHub Docs, like GH-600. `SOURCE_NOTE`, `BULLETS` and the new `STEM` entries in the importer list every change to a source's text.
+
 ### 2026-12-23: Two owner decisions in AI-200
 - #120: the exam bank's answer can't work as printed, so it no longer scores (`corrected`, with an `owner:` line in the file).
 - #94 (exam bank #34) is held back: its labels are swapped at the source. The number stays unused. A saved AI-200 quiz that
