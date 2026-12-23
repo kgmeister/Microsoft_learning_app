@@ -2,7 +2,8 @@
  "held": {
   "AZ104-575": "It depends on a case study that the extraction doesn't include, so it can't be answered fairly. Add the case text to use it.",
   "AI200-094": "Its two labels look swapped: Microsoft Learn uses SAS tokens for publishing and the validation code handshake for webhook delivery. None of its options fixes that, so it can't be answered fairly.",
-  "AZ700-275": "Its exhibit is missing at the source, and all three statements are about that exhibit, so it can't be answered fairly."
+  "AZ700-275": "Its exhibit is missing at the source, and all three statements are about that exhibit, so it can't be answered fairly.",
+  "AZ700-269": "The source asks for three actions and keys two. A WAF policy has one redirect URL, so no set of its options sends string2 to redirect2. It can't be answered fairly."
  },
  "case": {
   "AZ305-147": "fabrikam"
@@ -142,6 +143,11 @@
    "AZ700-367",
    "20.231231.174",
    "20.231.231.174"
+  ],
+  [
+   "AZ700-241",
+   "frontend hast association",
+   "frontend host association"
   ]
  ],
  "also_orders": {
