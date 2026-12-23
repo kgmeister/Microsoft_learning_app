@@ -32,6 +32,21 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15).
 4. Then: rename PL-400 to AB-400 and add it as version **1.10**.
 
+## Waiting to be added
+
+- **AZ-700**: `legacy/question-bank-sources/AZ-700/AZ-700.json`, 343 questions after removing 13 repeats (listed in the file under
+  `removedRepeats`). `AZ-700-original.json` is the scrape as it came, 356 questions. Not checked on Learn, not in the app.
+  - The same question with different answers, both kept: #92 and #107 (Windows activation behind a firewall), #18 and #220 (which
+    resource needs subnet IP addresses), #133 and #335 (peering, old and new portal wording).
+  - Near twins, both kept: #65 and #295 (ExpressRoute steps). Look alike but have different exhibits: #67 and #97, #371 and #384.
+  - #198 asks for two answers and has one. #254 and #273 are lab simulations whose answer is a picture. #104, #133 and #161 lost
+    the link to their case study.
+
+- **GH-300**: `legacy/question-bank-sources/GH-300/GH-300.json`, 124 questions, no pictures or case studies. All of it was read for
+  repeats and none were found, so the file is the scrape as it came. Not checked on Learn or GitHub Docs, not in the app.
+  - Closest pair, both kept: #31 and #40 (blocking public code matches; #40 is about getting IP protection from Microsoft and GitHub).
+  - Several answers describe older plans (Copilot Individual) and commands (`gh copilot suggest`): check for `retired`.
+
 ## Tested, and not tested yet
 
 - Passed here: all automated tests (questions of every subject render and grade, sessions resume, updates, phone and
