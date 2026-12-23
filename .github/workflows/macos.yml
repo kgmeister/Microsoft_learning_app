@@ -1,0 +1,54 @@
+# Adds the macOS app to the release that build.yml just published. It's a workflow of its own because GitHub's Mac machines are
+# often busy: a build could wait 15 minutes for one, and the release and the next push waited with it.
+# If no Mac becomes free, this run fails and the release simply has no macOS file. "Re-run all jobs" tries again.
+name: macOS app
+
+on:
+  workflow_run:
+    workflows: [Build]             # the name inside build.yml
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write                  # needed to add a file to the release
+
+concurrency:
+  group: macos                     # with several builds waiting, only the newest one is kept
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_NUMBER: ${{ github.event.workflow_run.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}          # the commit that was released, not the newest one
+      - name: Find the release
+        id: rel
+        run: |
+          version="$(cat src/VERSION).$BUILD_NUMBER"
+          echo "CERTQUIZ_VERSION=$version" >> "$GITHUB_ENV"
+          if gh release view "$version" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "found=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::That build published no release $version, so there is nothing to add the macOS app to."
+          fi
+      - uses: actions/setup-python@v7
+        if: steps.rel.outputs.found == 'yes'
+        with:
+          python-version: "3.12"
+      - name: Relocatable Python (python-build-standalone)
+        if: steps.rel.outputs.found == 'yes'
+        run: |
+          python -m pip install -q uv
+          uv python install 3.12 --install-dir "$RUNNER_TEMP/py"
+          echo "PORTABLE_PY=$(ls -d "$RUNNER_TEMP"/py/cpython-3.12.*-* | head -n 1)" >> "$GITHUB_ENV"
+      - name: Build and add to the release
+        if: steps.rel.outputs.found == 'yes'
+        run: |
+          python scripts/make_portable.py --archive --python "$PORTABLE_PY"
+          gh release upload "$CERTQUIZ_VERSION" dist/CertQuiz-*.tar.gz --clobber --repo "$GITHUB_REPOSITORY"

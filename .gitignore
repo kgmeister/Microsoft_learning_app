@@ -21,3 +21,5 @@ __pycache__/
 *.keystore
 update_config.json
 /_tmp_preview/
+# copies of files Claude sent in a chat
+/Claude outputs/

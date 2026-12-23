@@ -1,5 +1,6 @@
-# On every push to main: test, build the portable apps (Windows, macOS, Linux) and the Android APK, and publish them as
-# the latest GitHub release "<VERSION>.<run number>". The apps' "Updates" screen reads that release's manifest.json.
+# On every push to main: test, build the portable apps (Windows, Linux) and the Android APK, and publish them as the latest
+# GitHub release "<VERSION>.<run number>". The apps' "Updates" screen reads that release's manifest.json.
+# macos.yml adds the macOS app afterwards: GitHub's Mac machines can take 15 minutes to become free.
 # Do not rename this file: the run number restarts for a renamed workflow, and the APK's build number comes from it
 # (Android refuses an "update" with a lower build number).
 name: Build
@@ -64,13 +65,9 @@ jobs:
           path: dist/CertQuiz-windows.zip
           if-no-files-found: error
 
-  unix:
+  linux:
     needs: test
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     env:
       CERTQUIZ_VERSION: ${{ needs.test.outputs.version }}
     steps:
@@ -86,7 +83,7 @@ jobs:
       - run: python scripts/make_portable.py --archive --python "$PORTABLE_PY"
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.os }}
+          name: linux
           path: dist/CertQuiz-*.tar.gz
           if-no-files-found: error
 
@@ -142,7 +139,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: [test, windows, unix, android]
+    needs: [test, windows, linux, android]
     # Publish when the Windows build worked; the others are attached when their build worked too.
     if: ${{ always() && needs.test.result == 'success' && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
@@ -161,6 +158,7 @@ jobs:
           [ -f artifacts/android/CertQuiz.apk ] || android="Android: no APK in this build (Android build: ${{ needs.android.result }})."
           notes="Windows: CertQuiz-windows.zip. Before unzipping: right-click the zip > Properties > tick Unblock, then unzip anywhere and double-click 'Cert Quiz.cmd'.
           macOS (Apple silicon) and Linux: CertQuiz-macos-arm64.tar.gz, CertQuiz-linux-x64.tar.gz. See the README for the first start.
+          The macOS file is added some minutes after the others.
           ${android}
           Later updates come from 'Updates' in the app: the app itself, or only the subjects you pick.
           commit: ${GITHUB_SHA}"

@@ -78,7 +78,7 @@ tests/                   python -m pytest (pip install -r requirements-dev.txt; 
 ```
 
 Every push to `main` runs `.github/workflows/build.yml`: tests, the portable apps, the APK, and a release named
-`<src/VERSION>.<run number>`. The APK is signed with the key in two repository secrets.
+`<src/VERSION>.<run number>`. `macos.yml` then adds the macOS app, which can take 15 minutes longer. The APK is signed with the key in two repository secrets.
 Without them the Android job fails and the release has no APK; the PC versions still build.
 
 ### Signing key for the APK (once)

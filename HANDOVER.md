@@ -25,7 +25,8 @@ Cert Quiz: one quiz app for several certifications. Interface and quiz behaviour
   compares with that list. Banks are stored `-text` in `.gitattributes`: a line-ending conversion would look like a change.
 - **Preview until 1.00.** While `src/VERSION` starts with `0.`, questions marked `unverified` are allowed and the app labels
   them "Not checked yet". From 1.00 the tests reject them.
-- **Never change** `org` / `name` in `pyproject.toml` (Android package id) or the name of `build.yml` (build numbers).
+- **Never change** `org` / `name` in `pyproject.toml` (Android package id) or the name of `build.yml` (build numbers) or
+  of the workflow in it (`Build`, which `macos.yml` waits for).
 
 ## Bank format
 
@@ -92,6 +93,11 @@ A new subject is a new folder in `Question_banks/` plus an entry in `scripts/sub
 An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/banks.py` and `schema` in the banks.
 
 ## Change log
+
+### 2026-12-23: Releases no longer wait for macOS
+- `build.yml` builds Windows, Linux and Android and publishes. `macos.yml` runs after it and adds the macOS file. Before, a
+  release and the next push waited up to 15 minutes for a free Mac at GitHub. If none comes free, only "macOS app" turns red.
+- `/Claude outputs/` is git-ignored: copies of files sent in a chat landed there and got committed.
 
 ### 2026-12-23: AB-100 full lessons, master list
 - All 170 AB-100 questions have the full lesson: batches `AB100-b300` to `b316`. #141 went from disputed to confirmed: Learn's
