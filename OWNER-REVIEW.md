@@ -241,6 +241,32 @@ Learn doesn't settle it, or the question is ambiguous. The key stays graded.
   - Graded: Ingest the data streams: → Azure Event Hubs; Identify defects: → Azure Stream Analytics; Flag the items: → Azure IoT Central
   - Why: **Event Hubs takes in the streams, Stream Analytics finds the defects, and IoT Central flags the items.** Each stage has its own job: an intake that can keep up, an engine that analyzes moving data, and a rule that acts on what it sees. - **Ingest the data streams**: Azure Event Hubs, because it's the high-volume streaming intake. - **Identify defects**: Azure Stream Analytics, because it queries the stream continuously. - **Flag the items**: Azure IoT Central, because its rules trigger an action when telemetry meets a condition. ⚖️ **Where the sources disagree.** The exam bank keys IoT Centra
 
+## GH-300
+
+### Both accepted (2)
+
+Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and the key scores too.
+
+- **Q69** (Exam bank #9): How can GitHub Copilot be used to obtain inline suggestions for refactoring code? (Choose two.)
+  - Graded: By using the “/fix” command in GitHub Copilot in-line chat.; By highlighting the code you want to fix, right-clicking, and selecting “Fix using GitHub Copilot.”
+  - Also accepted: By adding comments to your code and triggering a suggestion.; By highlighting the code, you want to fix, right-clicking, and selecting “Refactor using GitHub Copilot.”
+  - Why: **The /fix command in Inline Chat, and the right-click "Fix using GitHub Copilot" action.** Microsoft Learn documents both, and both put a proposed change for your selected code directly in the editor, where you accept or close it. - **/fix in Inline Chat**: you select code, type the command and get the update in place. - **Right-click Fix action**: the same result from the menu, with no prompt to write. ⚖️ **Two answers accepted.** The source's key marks writing comments plus a "Refactor using GitHub Copilot" menu item. Learn documents the Fix action and lists no Refactor item, so this bank a
+- **Q93** (Exam bank #33): Which additional checks must pass before GitHub Copilot responses are submitted to the user? Each correct answer represents part of the solution. (Choose two.)
+  - Graded: Code quality; Suggestions matching public code (optional based on settings)
+  - Also accepted: Compatibility with user-specific settings; Suggestions matching public code (optional based on settings)
+  - Why: **Code quality, and suggestions matching public code.** Microsoft Learn's request flow ends with a final layer of checks before anything reaches you, and it names these two. - **Code quality**, because the proxy server screens the response for common bugs and vulnerabilities. - **Suggestions matching public code**, because an optional filter removes responses that closely resemble code on GitHub. ⚖️ **Two answers accepted.** The exam bank keys compatibility with user-specific settings together with public code matching. Microsoft Learn lists code quality with public code matching. The bank's p
+
+### Disputed (2)
+
+Learn doesn't settle it, or the question is ambiguous. The key stays graded.
+
+- **Q79** (Exam bank #19): Which method can be used to interact with GitHub Copilot?
+  - Graded: By using a properly configured GitHub CLI
+  - Why: **By using a properly configured GitHub CLI.** That's the exam bank's key, and it holds: `gh copilot` commands ran inside GitHub CLI, and today's Copilot CLI can borrow the login from an authenticated `gh`. The web address is wrong, and NeoVim has completion without chat. ⚖️ **Where the sources disagree.** The exam bank accepts only GitHub CLI. Microsoft Learn now also documents asking Copilot about variables in Visual Studio's Watch windows, which makes the debugging statement true in that IDE. The key stays graded because it's the broader, long-standing answer. 📘 **How sure we are.** The Git
+- **Q168** (Exam bank #108): What is one advantage of using custom models in GitHub Copilot?
+  - Graded: Responses use the organization’s LLM engine
+  - Why: **Responses use the organization's LLM engine.** In GitHub's current documentation, custom models are models your company connects with its own provider API key. Copilot then answers with an engine the organization picked, under its own contract and policies. That's the reading the source's key follows. ⚖️ **Where the sources disagree.** GitHub Docs describe custom models as bringing your own provider, which backs the key. Microsoft Learn's Copilot Enterprise unit still describes a private model fine-tuned on a company's code, and under that meaning the advantage is that responses follow pract
+
 ## GH-600
 
 ### Kept out of quizzes (1)

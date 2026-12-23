@@ -1793,22 +1793,18 @@
     {
      "id": "c2",
      "text": "NIC (Network Interface Card)"
-    },
-    {
-     "id": "c3",
-     "text": "Front-end configuration"
     }
    ],
    "prompts": [
     {
      "id": "p1",
      "text": "Application Gateway",
-     "answer": "c3"
+     "answer": "c1"
     },
     {
      "id": "p2",
      "text": "Internal Load Balancer",
-     "answer": "c3"
+     "answer": "c1"
     },
     {
      "id": "p3",

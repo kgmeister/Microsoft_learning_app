@@ -154,10 +154,11 @@ def q_md(code, setno, q):
     portal = (code, setno) in PORTAL_SETS or (code, setno, q["n"]) in PORTAL_Q
     out["key_source"] = "portal" if portal else "own"
     if q["kind"] == "match":
+        q["choices"] = list(dict.fromkeys(q["choices"]))         # AZ-700 Q49 lists one choice twice: nobody could tell which copy is right
         ch = [{"id": f"c{k+1}", "text": fix(t)} for k, t in enumerate(q["choices"])]
-        back = {norm(c): x["id"] for c, x in zip(q["choices"], ch)}
+        back = {**{norm(c): x["id"] for c, x in zip(q["choices"], ch)}, **{c: x["id"] for c, x in zip(q["choices"], ch)}}      # exact text wins
         out.update(type="matching", choices=ch, prompts=[
-            {"id": f"p{k+1}", "text": fix(t), "answer": back[norm(q["pairs"][t])]} for k, t in enumerate(q["items"])])
+            {"id": f"p{k+1}", "text": fix(t), "answer": back.get(q["pairs"][t]) or back[norm(q["pairs"][t])]} for k, t in enumerate(q["items"])])
     else:
         ok = {norm(c) for c in q["correct"]}
         ch = [{"id": f"c{k+1}", "text": fix(re.sub(r"^\.\s+", "", t)), "correct": norm(t) in ok}

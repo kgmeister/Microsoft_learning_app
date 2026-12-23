@@ -50,7 +50,7 @@ def test_every_question_grades_and_renders(page, code):
         if(/dump_alt|two answers accepted|corrected|undefined|\\[object/i.test(h.replace(/<button class="pickbtn[\\s\\S]*/,''))&&!/corrected|undefined/i.test(q.stem+JSON.stringify(q.choices.map(c=>c.text)))) bad.push(q.id+' leaks before submit');
         S.ans[0]=k; S.done[0]=true; h=renderQuiz();
         if(!h.includes('✓ Correct')||/undefined|\\[object/.test(h.replace(/<[^>]*>/g,' ').replace(/undefined (?:behaviou?r|tag|value)/g,''))) bad.push(q.id+' result page');
-        const d=document.createElement('div'); d.innerHTML=h; if(/\\*\\*|&lt;q|<q>/.test(d.textContent)) bad.push(q.id+' raw markup: '+d.textContent.match(/.{20}(?:\\*\\*|<q>).{20}/)); }
+        const d=document.createElement('div'); d.innerHTML=h; d.querySelectorAll('code').forEach(x=>x.remove()); if(/\\*\\*|&lt;q|<q>/.test(d.textContent)) bad.push(q.id+' raw markup: '+d.textContent.match(/.{20}(?:\\*\\*|<q>).{20}/)); }
       S={screen:'home'}; render(); return bad; }""")
     assert r == []
 

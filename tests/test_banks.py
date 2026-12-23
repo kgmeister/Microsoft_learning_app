@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = sorted((ROOT / "Question_banks").glob("*/*.json"))
 
 def test_all_subjects_are_there():
-    assert {"AB-100", "AI-103", "AI-200", "AZ-104", "AZ-305", "GH-600"} <= {f.stem for f in FILES}
+    assert {"AB-100", "AI-103", "AI-200", "AZ-104", "AZ-305", "GH-600", "GH-300"} <= {f.stem for f in FILES}
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
 def test_bank(f):

@@ -94,6 +94,14 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-24: GH-300 complete
+- All 184 questions are checked on GitHub Docs and Microsoft Learn and have the full lesson (`GH300-b200` to `b217`): 180 confirmed, 2 with two
+  accepted answers (#69, #93), 2 disputed (#79, #168). GH-300 bank version 1.
+- `merge.py --only CODE` releases one subject while another is still being checked.
+- Import fix: matching answers compare the exact text first. "Copilot Pro" and "Copilot Pro+" had been mixed up (GH-300 #53), and a choice that the
+  portal lists twice (AZ-700 #48) is kept once.
+- The browser test ignores code when it looks for stray markup: `/scripts/**` is a path.
+
 ### 2026-12-23: AZ-700 and GH-300 merged and imported
 - Sources are in `legacy/question-bank-sources/`, with the MS Level Up sets next to the exam banks. `import_banks.py` merges them; the six older
   subjects come out byte for byte the same.

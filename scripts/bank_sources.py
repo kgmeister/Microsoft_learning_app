@@ -189,7 +189,7 @@ def _pairs(ctext, items, choices):
         for it in sorted(items, key=len, reverse=True):
             m = re.match(re.escape(it) + r"\s*(?:→|:)\s*(?:Choice \d+, )?(.*)$", l)
             if m:
-                hit = [c for c in choices if norm(c) == norm(m.group(1))]
+                hit = [c for c in choices if c == m.group(1).strip()] or [c for c in choices if norm(c) == norm(m.group(1))]      # exact first: "Copilot Pro" and "Copilot Pro+"
                 pairs[it] = hit[0] if hit else "??" + m.group(1)
                 break
     return pairs

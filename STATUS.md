@@ -5,9 +5,9 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 ## Where it stands
 
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
-- **Question banks**: six subjects, one JSON each, repeats removed, case studies and pictures attached.
+- **Question banks**: seven subjects, one JSON each, repeats removed, case studies and pictures attached.
 - **Microsoft Learn check**: finished, including the second AI-200 bank (141 questions, `AI200-061` to `AI200-201`).
-- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all six subjects.
+- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all seven subjects.
 - **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
 <!-- progress -->
@@ -18,10 +18,10 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 | AI-200 | 200 | 200 | 200 | 2 | 5 | 1 |
 | AZ-104 | 590 | 590 | 590 | 3 | 3 | 0 |
 | AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
-| AZ-700 | 402 | 0 | 0 | 0 | 0 | 0 |
-| GH-300 | 184 | 94 | 94 | 0 | 0 | 0 |
+| AZ-700 | 402 | 8 | 8 | 1 | 0 | 0 |
+| GH-300 | 184 | 184 | 184 | 2 | 2 | 0 |
 | GH-600 | 58 | 58 | 58 | 0 | 0 | 0 |
-| **Total** | **2167** | **1675** | **1675** | 19 | 22 | 1 |
+| **Total** | **2167** | **1773** | **1773** | 22 | 24 | 1 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is AI-200
@@ -34,13 +34,12 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15).
 4. Then: rename PL-400 to AB-400 and add it as version **1.10**.
 
-## In progress: AZ-700 and GH-300
+## In progress: AZ-700
 
-Merged and imported on 23 December 2026: **AZ-700 402 questions** (60 MS Level Up + 343 exam bank, one repeat) and **GH-300 184** (60 + 124, no
-repeats). `work/raw/` has both, `work/batches/` can be made again. Every question goes straight to the full lesson (batches `AZ700-b100` to `b139`,
-`GH300-b200` to `b217`). A question is finished when `work/out/<ID>.md` exists. A subject goes into `Question_banks/` when all its questions are done.
+**GH-300** (184 questions, 60 MS Level Up + 124 exam bank, no repeats) is complete. **AZ-700** has 402 (60 + 343, one repeat); the table shows how far it
+is. Every question goes straight to the full lesson (batches `AZ700-b100` to `b139`). A question is finished when `work/out/<ID>.md` exists. A subject goes into `Question_banks/` when all its questions are done.
 
-To continue after a stop: `make_batches.py AZ-700 100` and `make_batches.py GH-300 200` write batches of whatever is still missing.
+To continue after a stop: `make_batches.py AZ-700 100` writes batches of whatever is still missing.
 
 - Kept apart on purpose (AZ-700, exam bank numbers): #92 and #107, #18 and #220, #133 and #335, #65 and #295, #67 and #97, #371 and #384.
 - GH-300: the pairs that your notes call "same concept, separate questions" stay separate (05/13, 08/47, 11/59, 25/42, 32/40, 49/54, 55/56).

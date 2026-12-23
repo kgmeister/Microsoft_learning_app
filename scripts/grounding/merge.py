@@ -2,12 +2,13 @@
 """work/raw + work/out -> Question_banks/. Refuses questions that aren't grounded unless --partial (they stay 'unverified')
 or --checked-only (they stay out of the bank until they're checked: the way to release while a new batch is in progress).
 
-    python merge.py [--partial | --checked-only] [--dest DIR] [--version N, default: one higher for every bank that changed] [--date YYYY-MM-DD]"""
+    python merge.py [--only CODE] [--partial | --checked-only] [--dest DIR] [--version N, default: one higher for every bank that changed] [--date YYYY-MM-DD]"""
 import json, re, shutil, sys, datetime
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parents[1]))
 from items import RAW, OUT, REPO, parse, apply
 arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+only = arg("--only", None)          # one subject: the way to release it while another one is still being checked
 partial, checked_only = "--partial" in sys.argv, "--checked-only" in sys.argv
 dest = Path(arg("--dest", REPO / "Question_banks"))
 version, date = arg("--version", "auto"), arg("--date", datetime.date.today().isoformat())
@@ -35,6 +36,7 @@ def fixed(q):
             t = t.replace(a, b)
     return json.loads(t)
 for f in sorted(RAW.glob("*.json")):
+    if only and f.stem != only: continue
     b = json.loads(f.read_text(encoding="utf-8")); code, out, todo = b["code"], [], 0
     by = {q["id"]: q for q in b["questions"]}
     for d, k in fix.get("drop", {}).items():
