@@ -53,8 +53,6 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
 
 ## Setup on GitHub, once
 
-- For the APK, add the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (how: `README.md`,
-  "Signing key for the APK"). Without them the Android job fails and the release has no APK; the PC versions still build.
 - Every push to `main` builds a release. If the repository is private, in-app updates need a token (see `README.md`).
 
 ## Known gaps

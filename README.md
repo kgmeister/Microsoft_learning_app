@@ -85,19 +85,3 @@ tests/                   python -m pytest (pip install -r requirements-dev.txt; 
 Every push to `main` runs `.github/workflows/build.yml`: tests, the portable apps, the APK, and a release named
 `<src/VERSION>.<run number>`. `macos.yml` then adds the macOS app, which can take 15 minutes longer. The APK is signed with the key in two repository secrets.
 Without them the Android job fails and the release has no APK; the PC versions still build.
-
-### Signing key for the APK (once)
-
-In Git Bash, in a folder outside this repository. It asks for a new password twice:
-
-```
-export MSYS_NO_PATHCONV=1
-openssl req -x509 -newkey rsa:2048 -nodes -days 10950 -keyout key.pem -out cert.pem -subj "/CN=Cert Quiz"
-openssl pkcs12 -export -inkey key.pem -in cert.pem -name upload -out cert-quiz-key.p12
-base64 -w0 cert-quiz-key.p12 > cert-quiz-key.txt
-rm key.pem cert.pem
-```
-
-On GitHub, **Settings > Secrets and variables > Actions**: `ANDROID_KEYSTORE_BASE64` = the content of `cert-quiz-key.txt`,
-`ANDROID_KEYSTORE_PASSWORD` = the password. Back up `cert-quiz-key.p12` and the password: an APK signed with another key
-can't be installed over the old one.
