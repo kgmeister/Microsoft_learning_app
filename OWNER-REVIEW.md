@@ -548,6 +548,38 @@ Learn doesn't settle it, or the question is ambiguous. The key stays graded.
 
 ## GH-600
 
+### Both accepted (1)
+
+Microsoft Learn contradicts a confirmed exam key. Learn's answer is graded and the key scores too.
+
+- **Q79** (Exam bank #21): Your organization uses GitHub Copilot custom agents in Microsoft Visual Studio Code, and also uses the Copilot coding agent on GitHub issues. There is a file named .planner.agent.md that defines an agent called planner. 
+  - Graded: Adding a repository-level .github/copilot-instructions.md file that requires the agent to  → Yes
+  - Also accepted: Adding a repository-level .github/copilot-instructions.md file that requires the agent to  → No
+  - Why: **No for the planner configuration, No for removing search, and Yes for the instructions file.** The planner's limits cover the planner alone, blocked network traffic is a firewall matter, and GitHub Docs recommends the instructions file when an agent's changes fail CI. - **The planner prevents code changes in the same conversation**: No, because a handoff passes that conversation to implementer. - **Removing search fixes the internet access**: No, because fetch is on the planner's list and the blocks come from another agent's firewall. - **An instructions file mitigates failing CI**: Yes, bec
+
+### Disputed (6)
+
+Learn doesn't settle it, or the question is ambiguous. The key stays graded.
+
+- **Q71** (Exam bank #13): You are evaluating how agent1 will behave after the planned changes are implemented. For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+  - Graded: Once MCP1 is configured, agent1 can invoke MCP1 tools autonomously. → Yes; agent1 can use the MCP resources and MCP prompts exposed by MCP1. → No; If new tools are added to MCP1, they will be available automatically to agent1. → No
+  - Why: **Yes for autonomous use, No for resources and prompts, and No for new tools appearing automatically.** The first two come straight from GitHub's documentation. The third depends on how the repository's MCP configuration lists its tools. - **agent1 can invoke MCP1 tools autonomously**: Yes, because configured tools run without an approval step. - **agent1 can use MCP resources and prompts**: No, because the agent supports only tools. - **New MCP1 tools are available automatically**: No, because a named list of tools stays as it is until someone edits it. ⚖️ **Where the sources disagree.** The 
+- **Q72** (Exam bank #14): You maintain a repository on github.com that leverages the GitHub Copilot coding agent. You also use the GitHub Copilot CLI locally to reproduce issues and to keep working on the same tasks from your terminal. You want t
+  - Graded: /usage
+  - Why: **`/usage`.** It's the Copilot CLI command for session statistics, and those include token totals for each model. The stem asks about token usage without mentioning the context window, so the session report is the natural fit. ⚖️ **Where the sources disagree.** The exam bank keys `/usage`, and GitHub's command reference describes that command as the one with per-model token totals. GitHub's usage guide, though, says `/context` Provides a visual overview of your current token usage, which is almost the stem's wording. Both commands show tokens: `/usage` counts what the session has consumed, and
+- **Q100** (Exam bank #42): You are reviewing the logs of the multi-agent workflow used in repo2. For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+  - Graded: The Github MCP server is enabled for the agent sessions. → No; Workspace isolation is being used by the agent sessions. → No; The logs show that exactly two agent sessions have started. → Yes
+  - Why: **No for the GitHub MCP server, No for workspace isolation, and Yes for exactly two sessions.** The key trusts the flags: both features are logged as false. The session count comes from two different IDs marked as new. - **The GitHub MCP server is enabled**: No in the key, because the log repeats `CLIMCPServerEnabled=false`. - **Workspace isolation is being used**: No, because `isolationEnabled` is false and no worktree exists. - **Exactly two agent sessions have started**: Yes, because `isNewSession: true` appears for two IDs. ⚖️ **Where the sources disagree.** The source's key says No for th
+- **Q104** (Exam bank #46): You have a GitHub repository that uses GitHub Actions to validate pull requests opened by the GitHub Copilot coding agent. The workflow runs unit tests and a linter on pull request triggers, and Copilot opens draft pull 
+  - Graded: Concurrency scope: → Set concurrency at the workflow level.; Concurrency expression: → group: ${{ github.head_ref || github.run_id }}
+  - Why: **Set concurrency at the workflow level, with the group `${{ github.head_ref || github.run_id }}`.** The top-level setting covers the whole run. The expression gives every pull request branch its own group, so pushes to one branch take turns while other branches run in parallel. - **Concurrency scope**: the workflow level, because whole runs are overlapping. - **Concurrency expression**: `github.head_ref || github.run_id`, because it names the pull request's branch. ⚖️ **Where the sources disagree.** The source keys the `head_ref` expression. GitHub Docs show it, and they also show `${{ github
+- **Q112** (Exam bank #54): You need to resolve the scoping issue related to agent1. What should you do?
+  - Graded: Add a permissions block to the agent1 workflow in product-api.
+  - Why: **Add a permissions block to the agent1 workflow in product-api.** That's the exam bank's key and it stays graded. It puts the agent's workflow on an enforced, minimal token, and GitHub limits that token to the repository that holds the workflow. ⚖️ **Where the sources disagree.** The exam bank treats the block as the repository fence. GitHub Docs puts the fence in the token itself: the block only sets levels such as read or write. On that reading, a fine-grained PAT limited to product-api is the option that truly selects repositories. It has a documented flaw too, because Copilot cloud agent 
+- **Q115** (Exam bank #57): While upgrading App1, the agent identifies 47 issues, including a security vulnerability, and 46 API incompatibilities across different projects. Which two actions are unsafe to delegate to the agent and require human in
+  - Graded: Validate the assessment.md file for accuracy.; Approve all Git commits.
+  - Why: **Validate the assessment for accuracy, and approve all Git commits.** Both need an independent judge, and the agent can't be independent of its own work. - **Validate assessment.md for accuracy**: a wrong finding here carries through the plan and every task after it. - **Approve all Git commits**: approval makes a person answerable for the change, which matters more with a security vulnerability in the batch. ⚖️ **Where the sources disagree.** The exam bank leaves out the dependency review of plan.md. Microsoft Learn asks people to do that check too, and it lets the agent commit changes by it
+
 ### Kept out of quizzes (1)
 
 - MS Level Up set 1 Q33, MS Level Up set 2 Q20: Match each agent architecture component (Column A) to its function (Column B). Column A is not shown in the portal.

@@ -56,7 +56,7 @@ in `data/update_config.json`: `{"github_token": "github_pat_..."}`. That file is
 
 ## How answers are checked
 
-Microsoft Learn is the authority (for GH-600 and GH-300 also GitHub Docs). After you submit, a badge shows how each answer stands:
+Microsoft Learn is the authority (for GH-600 and GH-300 also GitHub Docs, for GH-600 also the VS Code manual). After you submit, a badge shows how each answer stands:
 
 | Badge | Meaning |
 |---|---|

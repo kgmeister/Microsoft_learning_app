@@ -63,7 +63,7 @@ SLOT_LABELS = {("AZ-305", 6): ["First service (receives the events)", "Second se
                ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"], ("AI-200", 60): ["Blank 1", "Blank 2"], ("AZ-700", 219): ["Blank 1", "Blank 2"],
                ("GH-600", 58): ["Blank 1", "Blank 2"], ("GH-600", 77): ["Blank 1"]}
 NO_PICTURE = {("GH-600", n) for n in (13, 36, 57, 58)}      # it's already in the case study, or it's the answer area that the code sample replaces
-TEMPLATE = {("GH-600", 1): [("    permissions:\n      {{p2}}\n", "    permissions:\n      {{p2}}\n      {{p3}}\n"), ("        {{p3}}\n        run", "        run")],
+TEMPLATE = {("GH-600", 1): [("    permissions:\n      {{p2}}\n", "    permissions:\n      {{p2}}   # for the generated files\n      {{p3}}   # for the pull request\n"), ("        {{p3}}\n        run", "        run")],
             ("GH-600", 51): [("  risk_reviewer:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Run spec analyzer executor\n        run: ./executors/spec_analyzer.sh\n", "")],
             ("GH-600", 77): [('{"role": "system", "content": "Create an', '...\n  messages=[\n    {"role": "system", "content": "Create an'), ("plan.output_text},", "plan.output_text},\n    ...")]}
 STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is the maximum number of additional access policies that you can create for cont2?",
@@ -92,7 +92,9 @@ STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is
                          "You don't need to create a virtual network gateway to finish this task.\n\nWhat should you create, and how should you configure it?",
         ("AZ-700", 273): "You have two virtual networks named VNET1 and VNET2 and a private DNS zone named contosoazure.\n\nYou must ensure that virtual machines on VNET1 and VNET2 are automatically included in the zone. "
                          "The solution must let virtual machines on VNET1 and VNET2 resolve the names of virtual machines on either virtual network.\n\nWhat should you add to the zone, and which setting should you enable?"}
-SOURCE_NOTE = {("GH-600", 1): "The source shows the third gap on a step, where a workflow can't have permissions. It now sits under the job's permissions.",
+SOURCE_NOTE = {("GH-600", 1): "The source shows the third gap on a step, where a workflow can't have permissions. It now sits under the job's permissions, with a comment on each line.",
+               ("GH-600", 23): "The stem said rollout-bot.agent.md and every option rollout-bot.md. The stem now matches the options.",
+               ("GH-600", 36): "The stem never named the language, so npm test and python -m unittest both fitted. It now says Node.js.",
                ("GH-600", 11): "The command was a picture with a line break missing. It's text now.",
                ("GH-600", 77): "The source has only part of the script and one of its gaps. The question now asks for that gap.",
                ("AZ-700", 198): "The source asks for two resources but offers only one of them, so the stem now asks for one.",
@@ -203,6 +205,8 @@ def q_json(code, q):
     if (code, n) in NO_PICTURE: stem = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", stem)
     if code == "GH-600":
         stem = stem.replace("\\{", "{").replace("\\}", "}")
+        if n == 23: stem = stem.replace("rollout-bot.agent.md", "rollout-bot.md")
+        if n == 36: stem = stem.replace("You manage a GitHub repository that uses GitHub Actions for continuous integration on pull requests.", "You manage a GitHub repository that uses GitHub Actions for continuous integration on pull requests. The repository contains a Node.js app.")
         if n == 77: stem += "\n\nHow should you complete the planning call?"
         if n == 37: d["statements"] = [dict(x, text=re.sub(r"^\[Statement_\d\] ", "", x["text"])) for x in sorted(d["statements"], key=lambda x: x["text"])]
     for a, b in TEMPLATE.get((code, n), []):

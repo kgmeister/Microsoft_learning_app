@@ -25,8 +25,8 @@ def problems(bank, folder=None, final=True, preview=None):
         ids.add(q["id"]); nums.add(q["number"])
         if t not in TYPES: err(q, f"type {t}"); continue
         if len(q.get("stem", "")) < 15: err(q, "stem too short")
-        if re.search(r"^#{1,6} ", q["stem"], re.M): err(q, "heading inside the stem")
-        if re.search(r"Correct answer|Column [AB]:|\{\{", q["stem"]): err(q, "stem leaks source markup")
+        if re.search(r"^#{1,6} ", re.sub(r"```.*?```", "", q["stem"], flags=re.S), re.M): err(q, "heading inside the stem")
+        if re.search(r"Correct answer|Column [AB]:|(?<!\$)\{\{", q["stem"]): err(q, "stem leaks source markup")
         if q.get("source") not in srcs: err(q, f"source {q.get('source')}")
         if q.get("case") and q["case"] not in bank["cases"]: err(q, f"case {q['case']} missing")
         cid = [c["id"] for c in ch]
@@ -62,7 +62,8 @@ def problems(bank, folder=None, final=True, preview=None):
         if (q.get("topic_group"), q.get("topic")) not in topics: err(q, f"topic {q.get('topic_group')} / {q.get('topic')}")
         if not q.get("sources"): err(q, "no Microsoft Learn source")
         for s in q.get("sources", []):
-            if not re.match(r"https://(learn\.microsoft\.com|docs\.github\.com)/", s["url"]) or re.search(r"[^\x21-\x7e]", s["url"]):
+            vs = r"|code\.visualstudio\.com/docs" if bank["code"] == "GH-600" else ""
+            if not re.match(rf"https://(learn\.microsoft\.com|docs\.github\.com{vs})/", s["url"]) or re.search(r"[^\x21-\x7e]", s["url"]):
                 err(q, f"source {s['url']}")
         for c in ch:
             if len(re.sub(r"<[^>]+>", "", c.get("exp", ""))) < 40: err(q, f"option {c['id']} has no real explanation")

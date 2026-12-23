@@ -94,6 +94,16 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-24: Second GH-600 bank
+- `GH-600-partial.json` (89 questions, 13 pictures) gave 88 new questions, `GH600-059` to `GH600-146`. The first 58 didn't move. Bank #50 and #65 are one question.
+- All 88 are checked and have the full lesson (`GH600-b400` to `b408`): 81 confirmed, 6 disputed (#71, #72, #100, #104, #112, #115), 1 with two accepted answers (#79).
+- GH-600 may also cite `code.visualstudio.com/docs`: custom agents, handoffs and MCP settings of VS Code are documented there and nowhere on Learn.
+  `BRIEF.md`, `check_item.py` and `check_banks.py` know it. No other subject may.
+- New in the importer: `NO_PICTURE` (pictures the text already covers) and `TEMPLATE` (repairs to a code sample; it stops if the text isn't found). Empty
+  drag-and-drop labels become "Blank 1", "Blank 2". The other seven subjects come out byte for byte the same.
+- GH-600 is a full-lesson subject in `make_batches.py` and `check_item.py` from now on.
+- #111 is an ordering question where swapping the first two steps also works. It's graded in the exam bank's order, and the lesson says so.
+
 ### 2026-12-24: 1.10, PL-400 joins as AB-400
 - Microsoft replaced exam PL-400 by AB-400 on 16 October 2026. All 643 questions of the PL-400 app (its v3.2.0) are here as subject AB-400, with answers and
   lessons unchanged and the same question numbers. `scripts/import_pl400.py` made the bank once; from now on edit `AB-400.json`. It has no files in `work/`.

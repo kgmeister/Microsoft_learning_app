@@ -6,7 +6,7 @@ Checkpoint: **24 December 2026**, version **1.10**. How everything works is in `
 
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
 - **Question banks**: nine subjects, one JSON each, repeats removed, case studies and pictures attached.
-- **Microsoft Learn check**: finished, including the second AI-200 bank (141 questions, `AI200-061` to `AI200-201`).
+- **Microsoft Learn check**: finished, including the second GH-600 bank (88 questions, `GH600-059` to `GH600-146`).
 - **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all nine subjects.
 - **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
@@ -20,9 +20,9 @@ Checkpoint: **24 December 2026**, version **1.10**. How everything works is in `
 | AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
 | AZ-700 | 400 | 400 | 400 | 16 | 6 | 0 |
 | GH-300 | 184 | 184 | 184 | 2 | 2 | 0 |
-| GH-600 | 58 | 58 | 58 | 0 | 0 | 0 |
+| GH-600 | 146 | 146 | 146 | 1 | 6 | 0 |
 | AB-400 | 643 | 643 | 643 | 28 | 3 | 10 |
-| **Total** | **2808** | **2808** | **2808** | 65 | 33 | 11 |
+| **Total** | **2896** | **2896** | **2896** | 66 | 39 | 11 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is ten
@@ -32,9 +32,19 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
 
 1. Study. Every subject is complete.
 2. Read `OWNER-REVIEW.md` and decide on anything you see differently.
-3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15).
+3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15, GH-600: 9).
 4. AB-400 has no questions on what the new outline added: Power Apps code apps (two topics) and Microsoft Foundry agents, and only one on
    "Solution components". Write practice questions for them before anyone sits AB-400.
+
+## About GH-600
+
+- 58 MS Level Up questions (numbers unchanged) plus 88 from the exam bank. The two sets share no question: the first follows the course deck, the second is hands-on.
+- One repeat: exam bank #50 and #65. #33/#48 (who deleted an artifact) and #92/#123 in the app (a stalled agent) look alike but ask different things.
+- Two Contoso cases: `contoso` is the MS Level Up one, `contoso-ltd` (shown as "Contoso, Ltd.") comes from the exam bank. #13, #42, #57 and #61 have their case study back.
+- Changed on import: exam bank #1, #23, #36 and #77 (see `SOURCE_NOTE` in the importer), and a doubled job in #51.
+- Where the products moved on: the Copilot coding agent is now called Copilot cloud agent, its secrets have a type of their own, and VS Code is retiring the local agent
+  setup that `handoffs` belong to. The questions say so under "Things have moved on".
+- Weakest answer: #116. GitHub documents nothing like the hooks file it shows. The exam bank's answer is graded and the lesson teaches the real format.
 
 ## About AZ-700 and GH-300
 
@@ -59,6 +69,6 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
 
 - 14 questions are kept out of quizzes: 2 in AZ-700 (#269, #275, see `OWNER-REVIEW.md`), 1 in AI-200 (#94, exam bank #34, labels swapped at the source), 10 in AZ-104 (exam bank #84, 117, 188, 244, 250, 283, 358, 509, 568, 588) refer to
   a case study that isn't in the file, and 1 in GH-600 lost half its text.
-- The second banks are incomplete at the source: AI-103 has 167 of 185 questions, AB-100 has 119 of 123, AI-200 has 141 of 156.
+- The second banks are incomplete at the source: AI-103 has 167 of 185 questions, AB-100 has 119 of 123, AI-200 has 141 of 156, GH-600 has 89 of 98 (missing: #82, 84, 87, 88, 90, 91, 93, 94, 97).
 - Microsoft keeps changing Learn. Each question carries its sources, and "Things have moved on" marks what had already
   been retired or renamed in December 2026.
