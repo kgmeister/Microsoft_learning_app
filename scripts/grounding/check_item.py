@@ -10,7 +10,7 @@ TECH = ["Spot it.", "Trigger words.", "The trap.", "Fast rule.", "Under pressure
 BANNED = ["it's important to note", "it is important to note", "one thing to keep in mind", "essentially",
           "in other words", "seamless", "robust", "in conclusion"]
 VER = {"confirmed", "corrected", "dual-accepted", "disputed"}
-FULL = {"AZ-305", "AZ-700", "GH-300"}
+FULL = {"AZ-305", "AZ-700", "GH-300", "GH-600"}
 strip = lambda s: re.sub(r"\s+", " ", re.sub(r"</?(?:q|i|b|code)>", "", s)).strip()
 def norm(s):
     s = re.sub(r"[*`]", "", s.lower())
@@ -113,7 +113,7 @@ def check(q, b, it):
     for p in re.split(r"\n\s*\n", ans + "\n\n" + walk + "\n\n" + tech):
         if not p.lstrip().startswith(("|", "-", "1.", "```")) and len(strip(p)) > 620: W.append(f"paragraph of {len(strip(p))} characters: {p[:50]}...")
     if not 1 <= len(it["src"]) <= 6: E.append(f"{len(it['src'])} sources (2-5)")
-    ok = r"https://learn\.microsoft\.com/en-us/" + (r"|https://docs\.github\.com/en/" if b["code"].startswith("GH-") else "")
+    ok = r"https://learn\.microsoft\.com/en-us/" + (r"|https://docs\.github\.com/en/" if b["code"].startswith("GH-") else "") + (r"|https://code\.visualstudio\.com/docs/" if b["code"] == "GH-600" else "")
     for s in it["src"]:
         if not re.match(ok, s["url"]) or "/answers/" in s["url"] or "?" in s["url"].split("#")[0].replace("?view=", "").replace("?tabs=", "").replace("?pivots=", ""):
             E.append(f"source not allowed: {s['url']}")

@@ -22,7 +22,8 @@ MERGE = {
     "AI-103": {"J-83": ["J-115"], "J-25": ["J-172"], "J-67": ["J-158"], "J-38": ["J-98"]},
     "AB-100": {"J-27": ["J-118", "J-80", "J-116"], "J-68": ["J-119"],            # monitoring: Application Insights / Analytics tab
                "J-49": ["J-113", "J-21"], "J-58": ["J-114"], "J-72": ["J-120", "J-30"]},
-    "GH-600": {"S1-25": ["S1-30"], "S2-20": ["S1-33"]},     # same table with and without the case study; malformed pair
+    "GH-600": {"S1-25": ["S1-30"], "S2-20": ["S1-33"],      # same table with and without the case study; malformed pair
+               "J-65": ["J-50"]},                           # one question, and only J-65 names its branches right
     "AZ-305": {
         "S1-27": ["S1-32"], "S1-35": ["S1-50"],
         "J-123": ["J-107"], "J-19": ["J-39"], "J-59": ["J-213"], "J-60": ["J-214"], "J-162": ["J-319", "J-294"],
@@ -40,7 +41,7 @@ MERGE = {
     },
 }
 JSON_BANK = {"AZ-305": "AZ-305-partial.json", "AZ-104": "AZ-104.json", "AI-200": "AI-200-partial.json", "AI-103": "AI-103-partial.json", "AB-100": "AB-100-partial.json",
-             "AZ-700": "AZ-700.json", "GH-300": "GH-300.json"}
+             "AZ-700": "AZ-700.json", "GH-300": "GH-300.json", "GH-600": "GH-600-partial.json"}
 # Case-study questions the scrape left without their case (the text is in the same file, on their siblings).
 CASE_OF = {"AZ-305": {"litware": [27, 34, 65, 107, 111, 118, 123, 219, 251, 288, 289],
            "fabrikam": [44, 66, 198, 235, 275], "contoso": [16, 67, 81, 90, 127, 155, 182, 216]},
@@ -49,18 +50,38 @@ CASE_OF = {"AZ-305": {"litware": [27, 34, 65, 107, 111, 118, 123, 219, 251, 288,
          "AI-103": {"contoso": [23, 24, 25, 26, 27, 28, 29, 66, 67, 68, 158, 172]},
            "AB-100": {"contoso": [6, 7, 37, 73], "fabrikam": [5, 67, 69, 86, 93]},
            # 104, 133, 161, 246, 258, 312 and 320 came without the link: 104 and 161 repeat the Contoso case (same pictures) in their own text
-           "AZ-700": {"litware": [26, 54, 106, 133, 182, 188, 226, 258, 277, 312, 335], "proseware": list(range(42, 53)), "contoso": [104, 161, 246, 266, 320, 352, 360, 387]}}
-CASE_TITLE = {"litware": "Litware, Inc.", "fabrikam": "Fabrikam, Inc.", "contoso": "Contoso, Ltd.", "adatum": "ADatum Corporation", "proseware": "Proseware, Inc."}
+           "AZ-700": {"litware": [26, 54, 106, 133, 182, 188, 226, 258, 277, 312, 335], "proseware": list(range(42, 53)), "contoso": [104, 161, 246, 266, 320, 352, 360, 387]},
+           # 13, 42, 57 and 61 came without the link; 60 repeats the Contoso case in its own text. "contoso" is the MS Level Up case.
+           "GH-600": {"contoso-ltd": [7, 8, 19, 42, 57, 60], "litware": [13, 15, 18, 30, 44, 53, 54, 61]}}
+CASE_TITLE = {"litware": "Litware, Inc.", "fabrikam": "Fabrikam, Inc.", "contoso": "Contoso, Ltd.", "contoso-ltd": "Contoso, Ltd.", "adatum": "ADatum Corporation", "proseware": "Proseware, Inc."}
 # Drag-and-drop that asks for an order; the rest are matching, or "pick these N" (UNORDERED).
 SEQUENCE = {"AZ-305": {51, 233, 251}, "AZ-104": {18, 42, 110, 119, 139, 210, 253, 275, 284, 327, 350, 357, 362, 466, 526, 568}, "AI-103": {106, 110, 132, 141, 151},
             "AI-200": {5, 8, 37, 40, 62, 63, 67, 70, 83, 99, 102, 108, 117},
-            "AZ-700": {12, 27, 33, 38, 39, 51, 53, 64, 65, 85, 106, 120, 138, 147, 149, 170, 183, 188, 202, 218, 280, 295, 332, 340, 363}, "GH-300": {124}}
+            "AZ-700": {12, 27, 33, 38, 39, 51, 53, 64, 65, 85, 106, 120, 138, 147, 149, 170, 183, 188, 202, 218, 280, 295, 332, 340, 363}, "GH-300": {124}, "GH-600": {53}}
 UNORDERED = {"AZ-104": {223, 360}}
 SLOT_LABELS = {("AZ-305", 6): ["First service (receives the events)", "Second service (writes to Azure Cosmos DB)"],
-               ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"], ("AI-200", 60): ["Blank 1", "Blank 2"], ("AZ-700", 219): ["Blank 1", "Blank 2"]}
+               ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"], ("AI-200", 60): ["Blank 1", "Blank 2"], ("AZ-700", 219): ["Blank 1", "Blank 2"],
+               ("GH-600", 58): ["Blank 1", "Blank 2"], ("GH-600", 77): ["Blank 1"]}
+NO_PICTURE = {("GH-600", n) for n in (13, 36, 57, 58)}      # it's already in the case study, or it's the answer area that the code sample replaces
+TEMPLATE = {("GH-600", 1): [("    permissions:\n      {{p2}}\n", "    permissions:\n      {{p2}}\n      {{p3}}\n"), ("        {{p3}}\n        run", "        run")],
+            ("GH-600", 51): [("  risk_reviewer:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Run spec analyzer executor\n        run: ./executors/spec_analyzer.sh\n", "")],
+            ("GH-600", 77): [('{"role": "system", "content": "Create an', '...\n  messages=[\n    {"role": "system", "content": "Create an'), ("plan.output_text},", "plan.output_text},\n    ...")]}
 STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is the maximum number of additional access policies that you can create for cont2?",
         ("AZ-700", 104): "You are implementing the virtual network requirements for Vnet6.\n\nWhat is the minimum number of subnets and service endpoints that you should create?",
         ("AZ-700", 161): "Which virtual machines can VM1 and VM4 ping successfully before NSG10 and NSG11 are created?",
+        ("GH-600", 11): "You have a GitHub repository that uses the following GitHub Copilot CLI command in a Bash script.\n\n```\n#!/usr/bin/env bash\nset -euo pipefail\n"
+                        "PROMPT=\"Update dependencies, run tests, and open a pull request if changes are needed.\"\ncopilot --autopilot --yolo --max-autopilot-continues 10 -p \"$PROMPT\"\n```\n\n"
+                        "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        ("GH-600", 17): "You have a GitHub Copilot coding agent named CodeAgent. The .agent.md file of CodeAgent contains the following YAML frontmatter.\n\n```\n---\nname: CodeAgent\n"
+                        "description: Performs repository analysis and code review tasks.\ntools: ['edit', 'execute', 'read', 'search']\n---\n```\n\n"
+                        "You need to issue a GitHub Copilot CLI command that preserves execution velocity for read-only tasks by eliminating approval prompts for low-risk tools. The solution must ensure that "
+                        "high-risk tools that can make changes remain available but still require explicit user approval before running.\n\nWhich command should you run?",
+        ("GH-600", 42): "You are reviewing the logs of the multi-agent workflow used in repo2.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        ("GH-600", 60): "After App1 is upgraded to meet the technical requirements, you need to validate the output.\n\n"
+                        "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        ("GH-600", 73): "You have a custom agent profile named `test-agent.agent.md` with the following YAML frontmatter:\n\n```\n01  ---\n02  name: test-agent\n03  description: Custom agent description\n"
+                        "04  tools: ['tool-a', 'tool-b']\n05  ---\n```\n\nIn the same repository, you have an MCP configuration file called `mcp.json`.\n\nYou need to make the GitHub Model Context Protocol (MCP) "
+                        "server available for testing the agent. The solution must allow only the Copilot toolset.\n\nWhat should you do?",
         # asks for two resources and offers one of them (the local network gateway isn't among the options)
         ("AZ-700", 198): "You have an Azure virtual network and an on-premises datacenter.\n\nYou plan to establish a Site-to-Site VPN connection between the datacenter and the virtual network.\n\n"
                          "Which resource should be included in the plan?",
@@ -71,7 +92,10 @@ STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is
                          "You don't need to create a virtual network gateway to finish this task.\n\nWhat should you create, and how should you configure it?",
         ("AZ-700", 273): "You have two virtual networks named VNET1 and VNET2 and a private DNS zone named contosoazure.\n\nYou must ensure that virtual machines on VNET1 and VNET2 are automatically included in the zone. "
                          "The solution must let virtual machines on VNET1 and VNET2 resolve the names of virtual machines on either virtual network.\n\nWhat should you add to the zone, and which setting should you enable?"}
-SOURCE_NOTE = {("AZ-700", 198): "The source asks for two resources but offers only one of them, so the stem now asks for one.",
+SOURCE_NOTE = {("GH-600", 1): "The source shows the third gap on a step, where a workflow can't have permissions. It now sits under the job's permissions.",
+               ("GH-600", 11): "The command was a picture with a line break missing. It's text now.",
+               ("GH-600", 77): "The source has only part of the script and one of its gaps. The question now asks for that gap.",
+               ("AZ-700", 198): "The source asks for two resources but offers only one of them, so the stem now asks for one.",
                ("AZ-700", 235): "The source asks for three actions but its key has two, and only two are needed. The stem now asks for two.",
                ("AZ-700", 254): "Was a lab simulation. The task and the values are the source's, the drop-downs (and their other choices) are ours.",
                ("AZ-700", 273): "Was a lab simulation. The task and the answer are the source's, the drop-downs (and their other choices) are ours."}
@@ -176,6 +200,14 @@ def q_json(code, q):
     """A record of the scraped .json bank -> the bank's question format."""
     n, d = q["number"], dict(q["definition"])
     stem = STEM.get((code, n), d["stemRaw"])
+    if (code, n) in NO_PICTURE: stem = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", stem)
+    if code == "GH-600":
+        stem = stem.replace("\\{", "{").replace("\\}", "}")
+        if n == 77: stem += "\n\nHow should you complete the planning call?"
+        if n == 37: d["statements"] = [dict(x, text=re.sub(r"^\[Statement_\d\] ", "", x["text"])) for x in sorted(d["statements"], key=lambda x: x["text"])]
+    for a, b in TEMPLATE.get((code, n), []):
+        if a not in d["template"]: raise ValueError(f"{code} #{n}: template text not found: {a!r}")
+        d["template"] = d["template"].replace(a, b)
     area = ANSWER_AREA.get((code, n))
     if area:                                         # its last picture is the empty answer area: the options replace it
         q = dict(q, type=area["type"])
@@ -230,7 +262,7 @@ def q_json(code, q):
             for o in bl["options"]:
                 cid = f"p{b+1}{chr(97 + len(ids))}"
                 ids[o.strip()] = cid                     # exact text: "text=[comment]" and "text=comment" are two options
-                ch.append({"id": cid, "text": tidy(o), "for": f"p{b+1}"})
+                ch.append({"id": cid, "text": tidy(o).replace("$${{", "${{") if code == "GH-600" else tidy(o), "for": f"p{b+1}"})
             pr.append({"id": f"p{b+1}", "text": tidy(label), "answer": ids[bl["answer"].strip()]})
         out.update(type="matching", choices=ch, prompts=pr)
     elif q["type"] == "statements":
@@ -238,7 +270,7 @@ def q_json(code, q):
         out.update(type="matching", choices=ch, prompts=[
             {"id": f"p{i+1}", "text": tidy(s["text"]), "answer": norm(s["answer"])} for i, s in enumerate(d["statements"])])
     elif q["type"] == "drag_drop":
-        ch = [{"id": f"c{i+1}", "text": tidy(t)} for i, t in enumerate(d["items"])]
+        ch = [{"id": f"c{i+1}", "text": tidy(t).replace("$${{", "${{") if code == "GH-600" else tidy(t)} for i, t in enumerate(d["items"])]
         ids = {**{norm(c["text"]): c for c in ch}, **{c["text"]: c for c in ch}}      # exact text wins over the loose match
         pick = lambda a: ids.get(tidy(a)) or ids[norm(tidy(a))]
         slots = sorted(d["slots"], key=lambda s: s["index"])
@@ -248,7 +280,7 @@ def q_json(code, q):
             ch.sort(key=lambda c: c.get("position", 99))
             out.update(type="ordering", choices=ch)
         else:
-            lab = SLOT_LABELS.get((code, n)) or [s["label"] for s in slots]
+            lab = SLOT_LABELS.get((code, n)) or [s["label"].strip() or f"Blank {i+1}" for i, s in enumerate(slots)]
             out.update(type="matching", choices=ch, prompts=[
                 {"id": f"p{i+1}", "text": tidy(l), "answer": pick(s["answer"])["id"]}
                 for i, (l, s) in enumerate(zip(lab, slots))])
@@ -296,6 +328,7 @@ def build(code):
             body = tidy(re.sub(r"!\[Scenario Image\]\(assets/q025-[^)]*\)", "", g["content"]))      # AI-200: the answer area of bank #128, not part of the case
             if k == "adatum":                         # this one came without heading marks
                 body = re.sub(r"^(Overview|Existing Environment|Azure Environment|Azure Key Vault|Microsoft Entra Environment|Planned Changes|Technical Requirements)$", r"### \1", body, flags=re.M)
+            if code == "GH-600": body = re.sub(r"^##(#?) ", r"###\1 ", body, flags=re.M)      # one level down, like the other cases
             if code == "AZ-700": body = re.sub(r"^\*\*(.+)\*\*$", lambda m: "### " + m.group(1).replace(". ", ": "), body, flags=re.M)      # Proseware: bold lines as headings
             cases[k] = {"title": CASE_TITLE[k], "body": body}
     byref = {q["_ref"]: q for q in qs}
