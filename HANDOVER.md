@@ -94,6 +94,14 @@ An app change that breaks old banks (or the reverse) raises `SCHEMA` in `src/ban
 
 ## Change log
 
+### 2026-12-24: AZ-700 complete
+- 400 questions checked on Microsoft Learn, all with the full lesson (`AZ700-b100` to `b139`), 193 pictures. AZ-700 bank version 1.
+- Two are held back: #275 (its exhibit is missing at the source) and #269 (none of its options does what it asks).
+- Exam bank #246, #258, #312 and #320 have their case study back, and #5 shows its whole script.
+- `also_orders` on #91: the source itself says several orders are correct.
+- DDoS questions sit under "Network monitoring", where the study guide has them.
+- App: long names without spaces (cmdlets, URLs) wrap on a phone. The width and picture tests now cover the new subjects.
+
 ### 2026-12-24: GH-300 complete
 - All 184 questions are checked on GitHub Docs and Microsoft Learn and have the full lesson (`GH300-b200` to `b217`): 180 confirmed, 2 with two
   accepted answers (#69, #93), 2 disputed (#79, #168). GH-300 bank version 1.

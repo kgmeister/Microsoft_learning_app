@@ -11,6 +11,7 @@ subject, the same interface on a PC and on Android. It works offline.
 | AI-103 | Developing AI Apps and Agents on Azure | full lessons |
 | AB-100 | Agentic AI Business Solutions Architect | full lessons |
 | GH-600 | Developing in Agentic AI Systems | full lessons |
+| AZ-700 | Designing and Implementing Microsoft Azure Networking Solutions | full lessons |
 | GH-300 | GitHub Copilot | full lessons |
 
 Pick a subject from the menu at the top left, on any screen. Each subject keeps its own quiz in progress, so you can

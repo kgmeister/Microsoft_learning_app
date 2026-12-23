@@ -54,11 +54,12 @@ def test_every_question_grades_and_renders(page, code):
       S={screen:'home'}; render(); return bad; }""")
     assert r == []
 
-def test_images_load(page):
-    page.evaluate("openSubject('AZ-305')"); page.wait_for_selector('[data-act=menu]:has-text("AZ-305")')
-    bad = page.evaluate("""async()=>{const f=new Set();JSON.stringify(BANK).replace(/\\]\\((assets\\/[^)]+)\\)/g,(m,a)=>f.add(a));const bad=[];
-      for(const a of f){const i=new Image();i.src='/bank/AZ-305/'+a;try{await i.decode();}catch(e){bad.push(a);}}return [f.size,bad];}""")
-    assert bad[0] > 40 and bad[1] == []
+@pytest.mark.parametrize("code", sorted(p.parent.name for p in BANKS.glob("*/assets")))
+def test_images_load(page, code):
+    page.evaluate("c => openSubject(c)", code); page.wait_for_selector(f'[data-act=menu]:has-text("{code}")')
+    bad = page.evaluate("""async c=>{const f=new Set();JSON.stringify(BANK).replace(/\\]\\((assets\\/[^)]+)\\)/g,(m,a)=>f.add(a));const bad=[];
+      for(const a of f){const i=new Image();i.src='/bank/'+c+'/'+a;try{await i.decode();}catch(e){bad.push(a);}}return [f.size,bad];}""", code)
+    assert bad[0] > 0 and bad[1] == []
 
 def test_switching_subjects_keeps_each_quiz(page):
     page.evaluate("openSubject('AZ-104')"); page.wait_for_selector('[data-act=menu]:has-text("AZ-104")')
@@ -92,10 +93,11 @@ def test_endless_and_filters(page):
     page.click('[data-act=start][data-mode=end]'); page.wait_for_selector(".estats"); assert page.evaluate("S.queue.length") == n
     page.click('[data-act=endsession]'); assert page.is_visible(".score-hero")
 
+@pytest.mark.parametrize("code", ["AZ-305", "AZ-700", "GH-300"])
 @pytest.mark.parametrize("w", [360, 390, 820])
-def test_no_sideways_scrolling(browser, url, w):
+def test_no_sideways_scrolling(browser, url, w, code):
     c = browser.new_context(viewport={"width": w, "height": 800}); pg = c.new_page(); pg.goto(url); pg.wait_for_selector(".lib,.bank-strip")
-    pg.evaluate("openSubject('AZ-305')"); pg.wait_for_selector('[data-act=menu]:has-text("AZ-305")')
+    pg.evaluate("c => openSubject(c)", code); pg.wait_for_selector(f'[data-act=menu]:has-text("{code}")')
     wide = pg.evaluate("""()=>{const bad=[];for(const raw of BANK.questions){const q=prep(raw);S={screen:'quiz',mode:'lookup',queue:[q],idx:0,ans:{},done:{0:true}};render();
       if(document.documentElement.scrollWidth>innerWidth+1)bad.push(q.id);}S={screen:'home'};render();if(document.documentElement.scrollWidth>innerWidth+1)bad.push('home');return bad;}""")
     c.close(); assert wide == []

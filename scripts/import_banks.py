@@ -107,7 +107,7 @@ SCENARIO_102 = {}
 GUESTS = ("AZ-104", (430, 432, 433, 434), "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\n"
           "You need to create a guest user account in the tenant for each of the 500 external users.")
 # Code samples with blank lines or labels of their own: show the whole sample and number the gaps.
-SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508), ("AI-200", 77), ("AI-200", 131), ("AZ-700", 294), ("AZ-700", 330)}
+SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508), ("AI-200", 77), ("AI-200", 131), ("AZ-700", 5), ("AZ-700", 294), ("AZ-700", 330)}
 LABELS = {("AZ-104", 507): ["User1 can _____ LB1.", "User1 can _____ the resource group."],
           ("AZ-104", 229): ["The average CPU percentage is calculated _____ per day", "ASP1 must be _____ to optimize CPU usage"]}
 # Requirements the portal shows as a list and the transcript as loose lines: {question: how many lines after the first "...:"}

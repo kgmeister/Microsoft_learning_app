@@ -1,13 +1,13 @@
 # Status
 
-Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `HANDOVER.md`.
+Checkpoint: **24 December 2026**, version **1.00**. How everything works is in `HANDOVER.md`.
 
 ## Where it stands
 
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
-- **Question banks**: seven subjects, one JSON each, repeats removed, case studies and pictures attached.
+- **Question banks**: eight subjects, one JSON each, repeats removed, case studies and pictures attached.
 - **Microsoft Learn check**: finished, including the second AI-200 bank (141 questions, `AI200-061` to `AI200-201`).
-- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all seven subjects.
+- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all eight subjects.
 - **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
 <!-- progress -->
@@ -18,10 +18,10 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 | AI-200 | 200 | 200 | 200 | 2 | 5 | 1 |
 | AZ-104 | 590 | 590 | 590 | 3 | 3 | 0 |
 | AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
-| AZ-700 | 400 | 222 | 222 | 9 | 4 | 0 |
+| AZ-700 | 400 | 400 | 400 | 16 | 6 | 0 |
 | GH-300 | 184 | 184 | 184 | 2 | 2 | 0 |
 | GH-600 | 58 | 58 | 58 | 0 | 0 | 0 |
-| **Total** | **2165** | **1987** | **1987** | 30 | 28 | 1 |
+| **Total** | **2165** | **2165** | **2165** | 37 | 30 | 1 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is AI-200
@@ -32,19 +32,14 @@ Checkpoint: **23 December 2026**, version **1.00**. How everything works is in `
 1. Study. Every subject is complete.
 2. Read `OWNER-REVIEW.md` and decide on anything you see differently.
 3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15).
-4. Then: rename PL-400 to AB-400 and add it as version **1.10**.
+4. Then: rename PL-400 to AB-400 and add it as version **1.10**, once this release is out.
 
-## In progress: AZ-700
-
-**GH-300** (184 questions, 60 MS Level Up + 124 exam bank, no repeats) is complete. **AZ-700** has 402 (60 + 343, one repeat); the table shows how far it
-is. Every question goes straight to the full lesson (batches `AZ700-b100` to `b139`). A question is finished when `work/out/<ID>.md` exists. A subject goes into `Question_banks/` when all its questions are done.
-
-To continue after a stop: `make_batches.py AZ-700 100` writes batches of whatever is still missing.
+## About AZ-700 and GH-300
 
 - Kept apart on purpose (AZ-700, exam bank numbers): #92 and #107, #18 and #220, #133 and #335, #65 and #295, #67 and #97, #371 and #384.
 - GH-300: the pairs that your notes call "same concept, separate questions" stay separate (05/13, 08/47, 11/59, 25/42, 32/40, 49/54, 55/56).
-- Changed on import: #198 asked for two resources and offers one, #235 asked for three actions and needs two. #254 and #273 were lab simulations
-  and are drop-down questions now. #104, #133 and #161 have their case study back.
+- Changed on import: AZ-700 exam bank #198 asked for two resources and offers one. #254 and #273 were lab simulations and are drop-down questions now.
+  #104, #133, #161, #246, #258, #312 and #320 have their case study back.
 
 ## Tested, and not tested yet
 
@@ -62,7 +57,7 @@ To continue after a stop: `make_batches.py AZ-700 100` writes batches of whateve
 
 ## Known gaps
 
-- 12 questions are kept out of quizzes: 1 in AI-200 (#94, exam bank #34, labels swapped at the source), 10 in AZ-104 (exam bank #84, 117, 188, 244, 250, 283, 358, 509, 568, 588) refer to
+- 14 questions are kept out of quizzes: 2 in AZ-700 (#269, #275, see `OWNER-REVIEW.md`), 1 in AI-200 (#94, exam bank #34, labels swapped at the source), 10 in AZ-104 (exam bank #84, 117, 188, 244, 250, 283, 358, 509, 568, 588) refer to
   a case study that isn't in the file, and 1 in GH-600 lost half its text.
 - The second banks are incomplete at the source: AI-103 has 167 of 185 questions, AB-100 has 119 of 123, AI-200 has 141 of 156.
 - Microsoft keeps changing Learn. Each question carries its sources, and "Things have moved on" marks what had already

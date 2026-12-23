@@ -488,3 +488,5 @@ button.up{cursor:pointer} button.up:hover{border-color:var(--accent2)} button.up
 }
 .header .subj-txt b{color:var(--txt)} .header .logo{color:#fff}
 .qcard+.verdict{margin-top:16px}
+/* long names without spaces (PowerShell cmdlets, URLs) wrap instead of making a phone scroll sideways */
+.exp-head>*{min-width:0;overflow-wrap:anywhere} .exp-head .exp-tick{flex:none} .exp-text,.deep-body,.stem,.stem p code{overflow-wrap:anywhere} .deep-body .tbl,.stem .tbl{overflow-wrap:normal}

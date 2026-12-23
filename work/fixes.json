@@ -148,6 +148,16 @@
    "AZ700-241",
    "frontend hast association",
    "frontend host association"
+  ],
+  [
+   "AZ700-074",
+   "131.1071.15",
+   "131.107.1.15"
+  ],
+  [
+   "AZ700-219",
+   "Subnet and Subnet2",
+   "Subnet1 and Subnet2"
   ]
  ],
  "also_orders": {

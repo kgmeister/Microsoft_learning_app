@@ -2347,7 +2347,7 @@
    "type": "matching",
    "source": "exambank",
    "original_format": "hotspot",
-   "stem": "Your on-premises network contains a VPN device.\n\nYou have an Azure subscription that contains a virtual network and a virtual network gateway.\n\nYou need to create a Site-to-Site VPN connection with a custom cryptographic policy.\n\nHow should you complete the PowerShell script?",
+   "stem": "Your on-premises network contains a VPN device.\n\nYou have an Azure subscription that contains a virtual network and a virtual network gateway.\n\nYou need to create a Site-to-Site VPN connection with a custom cryptographic policy.\n\nHow should you complete the PowerShell script?\n\n```\n$policy = [blank 1] -IkeEncryption AES256 -IkeIntegrity SHA384 -DhGroup DHGroup24 -IpsecEncryption AES256\n    -IpsecIntegrity SHA256 -PfsGroup None -SALifeTimeSeconds 14400 -SADataSizeKilobytes 102400000\n\n[blank 2] -Name $Connection16 -ResourceGroupName $RG1 -VirtualNetworkGateway1 $vnet1gw\n    -LocalNetworkGateway2 $lng6 -Location $Location1 -ConnectionType IPsec -IpsecPolicies $policy -SharedKey 'AzureA1b2C3'\n```",
    "choices": [
     {
      "id": "p1a",
@@ -2393,12 +2393,12 @@
    "prompts": [
     {
      "id": "p1",
-     "text": "$$policy = _____ -IkeEncryption AES256 -IkeIntegrity SHA384 -DhGroup DHGroup24 -IpsecEncryption AES256",
+     "text": "Blank 1",
      "answer": "p1a"
     },
     {
      "id": "p2",
-     "text": "_____ -Name $Connection16 -ResourceGroupName $RG1 -VirtualNetworkGateway1 $vnet1gw",
+     "text": "Blank 2",
      "answer": "p2c"
     }
    ],
