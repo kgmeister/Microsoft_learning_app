@@ -13,7 +13,7 @@ from bank_sources import parse_md, norm
 from subjects import SUBJECTS
 
 RAW = Path(__file__).resolve().parents[1] / "legacy" / "question-bank-sources"
-ORDER = ["AZ-305", "AZ-104", "AI-200", "AI-103", "AB-100", "GH-600"]
+ORDER = ["AZ-305", "AZ-104", "AI-200", "AI-103", "AB-100", "GH-600", "AZ-700", "GH-300"]
 
 # ---------------------------------------------------------------- duplicates found by reading, beyond exact matches
 # {kept: [merged into it]}. "S2-6" = MS Level Up set 2 question 6, "J-19" = AZ-305-partial.json number 19.
@@ -39,22 +39,42 @@ MERGE = {
         "J-186": ["J-212", "J-48", "J-134", "J-211", "J-217", "J-264", "J-153", "J-268"],               # Queue Storage
     },
 }
-JSON_BANK = {"AZ-305": "AZ-305-partial.json", "AZ-104": "AZ-104.json", "AI-200": "AI-200-partial.json", "AI-103": "AI-103-partial.json", "AB-100": "AB-100-partial.json"}
+JSON_BANK = {"AZ-305": "AZ-305-partial.json", "AZ-104": "AZ-104.json", "AI-200": "AI-200-partial.json", "AI-103": "AI-103-partial.json", "AB-100": "AB-100-partial.json",
+             "AZ-700": "AZ-700.json", "GH-300": "GH-300.json"}
 # Case-study questions the scrape left without their case (the text is in the same file, on their siblings).
 CASE_OF = {"AZ-305": {"litware": [27, 34, 65, 107, 111, 118, 123, 219, 251, 288, 289],
            "fabrikam": [44, 66, 198, 235, 275], "contoso": [16, 67, 81, 90, 127, 155, 182, 216]},
            "AZ-104": {"adatum": [79, 196, 197, 198, 199, 200, 201]},
            "AI-200": {"fabrikam": [6, 7, 8, 9, 10, 38, 39, 105, 106, 127], "proseware": [25, 26, 27, 40, 41, 86, 89, 103, 121, 128]},
          "AI-103": {"contoso": [23, 24, 25, 26, 27, 28, 29, 66, 67, 68, 158, 172]},
-           "AB-100": {"contoso": [6, 7, 37, 73], "fabrikam": [5, 67, 69, 86, 93]}}
+           "AB-100": {"contoso": [6, 7, 37, 73], "fabrikam": [5, 67, 69, 86, 93]},
+           # 104, 133 and 161 came without the link: 104 and 161 repeat the Contoso case (same pictures) in their own text
+           "AZ-700": {"litware": [26, 54, 106, 133, 182, 188, 226, 277, 335], "proseware": list(range(42, 53)), "contoso": [104, 161, 266, 352, 360, 387]}}
 CASE_TITLE = {"litware": "Litware, Inc.", "fabrikam": "Fabrikam, Inc.", "contoso": "Contoso, Ltd.", "adatum": "ADatum Corporation", "proseware": "Proseware, Inc."}
 # Drag-and-drop that asks for an order; the rest are matching, or "pick these N" (UNORDERED).
 SEQUENCE = {"AZ-305": {51, 233, 251}, "AZ-104": {18, 42, 110, 119, 139, 210, 253, 275, 284, 327, 350, 357, 362, 466, 526, 568}, "AI-103": {106, 110, 132, 141, 151},
-            "AI-200": {5, 8, 37, 40, 62, 63, 67, 70, 83, 99, 102, 108, 117}}
+            "AI-200": {5, 8, 37, 40, 62, 63, 67, 70, 83, 99, 102, 108, 117},
+            "AZ-700": {12, 27, 33, 38, 39, 51, 53, 64, 65, 85, 106, 120, 138, 147, 149, 170, 183, 188, 202, 218, 280, 295, 332, 340, 363}, "GH-300": {124}}
 UNORDERED = {"AZ-104": {223, 360}}
 SLOT_LABELS = {("AZ-305", 6): ["First service (receives the events)", "Second service (writes to Azure Cosmos DB)"],
-               ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"], ("AI-200", 60): ["Blank 1", "Blank 2"]}
-STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is the maximum number of additional access policies that you can create for cont2?"}
+               ("AZ-104", 16): ["Blank 1", "Blank 2", "Blank 3"], ("AI-103", 40): ["Blank 1", "Blank 2"], ("AI-103", 77): ["Blank 1", "Blank 2"], ("AI-200", 60): ["Blank 1", "Blank 2"], ("AZ-700", 219): ["Blank 1", "Blank 2"]}
+STEM = {("AZ-104", 79): "You implement the planned changes for cont2.\n\nWhat is the maximum number of additional access policies that you can create for cont2?",
+        ("AZ-700", 104): "You are implementing the virtual network requirements for Vnet6.\n\nWhat is the minimum number of subnets and service endpoints that you should create?",
+        ("AZ-700", 161): "Which virtual machines can VM1 and VM4 ping successfully before NSG10 and NSG11 are created?",
+        # asks for two resources and offers one of them (the local network gateway isn't among the options)
+        ("AZ-700", 198): "You have an Azure virtual network and an on-premises datacenter.\n\nYou plan to establish a Site-to-Site VPN connection between the datacenter and the virtual network.\n\n"
+                         "Which resource should be included in the plan?",
+        # the two lab simulations: the task without the lab's sign-in text, the fields to fill in as drop-downs
+        ("AZ-700", 254): "You are preparing to connect the on-premises network to VNET4 by using a Site-to-Site VPN. The VPN's on-premises endpoint will be created on a firewall named Firewall1.\n\n"
+                         "The on-premises network has this configuration:\n\n- Internal address range: 10.10.0.0/16\n- Firewall1 internal IP address: 10.10.1.1\n- Firewall1 public IP address: 131.107.50.60\n\n"
+                         "BGP is not used.\n\nYou must create the object that supplies the on-premises network's IP addressing configuration to the Site-to-Site VPN. "
+                         "You don't need to create a virtual network gateway to finish this task.\n\nWhat should you create, and how should you configure it?",
+        ("AZ-700", 273): "You have two virtual networks named VNET1 and VNET2 and a private DNS zone named contosoazure.\n\nYou must ensure that virtual machines on VNET1 and VNET2 are automatically included in the zone. "
+                         "The solution must let virtual machines on VNET1 and VNET2 resolve the names of virtual machines on either virtual network.\n\nWhat should you add to the zone, and which setting should you enable?"}
+SOURCE_NOTE = {("AZ-700", 198): "The source asks for two resources but offers only one of them, so the stem now asks for one.",
+               ("AZ-700", 235): "The source asks for three actions but its key has two, and only two are needed. The stem now asks for two.",
+               ("AZ-700", 254): "Was a lab simulation. The task and the values are the source's, the drop-downs (and their other choices) are ours.",
+               ("AZ-700", 273): "Was a lab simulation. The task and the answer are the source's, the drop-downs (and their other choices) are ours."}
 # "The answer is a picture": transcribed by hand from the images.
 _YN = lambda *t: {"type": "matching", "choices": [("yes", "Yes"), ("no", "No")], "prompts": [(x, "no") for x in t]}
 _PICK = lambda right, *o: {"type": "multi-select", "choices": list(o), "right": right}
@@ -66,13 +86,18 @@ ANSWER_AREA = {("AZ-104", 196): _YN("Admin1 can assign Attribute1 to Group1.", "
                            "Restrict access to Azure AD administration portal", "Allow users to connect their work or school account with LinkedIn", "Show keep user signed in"),
     ("AZ-104", 407): _PICK((0, 5), "Edit properties", "Reset password", "Revoke sessions", "Manage view", "Account status: Edit", "B2B collaboration: Reset redemption status"),
     ("AZ-104", 482): {"type": "dropdown", "blanks": [("Account kind:", "StorageV2 (general purpose v2)", ["BlobStorage", "BlockBlobStorage", "Storage (general purpose v1)", "StorageV2 (general purpose v2)"]),
-                                                     ("Destination:", "Storage2", ["Storage1", "Storage2", "Storage3", "Storage4"])]}}
+                                                     ("Destination:", "Storage2", ["Storage1", "Storage2", "Storage3", "Storage4"])]},
+    ("AZ-700", 254): {"type": "dropdown", "blanks": [("Object to create:", "Local network gateway", ["Connection", "Local network gateway", "Virtual network gateway"]),
+                                                     ("Endpoint IP address:", "131.107.50.60", ["10.10.0.0", "10.10.1.1", "131.107.50.60"]),
+                                                     ("Address space:", "10.10.0.0/16", ["10.10.0.0/16", "10.10.1.1/32", "131.107.50.60/32"])]},
+    ("AZ-700", 273): {"type": "dropdown", "blanks": [("Add to the zone:", "A virtual network link for VNET1 and one for VNET2", ["A virtual network link for VNET1 only", "A virtual network link for VNET1 and one for VNET2", "An A record for every virtual machine"]),
+                                                     ("Enable on every link:", "Auto registration", ["Auto registration", "Fallback to internet", "Nothing, the default settings are enough"])]}}
 _LOST = "It depends on a case study that the extraction doesn't include, so it can't be answered fairly. Add the case text to use it."
 HELD = {"GH-600": {"S2-20": "The portal shows a matching question without its Column A, over checkboxes. The stem "
                             "can't be recovered, so it can't be answered fairly."},
         "AZ-104": {f"J-{n}": _LOST for n in (84, 117, 188, 244, 250, 283, 358, 509, 568)}}
 # Answers the MS Level Up portal itself confirmed on a results screen.
-PORTAL_SETS = {("AZ-305", 5), ("GH-600", 1)}
+PORTAL_SETS = {("AZ-305", 5), ("GH-600", 1), ("AZ-700", 1), ("GH-300", 1)}      # the last two: all answers confirmed after the set
 PORTAL_Q = {("AI-200", 1, 1), ("AI-200", 2, 7), ("AI-200", 2, 30), ("AZ-104", 1, 8), ("AZ-305", 3, 42),
             ("AZ-305", 4, 40), ("GH-600", 2, 20)}
 
@@ -82,9 +107,15 @@ SCENARIO_102 = {}
 GUESTS = ("AZ-104", (430, 432, 433, 434), "You have a Microsoft Entra tenant.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\n"
           "You need to create a guest user account in the tenant for each of the 500 external users.")
 # Code samples with blank lines or labels of their own: show the whole sample and number the gaps.
-SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508), ("AI-200", 77), ("AI-200", 131)}
+SHOW_CODE = {("AI-103", n) for n in (12, 56, 66, 68, 114, 150)} | {("AZ-104", 508), ("AI-200", 77), ("AI-200", 131), ("AZ-700", 294), ("AZ-700", 330)}
 LABELS = {("AZ-104", 507): ["User1 can _____ LB1.", "User1 can _____ the resource group."],
           ("AZ-104", 229): ["The average CPU percentage is calculated _____ per day", "ASP1 must be _____ to optimize CPU usage"]}
+# Requirements the portal shows as a list and the transcript as loose lines: {question: how many lines after the first "...:"}
+BULLETS = {("GH-300", n): k for n, k in {11: 3, 12: 3, 15: 5, 17: 4, 20: 4, 36: 3, 45: 4, 49: 5, 50: 3, 51: 5, 54: 5}.items()}
+def bullets(s, count):
+    parts = s.split("\n\n"); i = next(k for k, p in enumerate(parts) if p.rstrip().endswith(":")) + 1
+    return "\n\n".join(parts[:i] + ["\n".join("- " + p for p in parts[i:i + count])] + parts[i + count:])
+COMMAND = re.compile(r"^(kubectl .+)$", re.M)
 ALIAS = {}          # image file -> the copy that is kept ("" = a blank placeholder), filled by scan_images()
 def scan_images(code):
     import hashlib
@@ -117,6 +148,8 @@ def q_md(code, setno, q):
     if i > 0:
         stem = stem[:i]
     stem = re.sub(r"\*\*Text:?\*\*:?", "", stem).replace("Ltd..", "Ltd.").replace("Corp..", "Corp.")
+    if (code, q["n"]) in BULLETS: stem = bullets(stem, BULLETS[code, q["n"]])
+    if code == "GH-300": stem = COMMAND.sub(r"```\n\1\n```", stem)
     out = {"_ref": f"S{setno}-{q['n']}", "_set": setno, "source": "levelup", "stem": fix(stem)}
     portal = (code, setno) in PORTAL_SETS or (code, setno, q["n"]) in PORTAL_Q
     out["key_source"] = "portal" if portal else "own"
@@ -157,6 +190,8 @@ def q_json(code, q):
         stem = grp["content"] + "\n\n" + stem
     out = {"_ref": f"J-{n}", "source": "exambank", "key_source": "exam-bank", "stem": re.sub(r"^#{1,6} (.+)$", r"**\1**", tidy(stem), flags=re.M),
            "_notes": ["Explanation in the source: " + re.sub(r"\s+", " ", d["explanation"])]}
+    if (code, n) == ("AZ-700", 235): out["stem"] = out["stem"].replace("Which three actions", "Which two actions").replace("https:// www", "https://www")
+    if (code, n) in SOURCE_NOTE: out["_notes"].insert(0, SOURCE_NOTE[code, n])
     if re.match(r"\s*HOTSPOT", d["stemRaw"]) or q["type"] in ("dropdown", "statements"):
         out["original_format"] = "hotspot"
     if q["type"] == "drag_drop":
@@ -164,7 +199,7 @@ def q_json(code, q):
     for k, v in CASE_OF.get(code, {}).items():
         if n in v:
             out["case"] = k
-    tpl = d["template"]
+    tpl = d["template"].replace("“", '"').replace("”", '"') if code == "AZ-700" else d["template"]
     if (code, n) in SHOW_CODE or (tpl and n not in SEQUENCE.get(code, ()) and (q["type"] == "drag_drop" or "\n\n" not in tpl and not re.match(r"^\w[^\n]*\.$", tpl)) \
             and not all(b["label"].strip() for b in d["blanks"] or [{"label": ""}])):        # code with gaps: show it, number the gaps
         ids = [b["id"] for b in d["blanks"]] or [s["id"] for s in d["slots"]]
@@ -232,8 +267,9 @@ def md_cases(code):
             for m in re.finditer(r"### CASE STUDY \d – (\w+) \(used by.*?\n+```\nCASE STUDY \d – \w+\n(.*?)\n```", t, re.S):
                 out[m.group(1).lower()] = {"title": m.group(1), "body": tidy(m.group(2))}
         for m in re.finditer(r"^## Shared case study: (.+?)\n(.*?)\n---", t, re.S | re.M):
-            key = {"CHG": "chg", "Zava Global Services": "zava-global", "Zava Retail": "zava-retail"}[m.group(1)]
+            key = {"CHG": "chg", "Zava Global Services": "zava-global", "Zava Retail": "zava-retail", "Contoso Global Engineering": "contoso"}[m.group(1)]
             b = m.group(2)
+            if code == "GH-300": b = bullets(b.strip(), 8)
             b = re.sub(r"^The screenshot for .*?\n\n|^\*\*Typo.*$", "", b.strip() + "\n\n", flags=re.M | re.S if 0 else re.M)
             b = re.sub(r"^(The screenshot for 19/60.*)$", "", b, flags=re.M)
             b = re.sub(r"^(Customer Background|Technology Background|Key Challenges|Architecture and Governance Requirements|"
@@ -254,11 +290,12 @@ def build(code):
         raw = json.loads((RAW / code / JSON_BANK[code]).read_text(encoding="utf-8"))["questions"]
         if code == "AB-100": SCENARIO_102.update(next(q["definition"]["group"] for q in raw if q["number"] == 103))
         qs += [q_json(code, q) for q in raw]
-        for k, ns in CASE_OF[code].items():
-            g = next(q["definition"]["group"] for q in raw if q["number"] in ns and q["definition"].get("group"))
+        for k, ns in CASE_OF.get(code, {}).items():
+            g = next(q["definition"]["group"] for q in raw if q["number"] in ns and (q["definition"].get("group") or {}).get("type") == "case_study")
             body = tidy(re.sub(r"!\[Scenario Image\]\(assets/q025-[^)]*\)", "", g["content"]))      # AI-200: the answer area of bank #128, not part of the case
             if k == "adatum":                         # this one came without heading marks
                 body = re.sub(r"^(Overview|Existing Environment|Azure Environment|Azure Key Vault|Microsoft Entra Environment|Planned Changes|Technical Requirements)$", r"### \1", body, flags=re.M)
+            if code == "AZ-700": body = re.sub(r"^\*\*(.+)\*\*$", lambda m: "### " + m.group(1).replace(". ", ": "), body, flags=re.M)      # Proseware: bold lines as headings
             cases[k] = {"title": CASE_TITLE[k], "body": body}
     byref = {q["_ref"]: q for q in qs}
     kept, sig, log = [], {}, []

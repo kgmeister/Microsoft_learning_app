@@ -71,4 +71,24 @@ SUBJECTS = {s["code"]: s for s in [
             "Multi-agent workflows", "Multi-agent observability", "Multi-agent failures", "Agent lifecycle"]),
         ("Implement guardrails and accountability", "10-15%", [
             "Autonomy levels", "Guardrails and human-in-the-loop"])]),
+    _s("AZ-700", "Designing and Implementing Microsoft Azure Networking Solutions", "Azure Network Engineer Associate", "\U0001F310", "2026-07-27", [
+        ("Design and implement core networking infrastructure", "25-30%", [
+            "IP addressing", "Name resolution", "VNet connectivity and routing", "Network monitoring"]),
+        ("Design, implement, and manage connectivity services", "20-25%", [
+            "Site-to-site VPN", "Point-to-site VPN", "Azure ExpressRoute", "Azure Virtual WAN"]),
+        ("Design and implement application delivery services", "15-20%", [
+            "Azure Load Balancer and Traffic Manager", "Azure Application Gateway", "Azure Front Door"]),
+        ("Design and implement private access to Azure services", "10-15%", [
+            "Private Link and private endpoints", "Service endpoints"]),
+        ("Design and implement Azure network security services", "15-20%", [
+            "Network security groups", "Azure Firewall and Firewall Manager", "Web Application Firewall"])]),
+    _s("GH-300", "GitHub Copilot", "GitHub Certified: GitHub Copilot", "\U0001F9D1\u200D\U0001F4BB", "2026-08-07", [
+        ("Use GitHub Copilot responsibly", "15-20%", ["Responsible AI principles", "Validate and operate AI tools"]),
+        ("Use GitHub Copilot features", "25-30%", [
+            "Copilot in the IDE", "Copilot CLI", "Copilot features and capabilities", "Organization-wide settings and policies"]),
+        ("Understand GitHub Copilot data and architecture", "10-15%", ["Data handling and flow", "Lifecycle and limitations"]),
+        ("Apply prompt engineering and context crafting", "10-15%", ["Effective prompts", "Prompts for performance"]),
+        ("Improve developer productivity with GitHub Copilot", "10-15%", ["Productivity and code quality", "Testing and security"]),
+        ("Configure privacy, content exclusions, and safeguards", "10-15%", [
+            "Privacy settings and exclusions", "Safeguards and troubleshooting"])]),
 ]}

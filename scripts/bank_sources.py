@@ -199,6 +199,11 @@ def _correct(ctext, options, ticked):
     m = re.match(r"^(?:Select )?options?\s+([\d ,and]+)", first, re.I)
     if m:
         return [options[int(k) - 1] for k in re.findall(r"\d+", m.group(1))]
+    rows = re.findall(r"^\s*-\s+Option (\d+): (.*\S)", ctext, re.M)          # AZ-700: "- Option 2: its text"
+    if rows:
+        for k, text in rows:
+            if norm(options[int(k) - 1]) != norm(text): raise ValueError(f"option {k} is {options[int(k) - 1]!r}, the key says {text!r}")
+        return [options[int(k) - 1] for k, _ in rows]
     if ticked:
         return ticked
     if (m := re.search(r"In on-screen order these are Options ([\d ,and]+)", ctext)):

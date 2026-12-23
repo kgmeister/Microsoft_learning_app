@@ -20,9 +20,9 @@ Learn, (2) decide the graded answer by the rules below, (3) write explanations. 
 Write nothing anywhere else. Never edit the batch, the banks or the scripts.
 
 ## Which source counts
-Microsoft Learn (`learn.microsoft.com`) is the only authority. For GH-600 only, `docs.github.com` counts too. Never
+Microsoft Learn (`learn.microsoft.com`) is the only authority. For GH-600 and GH-300 only, `docs.github.com` counts too. Never
 Microsoft Q&A threads (`/answers/`), blogs, forums, the source's own explanation, or memory alone. Find them with
-WebSearch (`allowed_domains: ["learn.microsoft.com"]`, `mode: "standard"`). The shell can't reach the web. Questions in a
+WebSearch (`allowed_domains: ["learn.microsoft.com"]`, for the GH exams also `"docs.github.com"`; `mode: "standard"`). The shell can't reach the web. Questions in a
 batch are related: reuse what you already read.
 
 **Search first, fetch rarely.** WebFetch has an hourly limit shared by everyone working on this. A WebSearch limited to

@@ -70,7 +70,7 @@ def test_switching_subjects_keeps_each_quiz(page):
 
 def test_home_button_and_back(page):
     page.evaluate("openSubject('AZ-104')"); page.wait_for_selector('[data-act=menu]:has-text("AZ-104")'); page.evaluate("S={screen:'home'};render()")
-    page.click('[data-act=library]'); assert page.locator(".lib .card").count() == 6
+    page.click('[data-act=library]'); assert page.locator(".lib .card").count() == len(list(BANKS.glob("*/*.json")))
     page.click('.lib .card[data-code="AZ-104"]'); page.click('[data-act=start][data-n="10"]'); page.wait_for_selector(".qcard"); stem = page.inner_text(".stem")
     page.click('[data-act=library]'); assert page.is_visible('.lib .card[data-code="AZ-104"] .going')
     page.click('.lib .card[data-code="GH-600"]'); page.wait_for_selector('[data-act=menu]:has-text("GH-600")'); page.click('[data-act=library]')

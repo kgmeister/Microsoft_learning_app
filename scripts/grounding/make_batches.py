@@ -12,7 +12,7 @@ UP = "--upgrade" in sys.argv          # concise -> full lessons: make_batches.py
 if UP: sys.argv.remove("--upgrade")
 from items import parse
 ONLY, START = (sys.argv[1], int(sys.argv[2])) if len(sys.argv) > 2 else (None, 1)       # e.g. AZ-104 11: only this subject, first batch b11
-SIZE = {"AZ-305": 10}
+SIZE = {"AZ-305": 10, "AZ-700": 10, "GH-300": 10}      # subjects that get the full lesson straight away
 def chain(qs):                      # greedy nearest neighbour: similar questions end up side by side
     t = [" ".join([q["stem"][-600:], " ".join(c["text"] for c in q["choices"])] * 1 + [texts(q, source_key(q))] * 2) for q in qs]
     X = TfidfVectorizer(stop_words="english", sublinear_tf=True, ngram_range=(1, 2), min_df=1).fit_transform(t)
@@ -32,10 +32,10 @@ def view(q, b):
     if UP: L[1:1] = [f"Current file: `work/out/{q['id']}.md`"]
     if q.get("_notes"): L += ["", "Notes:"] + [f"- {n}" for n in q["_notes"]]
     return "\n".join(L)
-out = REPO / "work/batches"; n = 0
+out = REPO / "work/batches"; out.mkdir(exist_ok=True); n = 0
 for f in sorted(RAW.glob("*.json")):
     if ONLY and f.stem != ONLY: continue
-    b = json.loads(f.read_text(encoding="utf-8")); full = b["code"] == "AZ-305"; size = 10 if UP else SIZE.get(b["code"], 20)
+    b = json.loads(f.read_text(encoding="utf-8")); full = b["code"] in SIZE; size = 10 if UP else SIZE.get(b["code"], 20)
     held = json.loads((REPO / "work/fixes.json").read_text()).get("held", {})
     def todo(q):
         p = REPO / "work/out" / f"{q['id']}.md"

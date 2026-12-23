@@ -10,7 +10,7 @@ TECH = ["Spot it.", "Trigger words.", "The trap.", "Fast rule.", "Under pressure
 BANNED = ["it's important to note", "it is important to note", "one thing to keep in mind", "essentially",
           "in other words", "seamless", "robust", "in conclusion"]
 VER = {"confirmed", "corrected", "dual-accepted", "disputed"}
-FULL = {"AZ-305"}
+FULL = {"AZ-305", "AZ-700", "GH-300"}
 strip = lambda s: re.sub(r"\s+", " ", re.sub(r"</?(?:q|i|b|code)>", "", s)).strip()
 def norm(s):
     s = re.sub(r"[*`]", "", s.lower())
@@ -102,7 +102,7 @@ def check(q, b, it):
     if re.search(r"\s–\s", nocode): E.append("spaced en-dash found")
     for x in BANNED:
         if re.search(r"\b" + re.escape(x) + r"\b", nocode, re.I): E.append(f"banned phrase '{x}'")
-    for x in re.findall(r"\b[Oo]ptions? [A-H1-9]\b|\b[Cc]hoices? [A-H1-9]\b|\([A-H]\)|\b(?:AZ305|AZ104|AI200|AI103|AB100|GH600)-\d+|\bp\d[a-f]\b|\bc\d\b", nocode): E.append(f"names an option or question by label: {x}")
+    for x in re.findall(r"\b[Oo]ptions? [A-H1-9]\b|\b[Cc]hoices? [A-H1-9]\b|\([A-H]\)|\b(?:AZ305|AZ104|AI200|AI103|AB100|GH600|AZ700|GH300)-\d+|\bp\d[a-f]\b|\bc\d\b", nocode): E.append(f"names an option or question by label: {x}")
     qs = re.findall(r"<q>(.*?)</q>", everything, re.S)
     for x in qs:
         if len(x.split()) > 14: E.append(f"quote over 14 words: {x[:70]}...")
@@ -113,7 +113,7 @@ def check(q, b, it):
     for p in re.split(r"\n\s*\n", ans + "\n\n" + walk + "\n\n" + tech):
         if not p.lstrip().startswith(("|", "-", "1.", "```")) and len(strip(p)) > 620: W.append(f"paragraph of {len(strip(p))} characters: {p[:50]}...")
     if not 1 <= len(it["src"]) <= 6: E.append(f"{len(it['src'])} sources (2-5)")
-    ok = r"https://learn\.microsoft\.com/en-us/" + (r"|https://docs\.github\.com/en/" if b["code"] == "GH-600" else "")
+    ok = r"https://learn\.microsoft\.com/en-us/" + (r"|https://docs\.github\.com/en/" if b["code"].startswith("GH-") else "")
     for s in it["src"]:
         if not re.match(ok, s["url"]) or "/answers/" in s["url"] or "?" in s["url"].split("#")[0].replace("?view=", "").replace("?tabs=", "").replace("?pivots=", ""):
             E.append(f"source not allowed: {s['url']}")
