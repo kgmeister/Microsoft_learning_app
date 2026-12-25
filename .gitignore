@@ -24,3 +24,5 @@ update_config.json
 /_tmp_preview/
 # copies of files Claude sent in a chat
 /Claude outputs/
+# personal planning notes: they stay on this computer
+/Microsoft-Cert-Strategy-Summary.md
