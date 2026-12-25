@@ -1,5 +1,5 @@
 """Every question bank: structure, grounding fields, images, and the promises the app makes about them."""
-import json
+import json, subprocess, sys
 from pathlib import Path
 import pytest
 from check_banks import problems
@@ -14,6 +14,11 @@ def test_bank(f):
     assert f.parent.name == f.stem
     assert b"\r" not in f.read_bytes(), "banks are stored with LF line ends: the updater compares exact bytes"
     assert problems(json.loads(f.read_text(encoding="utf-8")), f.parent) == []
+
+def test_built_banks_match_the_pipeline():
+    """Every subject with a file in work/raw is built by merge.py. An edit made straight in its bank would be lost at the next merge."""
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/grounding/merge.py"), "--check", "--checked-only"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-500:]
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
 def test_quotes_stay_short(f):

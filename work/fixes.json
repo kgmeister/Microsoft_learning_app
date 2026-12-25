@@ -158,6 +158,221 @@
    "AZ700-219",
    "Subnet and Subnet2",
    "Subnet1 and Subnet2"
+  ],
+  [
+   "AB100-023",
+   "in an enterprise AI deployment.",
+   "in an enterprise AI deployment.\\\""
+  ],
+  [
+   "AB100-025",
+   "regardless of their individual permissions",
+   "regardless of their individual permissions\\\""
+  ],
+  [
+   "AB100-067",
+   "an X++model",
+   "an X++ model"
+  ],
+  [
+   "AI103-160",
+   "Microsoft.CognitiveSevices",
+   "Microsoft.CognitiveServices"
+  ],
+  [
+   "AI103-173",
+   "Microsoft.CognitiveService/",
+   "Microsoft.CognitiveServices/"
+  ],
+  [
+   "AI103-081",
+   "Spit uploaded",
+   "Split uploaded"
+  ],
+  [
+   "AI103-139",
+   "Control Plan",
+   "Control Plane"
+  ],
+  [
+   "AI103-139",
+   "Assign to a Log",
+   "Assign a Log"
+  ],
+  [
+   "AI103-164",
+   "create –n myresource",
+   "create -n myresource"
+  ],
+  [
+   "AI103-187",
+   "CSAaccount1",
+   "CSAccount1"
+  ],
+  [
+   "AI103-128",
+   "print(f \\\"Retrieved",
+   "print(f\\\"Retrieved"
+  ],
+  [
+   "AI103-208",
+   "“ConfidentialTerms”",
+   "\\\"ConfidentialTerms\\\""
+  ],
+  [
+   "AI103-170",
+   "RskReviewer",
+   "RiskReviewer"
+  ],
+  [
+   "AI103-133",
+   "bing_grouding",
+   "bing_grounding"
+  ],
+  [
+   "AI103-133",
+   "azure_ai-search",
+   "azure_ai_search"
+  ],
+  [
+   "AI103-196",
+   "Azure AI Azure Video Indexer",
+   "Azure AI Video Indexer"
+  ],
+  [
+   "AZ104-433",
+   "(Azure AD) obtains a different company and adding the new employees to Azure Active Directory (Azure AD), you are informed",
+   "(Azure AD), you are informed"
+  ],
+  [
+   "AZ104-434",
+   "(Azure AD) obtains a different company and adding the new employees to Azure Active Directory (Azure AD), you are informed",
+   "(Azure AD), you are informed"
+  ],
+  [
+   "AZ104-435",
+   "(Azure AD) obtains a different company and adding the new employees to Azure Active Directory (Azure AD), you are informed",
+   "(Azure AD), you are informed"
+  ],
+  [
+   "AZ104-419",
+   "an Azure Directory (Azure AD) tenant",
+   "an Azure Active Directory (Azure AD) tenant"
+  ],
+  [
+   "AZ104-420",
+   "an Azure Directory (Azure AD) tenant",
+   "an Azure Active Directory (Azure AD) tenant"
+  ],
+  [
+   "AZ104-421",
+   "an Azure Directory (Azure AD) tenant",
+   "an Azure Active Directory (Azure AD) tenant"
+  ],
+  [
+   "AZ104-422",
+   "an Azure Directory (Azure AD) tenant",
+   "an Azure Active Directory (Azure AD) tenant"
+  ],
+  [
+   "AZ104-375",
+   "files shares and tables only",
+   "file shares and tables only"
+  ],
+  [
+   "AZ104-379",
+   "network s gateway",
+   "network's gateway"
+  ],
+  [
+   "AZ305-050",
+   "monitoring solution for App. The",
+   "monitoring solution for App1. The"
+  ],
+  [
+   "AZ305-191",
+   "tenant of Contoso. create",
+   "tenant of Contoso, create"
+  ],
+  [
+   "AZ305-191",
+   "Fabnkam",
+   "Fabrikam"
+  ],
+  [
+   "AZ305-335",
+   "Microsoft Power Bl",
+   "Microsoft Power BI"
+  ],
+  [
+   "AZ305-057",
+   "Spark pool Azure Synapse",
+   "Spark pool in Azure Synapse"
+  ],
+  [
+   "AZ700-220",
+   "Create a new NIC for VMI.",
+   "Create a new NIC for VM1."
+  ],
+  [
+   "AZ700-220",
+   "Stop vM1.",
+   "Stop VM1."
+  ],
+  [
+   "AZ700-136",
+   "an on-premises DNS server named Server that",
+   "an on-premises DNS server named Server1 that"
+  ],
+  [
+   "AZ700-236",
+   "In a Hub1, create a VPN site",
+   "In Hub1, create a VPN site"
+  ],
+  [
+   "AZ700-236",
+   "In a Hub1, create a connection",
+   "In Hub1, create a connection"
+  ],
+  [
+   "AZ700-236",
+   "In a Hub1, create a VPN gateway",
+   "In Hub1, create a VPN gateway"
+  ],
+  [
+   "AZ700-395",
+   "`MinChildEndpoint = 2`",
+   "`MinChildEndpoints = 2`"
+  ],
+  [
+   "AZ700-192",
+   "AzurFirewellRescurceGroup",
+   "AzureFirewallResourceGroup"
+  ],
+  [
+   "GH300-078",
+   "fictions information",
+   "fictional information"
+  ],
+  [
+   "GH300-078",
+   "access and used databases",
+   "access and use databases"
+  ],
+  [
+   "GH300-107",
+   "primarily suggest basic",
+   "primarily suggests basic"
+  ],
+  [
+   "GH300-124",
+   "#editors",
+   "#editor"
+  ],
+  [
+   "GH300-130",
+   "command/multiple",
+   "command /multiple"
   ]
  ],
  "also_orders": {

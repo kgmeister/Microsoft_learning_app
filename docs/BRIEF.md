@@ -5,15 +5,13 @@ Run every command from the repository root (the folder that holds `src/`); paths
 You ground a batch of certification practice questions. For each question you (1) check the answer key against Microsoft
 Learn, (2) decide the graded answer by the rules below, (3) write explanations. Work through the WHOLE batch.
 
-**Mode UPGRADE** in your batch? Then `scripts/grounding/UPGRADE.md` is your task, and this file holds the rules.
+Rewriting lessons that are already checked? Then `docs/REFINE.md` is your task, and this file isn't needed.
 
 ## Files
 - Your batch: the path in your task. It holds each question with option ids, the source's key, where that key came from,
   notes, case-study text and absolute image paths. **Open every image with Read**; the tables in them decide answers.
-- Teaching contract: `scripts/grounding/Teaching-model.md` (voice and depth. Its examples come from
-  another exam, marked *CAP*. Where it and this brief differ, this brief wins, above all on quoting).
-- Gold exemplar: `scripts/grounding/exemplar.md`. FULL batches match all of it. CONCISE batches match
-  its `### exp` and `### answer` parts only.
+- Teaching contract: `docs/Teaching-model.md`. It says how each part of an explanation teaches. Read all of it.
+- Gold exemplar: `docs/exemplar.md`, one finished question file. Yours should read like the same author wrote it.
 - Write one file per question: `work/out/<ID>.md`.
 - Check it: `python3 scripts/grounding/check_item.py <ID> [<ID> ...]`. Fix every ERR, and every WARN
   unless you have a reason.
@@ -29,8 +27,8 @@ batch are related: reuse what you already read.
 **Search first, fetch rarely.** WebFetch has an hourly limit shared by everyone working on this. A WebSearch limited to
 learn.microsoft.com returns up to ten pages with real excerpts of their text: that text counts as read, and you may quote
 from it (the excerpt, not the bold search summary). One well-aimed search often settles two or three related questions.
-If the excerpts don't state the deciding fact, or show titles only, fetch the page: about 2 fetches per question for a FULL
-batch and 1.5 for a CONCISE one. Every fact that decides an answer needs a page you read.
+If the excerpts don't state the deciding fact, or show titles only, fetch the page: about 2 fetches per question. Every
+fact that decides an answer needs a page you read.
 
 **If WebFetch reports its hourly limit**, don't retry it and don't guess. Finish what the pages you already read support,
 then wait for the next hour with `python3 scripts/grounding/wait_for_hour.py --hit` (then without `--hit` until it
@@ -99,7 +97,9 @@ duplicate_of: AZ305-123
 - One `### exp` per option id, every option, in the batch's order. Matching with shared choices: one per choice. Where
   every prompt has its own options (ids like `p1a`): one per id.
 
-## Writing: every batch
+## Writing
+
+`docs/Teaching-model.md` is the contract for all four parts. The lines below are the format rules the checker enforces.
 
 ### `### exp <id>`
 - Plain text plus only `<b>`, `<q>`, `<i>`, `<code>`. No markdown.
@@ -121,32 +121,45 @@ Ordering: a numbered list. Then, where it applies:
 - `disputed`: `⚖️ **Where the sources disagree.**` · `corrected`: `✏️ **Corrected.**` (what the earlier answer was, and
   what Learn says) · `confidence: low` or `medium` with a real doubt: `📘 **How sure we are.**`
 
-CONCISE batches: end the answer with one line `**Fast rule.** ...` (a reusable exam rule, ~150 characters), and write NO
-`### walkthrough` and NO `### exam` section.
+### `### walkthrough` (markdown): Teaching-model part 4
+A real lesson from zero: 450 to 700 words, which is 2,700 to 4,300 characters of text (the checker warns below 2,400 and
+refuses above 5,400). It opens with its first heading, with no text before it. `####` headings only, these titles, this order:
+1. `#### Start here`: the two or three ideas the question takes for granted, in everyday words, then the problem to solve.
+2. `#### What <X> is`: what the thing is and what it does about that problem. One everyday picture when it maps cleanly.
+3. `#### How it works`: 3-5 numbered steps, each `1. **Lead that makes the point.** What happens, and why it matters.`
+4. `#### Don't mix it up with`: the lookalikes the options offer, as 2-5 bullets `- **Name.** What it's for, and why it
+   does or doesn't fit here.` Leave it out when there are none.
+5. `#### Back to this question`: the clues one at a time, each quoted in `<i>` with what it rules out, then the answer.
+6. `#### Also tested`: optional, 1-4 bullets `- **Lead.** One testable fact.`
 
-## Writing: FULL batches also need
+Explain, don't just state: every step and every lookalike comes with its reason. No decision rule and no trap here: they
+go on the card. Nothing about the page itself ("the table below").
 
-### `### walkthrough` = bridge + lesson
-Bridge: 2-4 sentences (~420 characters; over 450, split in two paragraphs) that quote the stem's trigger words in `<i>`
-and say which part of the lesson decides this question. Then five `####` sections, these exact titles, this order:
-1. `#### What <X> is, in plain English`: two short paragraphs. Name the thing and its parts with glosses; then ONE
-   everyday analogy mapped onto the real terms.
-2. `#### How it actually works`: one framing sentence, then 2-4 `#####` mechanisms (noun phrases), each a short
-   paragraph, then ONE comparison table (`| The question describes | Use | Why |`).
-3. `#### Decision rule`: one bold paragraph: **If the question says ..., the answer is ...; if ..., ...**
-4. `#### Beginner trap`: name the misunderstanding in sentence 1, kill it with a fact in sentence 2.
-5. `#### Related details worth banking`: 2-4 bullets, each `**Lead phrase.**` + one testable fact (limit, default, scope).
-Lesson: about 3,500-5,000 characters of text. Paragraphs under 550 characters.
+### `### exam` (markdown): Teaching-model part 5
+A card of about 90 words (the checker refuses above 800 characters), in exactly this shape:
 
-### `### exam`: exactly five paragraphs
-`**Spot it.**` (~140) · `**Trigger words.**` 5-6 phrases separated by " · " · `**The trap.**` (~190, why a beginner
-bites) · `**Fast rule.**` (~165) · `**Under pressure.**` (~170: coaching in second person: the one thing to remember, what
-to drop first, a time cue. The exam is 100 minutes for 40-60 questions, so about two minutes each).
+```
+> **The one line to remember: a full sentence that states the rule.**
+
+**Clue → answer**
+
+- <i>words from this question</i> → **the answer**
+- a neighboring clue → **its answer**
+
+**First move.** What to do first, such as which options to cross out and why, in a few words.
+
+**The trap.** The tempting wrong answer and the fact that kills it.
+```
+
+2-4 clue lines. The first quotes this question in `<i>`. First move and The trap name different options. A `dual-accepted`
+or `disputed` question adds a last paragraph `**In the exam.**`: which answer to choose in the real exam. No time cues, no
+"move on", no description of the question, no `<q>` quotes.
 
 ## Quoting: strict
 - `<q>...</q>` = Learn's exact words from a page you read in this session. **At most 14 words. At most one quote per
-  source page in the whole question file**, so a file never has more quotes than sources. Everything else is your own
-  wording and sentence structure: explain the fact, don't mirror the page. Zero quotes is fine.
+  source page in the whole question file**, so a file never has more quotes than sources. At most one in the walkthrough
+  and none on the exam card. Everything else is your own wording and sentence structure: explain the fact, don't mirror
+  the page. Zero quotes is fine.
 - `<i>...</i>` = words copied exactly from the question, its case study or its options.
 - Never put a limit, number, API name or date that you didn't see on Learn. If you can't confirm it, leave it out.
 

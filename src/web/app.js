@@ -1,6 +1,6 @@
 "use strict";
 /* Cert Quiz. Interface and quiz behaviour follow the PL-400 quiz app; subjects, resume and updates are new here.
-   Data: /api/boot (subjects, saved state), /bank/<CODE>/<CODE>.json (one subject). See PROJECT_LOG.md. */
+   Data: /api/boot (subjects, saved state), /bank/<CODE>/<CODE>.json (one subject). See HANDOVER.md. */
 
 /* ─── helpers ─────────────────────────────────────────────── */
 const KEY = new URLSearchParams(location.search).get("k") || "";

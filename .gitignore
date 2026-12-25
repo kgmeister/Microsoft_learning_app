@@ -9,6 +9,7 @@ src/build_info.json
 src/Question_banks/
 # grounding: work/raw, work/out, work/reports and work/fixes.json are kept, the rest can be made again
 /work/batches*/
+/work/refine/
 /work/devbanks/
 /work/raw.bak/
 /work/limit_hit_hour

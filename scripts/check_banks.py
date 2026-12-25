@@ -3,6 +3,8 @@
 Exit code 1 on any error. tests/ runs the same checks."""
 import json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lesson
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {"single-select", "multi-select", "yes-no", "matching", "ordering"}
 VERIF = {"confirmed", "corrected", "dual-accepted", "disputed", "learn-keyed", "practice", "unverified"}
@@ -70,6 +72,7 @@ def problems(bank, folder=None, final=True, preview=None):
         if not q.get("answer"): err(q, "no answer detail")
         dual = q.get("dump_alt") or any(p.get("dump_alt") for p in q.get("prompts", []))
         if bool(dual) != (q.get("verification") == "dual-accepted"): err(q, "dual-accepted and dump_alt disagree")
+        for m in lesson.problems(q, bank["cases"].get(q.get("case"), {}).get("body", ""))[0]: err(q, m)       # walkthrough and exam card
     if folder:
         have = {f"assets/{p.name}" for p in (Path(folder) / "assets").glob("*")} if (Path(folder) / "assets").exists() else set()
         for i in sorted(imgs - have): out.append(f"missing image {i}")

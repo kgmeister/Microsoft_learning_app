@@ -236,8 +236,8 @@ details.deep[open]>summary::after{content:"▴"}
 details.deep>summary:hover{background:var(--panel2)}
 .deep-body{padding:2px 18px 18px;border-top:1px solid var(--line);font-size:14.3px;color:var(--body-txt)}
 .deep-body h3{font-size:14px;color:var(--txt)}
-/* Teaching-model lesson markup: five fixed <h4> sections, <h5> per mechanism,
-   <q> for Microsoft Learn's own words, <i> for words quoted from the question. */
+/* Lesson markup (docs/Teaching-model.md): <h4> section labels, <q> for Microsoft Learn's own words,
+   <i> for words quoted from the question. Older lessons also use <h5> per mechanism. */
 .deep-body{line-height:1.75}
 .deep-body p{margin:0 0 12px}
 .deep-body h4{margin:22px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.07em;
@@ -490,3 +490,9 @@ button.up{cursor:pointer} button.up:hover{border-color:var(--accent2)} button.up
 .qcard+.verdict{margin-top:16px}
 /* long names without spaces (PowerShell cmdlets, URLs) wrap instead of making a phone scroll sideways */
 .exp-head>*{min-width:0;overflow-wrap:anywhere} .exp-head .exp-tick{flex:none} .exp-text,.exp-opt,.deep-body,.srcbox,.stem,.stem p code{overflow-wrap:anywhere} .deep-body .tbl,.stem .tbl{overflow-wrap:normal}
+/* Lists in lessons sit close to the margin: a phone has no width to spare. */
+.deep-body ul,.deep-body ol{margin:0 0 12px;padding-left:22px} .deep-body li{margin:5px 0} .deep-body li>p{margin:0}
+/* Exam card: the one line to remember is a callout, and the answers in the clue list are bold. */
+details.deep[data-keep="exam_technique"] blockquote{margin:14px 0;padding:11px 14px;border-left:3px solid var(--accent2);
+  border-radius:0 9px 9px 0;background:var(--sel-bg);color:var(--txt)}
+details.deep[data-keep="exam_technique"] blockquote p{margin:0}

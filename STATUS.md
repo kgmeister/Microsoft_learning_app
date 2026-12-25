@@ -1,28 +1,34 @@
 # Status
 
-Checkpoint: **24 December 2026**, version **1.10**. How everything works is in `HANDOVER.md`.
+Checkpoint: **25 December 2026**, version **2.00**. How everything works is in `HANDOVER.md`, what changed is in `CHANGELOG.md`.
 
 ## Where it stands
 
 - **App**: built. Subject menu, quiz modes, review, updates for the app and for each subject.
 - **Question banks**: nine subjects, one JSON each, repeats removed, case studies and pictures attached.
 - **Microsoft Learn check**: finished, including the second GH-600 bank (88 questions, `GH600-059` to `GH600-146`).
-- **Full lessons** (walkthrough, comparison table, exam technique, like the PL-400 app): on every question of all nine subjects.
+- **Full lessons** (concept walkthrough and exam section): on every question of all nine subjects.
+- **Lesson rewrite** (`docs/Teaching-model.md`, 25 December): done for all 2,896 lessons. Each has a walkthrough that
+  teaches from zero (about 600 words) and an exam card (about 100). Every rewrite used only its question's checked text.
+  No answer and no verdict changed, and two-answer and disputed questions still show both sides.
+- **Fixes from the rewrite**: the authors flagged facts and misprints outside the lessons. 97 questions got small fixes,
+  each checked against its Learn page (`work/reports/<subject>-fixes.md`). 276 notes stay open for the owner
+  (`work/reports/authors-notes.md`).
 - **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
 <!-- progress -->
-| Subject | Questions | Checked | Full lessons | Both accepted | Disputed | Corrected |
-|---|---|---|---|---|---|---|
-| AB-100 | 170 | 170 | 170 | 4 | 3 | 0 |
-| AI-103 | 223 | 223 | 223 | 1 | 2 | 0 |
-| AI-200 | 200 | 200 | 200 | 2 | 5 | 1 |
-| AZ-104 | 590 | 590 | 590 | 3 | 3 | 0 |
-| AZ-305 | 340 | 340 | 340 | 9 | 9 | 0 |
-| AZ-700 | 400 | 400 | 400 | 16 | 6 | 0 |
-| GH-300 | 184 | 184 | 184 | 2 | 2 | 0 |
-| GH-600 | 146 | 146 | 146 | 1 | 6 | 0 |
-| AB-400 | 643 | 643 | 643 | 28 | 3 | 10 |
-| **Total** | **2896** | **2896** | **2896** | 66 | 39 | 11 |
+| Subject | Questions | Checked | Full lessons | Current shape | Both accepted | Disputed | Corrected |
+|---|---|---|---|---|---|---|---|
+| AB-100 | 170 | 170 | 170 | 170 | 4 | 3 | 0 |
+| AI-103 | 223 | 223 | 223 | 223 | 1 | 2 | 0 |
+| AI-200 | 200 | 200 | 200 | 200 | 2 | 5 | 1 |
+| AZ-104 | 590 | 590 | 590 | 590 | 3 | 3 | 0 |
+| AZ-305 | 340 | 340 | 340 | 340 | 9 | 9 | 0 |
+| AZ-700 | 400 | 400 | 400 | 400 | 16 | 6 | 0 |
+| GH-300 | 184 | 184 | 184 | 184 | 2 | 2 | 0 |
+| GH-600 | 146 | 146 | 146 | 146 | 1 | 6 | 0 |
+| AB-400 | 643 | 643 | 643 | 643 | 28 | 3 | 10 |
+| **Total** | **2896** | **2896** | **2896** | **2896** | 66 | 39 | 11 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is ten
@@ -30,10 +36,14 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
 
 ## Next steps
 
-1. Study. Every subject is complete.
-2. Read `OWNER-REVIEW.md` and decide on anything you see differently.
-3. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15, GH-600: 9).
-4. AB-400 has no questions on what the new outline added: Power Apps code apps (two topics) and Microsoft Foundry agents, and only one on
+1. Read `work/reports/authors-notes.md`. Start with the two starred questions, AZ-700 #119 and AB-400 #2: they're graded
+   as confirmed while Learn says something else. Both lessons say so already. Say whether they become disputed.
+2. The same file lists 60 misprints that need the original question (cut-off code, exhibits, wrong names). Fix the ones
+   you can check against your source.
+3. Study. Every answer is checked, and every lesson teaches from zero.
+4. Read `OWNER-REVIEW.md` and decide on anything you see differently.
+5. If they turn up: the questions missing at the source (AB-100: 4, AI-103: 18, AI-200: 15, GH-600: 9).
+6. AB-400 has no questions on what the new outline added: Power Apps code apps (two topics) and Microsoft Foundry agents, and only one on
    "Solution components". Write practice questions for them before anyone sits AB-400.
 
 ## About GH-600
@@ -60,6 +70,10 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
 - Passed on GitHub (build 1, 23 December 2026): Windows, macOS, Linux and the signed Android APK all build.
 - Passed against the real 0.90.1 release: updating the app, updating one subject, installing a missing subject.
 - In use on the owner's own devices since 1.00.5.
+- 25 December 2026, version 2.00, after the rewrite of every lesson: the bank, lesson, pipeline and updater tests pass in
+  this folder (59 tests), `check_item.py --all` and `check_banks.py` report no errors, and `merge.py --check` rebuilds
+  every bank byte for byte. All 93 tests, the browser ones included (every question renders and grades, phone and desktop
+  widths, pictures load), pass on a copy with the same files. GitHub runs the whole set on the next push.
 
 ## Setup on GitHub, once
 

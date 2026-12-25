@@ -71,15 +71,25 @@ Microsoft Learn is the authority (for GH-600 and GH-300 also GitHub Docs, for GH
 
 "Things have moved on" marks questions about something retired or renamed since they were written.
 
+## What you get after each answer
+
+- **Why each option is right or wrong**: a verdict and the deciding fact for every option.
+- **Answer detail**: the answer and the one reason.
+- **Concept walkthrough**: the idea from zero, for when the topic is new to you.
+- **Spotting it on the exam**: a short card with the clues to look for, what to cross out first, and the trap.
+
 ## Files
 
 ```
-Question_banks/<CODE>/   <CODE>.json (questions, answers, explanations) and assets/ (images): the source of truth
+Question_banks/<CODE>/   <CODE>.json (questions, answers, explanations) and assets/ (images): what the app reads
 src/                     the app: a small Python server (standard library only) and the page in src/web/
+docs/                    how explanations are written: the teaching model, one finished example, the authors' briefs
 scripts/                 portable build, release manifest, bank checks, and how the banks were imported and grounded
+work/                    the checked answers and explanations the banks are built from
 OWNER-REVIEW.md          answers where Learn and the source disagree, and questions kept out of quizzes
 legacy/                  the original question files the banks were made from
 tests/                   python -m pytest (pip install -r requirements-dev.txt; playwright install chromium)
+HANDOVER.md, STATUS.md   for whoever maintains this: how it works, and where it stands. CHANGELOG.md has the history
 ```
 
 Every push to `main` runs `.github/workflows/build.yml`: tests, the portable apps, the APK, and a release named
