@@ -12,8 +12,8 @@ Checkpoint: **25 December 2026**, version **2.00**. How everything works is in `
   teaches from zero (about 600 words) and an exam card (about 100). Every rewrite used only its question's checked text.
   No answer and no verdict changed, and two-answer and disputed questions still show both sides.
 - **Fixes from the rewrite**: the authors flagged facts and misprints outside the lessons. 97 questions got small fixes,
-  each checked against its Learn page (`work/reports/<subject>-fixes.md`). 276 notes stay open for the owner
-  (`work/reports/authors-notes.md`).
+  each checked against its Learn page (`work/reports/<subject>-fixes.md`). The notes for the owner are in
+  `work/reports/authors-notes.md` (276). One led to a new verdict: you marked AZ-700 #119 as disputed on 25 December.
 - **Master list**: `Question Master List.xlsx`, every question by subject and topic. Made by `scripts/master_list.py`.
 
 <!-- progress -->
@@ -24,11 +24,11 @@ Checkpoint: **25 December 2026**, version **2.00**. How everything works is in `
 | AI-200 | 200 | 200 | 200 | 200 | 2 | 5 | 1 |
 | AZ-104 | 590 | 590 | 590 | 590 | 3 | 3 | 0 |
 | AZ-305 | 340 | 340 | 340 | 340 | 9 | 9 | 0 |
-| AZ-700 | 400 | 400 | 400 | 400 | 16 | 6 | 0 |
+| AZ-700 | 400 | 400 | 400 | 400 | 16 | 7 | 0 |
 | GH-300 | 184 | 184 | 184 | 184 | 2 | 2 | 0 |
 | GH-600 | 146 | 146 | 146 | 146 | 1 | 6 | 0 |
 | AB-400 | 643 | 643 | 643 | 643 | 28 | 3 | 10 |
-| **Total** | **2896** | **2896** | **2896** | **2896** | 66 | 39 | 11 |
+| **Total** | **2896** | **2896** | **2896** | **2896** | 66 | 40 | 11 |
 <!-- /progress -->
 
 "Both accepted" and "Disputed" answers are listed in `OWNER-REVIEW.md` with the reason. "Corrected" is ten
@@ -36,8 +36,9 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
 
 ## Next steps
 
-1. Read `work/reports/authors-notes.md`. Start with the two starred questions, AZ-700 #119 and AB-400 #2: they're graded
-   as confirmed while Learn says something else. Both lessons say so already. Say whether they become disputed.
+1. Read `work/reports/authors-notes.md`. One question keeps a star: AB-400 #2 is graded as confirmed, and Learn says
+   one of its three steps (delegated permissions) isn't required. The lesson says so. It stays confirmed unless you say
+   otherwise.
 2. The same file lists 60 misprints that need the original question (cut-off code, exhibits, wrong names). Fix the ones
    you can check against your source.
 3. Study. Every answer is checked, and every lesson teaches from zero.

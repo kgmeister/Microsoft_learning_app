@@ -2,9 +2,9 @@
 
 While they rewrote the lessons, the authors read every question against its checked text. Where they doubted something, they looked it up on Microsoft Learn.
 
-This file lists what they couldn't settle. Nothing here changed an answer or a verdict. The clear cases are fixed already: 97 questions with a stale fact in an explanation or a misprint. Each fix sits in `work/reports/<subject>-fixes.md` with its source.
+This file lists what they couldn't settle. Nothing here changed an answer. One verdict changed, on the owner's decision: AZ-700 #119 is now disputed. The clear cases are fixed already: 97 questions with a stale fact in an explanation or a misprint. Each fix sits in `work/reports/<subject>-fixes.md` with its source.
 
-Each line gives the question, its verdict today and the note. A star marks a question that's graded as confirmed while Learn says something else. Start with those two. The other lines under "Learn and the key disagree" are questions the bank already marks as disputed or as having two accepted answers.
+Each line gives the question, its verdict today and the note. A star marks a question that's graded as confirmed while Learn says something else. One is left: AB-400 #2. The other lines under "Learn and the key disagree" are questions the bank already marks as disputed or as having two accepted answers.
 
 | Kind | What it means | Lines |
 |---|---|---|
@@ -330,7 +330,7 @@ Each line gives the question, its verdict today and the note. A star marks a que
 
 **Learn and the key disagree**
 
-- `AZ700-119` (confirmed) ★: Prompt 2 graded Static routes, but Learn says static routes can't direct traffic to an NVA in the hub (only routing intent), and routing intent would catch VNet2. Consider marking disputed. [Learn](https://learn.microsoft.com/en-us/azure/virtual-wan/static-routes)
+- `AZ700-119` (disputed): Decided: the owner marked it disputed on 25 December 2026. The source keys static routes for NVA1. Learn says a static route can't direct traffic to an NVA in the hub, only routing intent can, and routing intent would catch VNet2. [Learn](https://learn.microsoft.com/en-us/azure/virtual-wan/static-routes)
 - `AZ700-143` (disputed): The table omits Policy1's location, so Reader on RG2 stays disputed.
 - `AZ700-158` (disputed): The stem never gives FD1's tier.
 

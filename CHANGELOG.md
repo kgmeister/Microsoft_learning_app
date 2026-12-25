@@ -12,8 +12,13 @@ Newest first. How things work now is in `HANDOVER.md`.
 - **Fixes the authors asked for.** 191 small fixes in 97 questions, each checked against its Learn page first: facts in
   option explanations and answers that Learn has since changed (retirement dates that passed, limits, a feature that now
   delegates), quotes cut to 14 words, and misprints in stems and options. The record is `work/reports/<subject>-fixes.md`.
-  Still no answer or verdict changed. What needs the owner is in `work/reports/authors-notes.md`: 276 notes, two of them
-  on questions graded as confirmed while Learn says something else (AZ-700 #119 and AB-400 #2).
+  No answer changed. What needs the owner is in `work/reports/authors-notes.md`: 276 notes.
+- **One verdict changed, on the owner's decision.** AZ-700 #119 is now disputed. The source keys static routes for an
+  appliance in the hub. Learn says only routing intent can send traffic there, and routing intent would catch the network
+  the question wants left out. The graded answer is the same. AB-400 #2 keeps its star in the notes: it's graded as
+  confirmed, and Learn says one of its three steps isn't required.
+- **`OWNER-REVIEW.md` shows the reason on long answers.** A matching or ordering answer used to fill the 600 characters
+  before the paragraph that says where the sources disagree. `owner_review.py` now keeps that paragraph (20 entries).
 - **The older lesson shape is gone.** `OLD_SHAPE_ALLOWED` and the older rules in `check_item.py` are removed, and a lesson
   in that shape is now an error. A question kept out of quizzes is exempt until it comes back.
 - **`refine.py batches --all`** makes batches of every lesson, for the next change of the teaching model.

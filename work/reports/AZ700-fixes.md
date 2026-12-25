@@ -1,6 +1,6 @@
 # AZ-700: fixes applied on 25 December 2026
 
-Small corrections to option explanations, answers, stems and options, each with the page that says so. The authors of the lesson rewrite flagged them, and every one was checked against that page before it went in. A plain misprint has `source: none`. No answer and no verdict changed.
+Small corrections to option explanations, answers, stems and options, each with the page that says so. The authors of the lesson rewrite flagged them, and every one was checked against that page before it went in. A plain misprint has `source: none`. No answer changed. One verdict changed, on the owner's decision: AZ700-119, the last block in this file.
 
 ## AZ700-220
 part: option c1
@@ -120,3 +120,10 @@ old: AzurFirewellRescurceGroup
 new: AzureFirewallResourceGroup
 source: none
 why: Garbled resource group name.
+
+## AZ700-119
+part: verification
+old: confirmed
+new: disputed
+source: https://learn.microsoft.com/en-us/azure/virtual-wan/static-routes
+why: The owner's decision on 25 December 2026. The source keys static routes for the NVA1 requirement. Learn says static routes can't direct traffic to an NVA deployed in the hub, and that routing intent is the only supported way. Routing intent would take VNet2's traffic through NVA1 too. The explanations for routing intent and static routes under that requirement, the answer, "Back to this question" and the card now give each reading to its source. The card gained "In the exam", and the page joined the sources. The graded answer is the same.
