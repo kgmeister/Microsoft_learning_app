@@ -36,6 +36,9 @@ Cert Quiz: one quiz app for several certifications. Interface and quiz behaviour
   a concept walkthrough from zero, and an exam card. `docs/Teaching-model.md` says what each one is for, and
   `scripts/lesson.py` checks the walkthrough and the card.
 - **Explanations never name an option by letter.** That's what makes "Shuffle answer options" safe. Keep it that way.
+- **Case studies are a filter of their own.** The home screen lists the bank's `cases`, and you tick one, several or all.
+  `F.cases` in app.js holds the ticked ones, and empty means off. With it on, a quiz keeps each case study's questions
+  together (`byCase`). A new subject needs nothing extra: the panel shows whatever its bank has, and hides when it has none.
 - **Quotes from Learn**: at most 14 words, at most one per source page per question. Tests enforce the length.
 - **Bank `version`**: a whole number. Raise it with every change to a bank, and set `updated`. The updater compares file
   hashes, but it treats a bank with a higher local version as "newer than the release" and leaves it alone.
@@ -57,6 +60,8 @@ original_answer, answer, walkthrough, exam_technique, sources`. `scripts/check_b
 - `verification`: confirmed, dual-accepted (`dump_alt` = the source's key, also scores), corrected (`original_answer`),
   disputed, and in AB-400 learn-keyed and practice.
 - `key_source`: portal (MS Level Up scored it), own (never confirmed), exam-bank.
+- `cases`: `{id: {title, body}}`, the case studies. A question joins one through `case`. The app's Case studies filter and
+  the master list's columns "Case study" and "Case study name" both read these two fields.
 - `origin`: every source question merged into this one. `held`: questions kept out of quizzes, and why. Three of the
   four have a `work/out` file whose lesson predates the current shape (AI200-094, AZ700-269, AZ700-275). The checker
   skips them while they're held. Rewrite the lesson when one comes back.

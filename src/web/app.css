@@ -355,6 +355,9 @@ details.case .deep-body{max-height:60vh;overflow:auto}
 .sub-chip b{font-weight:700;font-size:11px;color:var(--faint)}
 .sub-chip.on b{color:var(--link-hover)}
 .sub-chip.zero{opacity:.42}
+/* case studies: the topic chips, one per case study */
+.case-list{display:flex;flex-wrap:wrap;gap:6px}
+.case-list .sub-chip{text-align:left}
 
 /* collapsed advanced filters */
 details.more{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);

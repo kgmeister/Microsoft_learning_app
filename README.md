@@ -18,6 +18,9 @@ subject, the same interface on a PC and on Android. It works offline.
 Pick a subject from the menu at the top left, on any screen. Each subject keeps its own quiz in progress, so you can
 switch and come back.
 
+A subject's home screen decides what a quiz draws on: the question source, the exam topics, and the case studies. Tick one
+case study, several or all of them, and the quiz asks only their questions, one case study at a time.
+
 ## Get it on a PC (portable, nothing installed)
 
 Download from the latest [release](https://github.com/kgmeister/Microsoft_learning_app/releases). To remove the app,

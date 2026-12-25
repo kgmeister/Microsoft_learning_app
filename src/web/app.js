@@ -41,7 +41,7 @@ let SAVED={};                    // what the server keeps for us: {theme, subjec
 let LIB=false;                   // the home screen with every subject is on top; the subject below keeps its place
 let CODE=null, BANK=null;        // current subject and its bank
 const BANKS={}, VIEW={};         // loaded banks; per-subject screen state, so switching back continues where you were
-let S={screen:"home"}, F=null, OPEN=new Set(), TAXO=[], ALL_TKEYS=[], BY_NUMBER=[];
+let S={screen:"home"}, F=null, OPEN=new Set(), TAXO=[], ALL_TKEYS=[], BY_NUMBER=[], CASES=[];
 const JUMP={val:"",err:"",focus:false}, DETAILS={};
 let MENU=false, DLG=null, UP=null, PICK=null;
 const per=()=>{SAVED.per=SAVED.per||{};return SAVED.per[CODE]=SAVED.per[CODE]||{};};
@@ -66,9 +66,11 @@ async function openSubject(code,keep){
   TAXO=[...m].map(([k,sm])=>({k,weight:weights[k]||"",subs:[...sm].filter(x=>x[1]).map(x=>x[0])})).filter(d=>d.subs.length);
   ALL_TKEYS=TAXO.flatMap(d=>d.subs.map(s=>d.k+SEP+s));
   BY_NUMBER=[...BANK.questions].sort((a,b)=>a.number-b.number);
+  CASES=Object.entries(BANK.cases||{}).map(([id,c])=>({id,title:c.title})).filter(c=>BANK.questions.some(q=>q.case===c.id))
+    .sort((a,b)=>a.title.localeCompare(b.title));
   const v=!keep&&VIEW[code];
   if(v){S=v.S;F=v.F;OPEN=v.OPEN;}
-  else{S={screen:"home"};OPEN=new Set();F={types:new Set(types()),topics:new Set(ALL_TKEYS),source:"all",cases:false,checks:new Set(checks())};}
+  else{S={screen:"home"};OPEN=new Set();F={types:new Set(types()),topics:new Set(ALL_TKEYS),source:"all",cases:new Set(),checks:new Set(checks())};}
   JUMP.val=JUMP.err="";PICK=null;
   document.title=`${code} · Cert Quiz`;save();render();
 }
@@ -78,16 +80,28 @@ const checks=()=>Object.keys(VERIF).filter(t=>BANK.questions.some(q=>q.verificat
 const srcLabel=k=>(BANK.sources.find(s=>s.key===k)||{label:k}).label;
 
 /* ─── filters ─────────────────────────────────────────────── */
+/* F.cases holds the ticked case studies. Empty means the filter is off and every question counts. */
 function poolWith(over){
   const f=Object.assign({},F,over||{});
   return BANK.questions.filter(q=>(f.source==="all"||q.source===f.source)&&f.topics.has(tkey(q))&&f.types.has(q.type)
-    &&(!f.cases||q.case)&&(f.checks.has(q.verification)||!VERIF[q.verification]));
+    &&(!f.cases.size||f.cases.has(q.case))&&(f.checks.has(q.verification)||!VERIF[q.verification]));
 }
 const filtered=()=>poolWith();
 const poolIgnoringTopics=()=>poolWith({topics:new Set(ALL_TKEYS)});
 function topicLabel(){
   const n=F.topics.size;
   return n===0?"No topics selected":n===ALL_TKEYS.length?"All topics":n===1?[...F.topics][0].split(SEP)[1]:n+" topics";
+}
+function caseLabel(){
+  const on=CASES.filter(c=>F.cases.has(c.id));
+  return !on.length?"Filter off":on.length===1?on[0].title:on.length===CASES.length?"All case studies":`${on.length} of ${CASES.length} case studies`;
+}
+/* With that filter on, a quiz keeps each case study's questions together, so the reader takes in each scenario once.
+   The case studies come in random order, and so do the questions inside each one. */
+function byCase(qs){
+  if(!F.cases.size) return qs;
+  const at=new Map();qs.forEach(q=>{if(!at.has(q.case))at.set(q.case,at.size);});
+  return [...qs].sort((a,b)=>at.get(a.case)-at.get(b.case));
 }
 
 /* ─── jump to a question by number ────────────────────────── */
@@ -107,10 +121,10 @@ function doJump(){
 /* ─── sessions ────────────────────────────────────────────── */
 function initStandard(n){
   const pool=filtered();
-  S={screen:"quiz",mode:"standard",queue:shuffle(pool).slice(0,Math.min(n,pool.length)).map(prep),idx:0,ans:{},done:{}};
+  S={screen:"quiz",mode:"standard",queue:byCase(shuffle(pool).slice(0,Math.min(n,pool.length))).map(prep),idx:0,ans:{},done:{}};
 }
 function initEndless(){
-  S={screen:"quiz",mode:"endless",queue:shuffle(filtered()).map(prep),idx:0,round:1,tot:0,corr:0,streak:0,best:per().best||0,ans:{},done:{}};
+  S={screen:"quiz",mode:"endless",queue:byCase(shuffle(filtered())).map(prep),idx:0,round:1,tot:0,corr:0,streak:0,best:per().best||0,ans:{},done:{}};
 }
 /* Options keep the printed order unless you turn on "Shuffle answer options" (explanations name options by content, never
    by letter, so either is safe). Ordering tiles and matching lists always shuffle: the bank lists the right steps first. */
@@ -264,6 +278,21 @@ function renderTopicPanel(){
     <p class="panel-note">These are the official exam areas. Tick one to drill all of it, or open it to pick single topics.</p></div>`;
 }
 
+/* Case studies: tick one, several or all of them. Nothing ticked means the filter is off. A subject without case studies has no panel. */
+function renderCasePanel(){
+  if(!CASES.length) return "";
+  const cnt={},sel=filtered().length,many=CASES.length>1;
+  poolWith({cases:new Set()}).forEach(q=>{if(q.case)cnt[q.case]=(cnt[q.case]||0)+1;});
+  const chips=CASES.map(c=>{const on=F.cases.has(c.id),n=cnt[c.id]||0;
+    return `<button class="sub-chip ${on?"on":""} ${n===0?"zero":""}" data-act="tcase" data-val="${esc(c.id)}" aria-pressed="${on}">${esc(c.title)} <b>${n}</b></button>`;}).join("");
+  return `<div class="panel"><div class="panel-head"><span class="panel-title">\u{1F4CB} Case studies</span>
+      <span class="panel-count">${esc(caseLabel())} · <b>${sel}</b> question${sel===1?"":"s"} in scope</span></div>
+    ${many?`<div class="topic-tools"><button class="tool-btn" data-act="caseall">All case studies</button><button class="tool-btn" data-act="caseoff">Clear</button></div>`:""}
+    <div class="case-list">${chips}</div>
+    <p class="panel-note">A case study is one long scenario with its own set of questions. ${many?"Tick one, several or all. The quiz then asks only those questions, one case study at a time."
+      :"Tick it and the quiz asks only those."}</p></div>`;
+}
+
 function renderHome(){
   const n=filtered().length,Q=BANK.questions,total=Q.length,s=subj(CODE),full=Q.filter(q=>q.walkthrough).length;
   const chip=(on,act,val,label)=>`<button class="chip ${on?"on":""}" data-act="${act}" data-val="${esc(val)}">${esc(label)}</button>`;
@@ -271,7 +300,6 @@ function renderHome(){
   const T=types(),C=checks(),narrow=[],cases=Q.filter(q=>q.case).length;
   if(F.types.size!==T.length)narrow.push(`${F.types.size}/${T.length} types`);
   if(F.checks.size!==C.length)narrow.push(`${F.checks.size}/${C.length} answer checks`);
-  if(F.cases)narrow.push("case studies only");
   if(per().shuffleOpts)narrow.push("options shuffled");
   const saved=per().session&&S.screen==="home"?restoreSession():null;
   const dn=saved?Object.keys(saved.done).length:0;
@@ -298,16 +326,16 @@ ${segs}
     <button class="btn btn-primary" data-act="jump">Go →</button></div>
   <p class="panel-note${JUMP.err?" jump-err":""}">${JUMP.err?esc(JUMP.err):"Opens that exact question and ignores the filters."}</p></div>
 ${renderTopicPanel()}
+${renderCasePanel()}
 <details class="more" data-keep="more" ${DETAILS.more?"open":""}>
   <summary><span>⚙️ More filters</span>${narrow.length?`<span class="more-badge">${narrow.join(" · ")}</span>`:""}</summary>
   <div class="more-body"><div class="more-tools"><button class="tool-btn" data-act="moreall">Reset filters</button></div>
     <div class="frow"><label>Types</label>${T.map(t=>chip(F.types.has(t),"ttype",t,TYPE_LABEL[t][0])).join("")}</div>
     ${C.length>1?`<div class="frow"><label>Answer check</label>${C.map(t=>chip(F.checks.has(t),"tcheck",t,VERIF[t][0].slice(2))).join("")}</div>`:""}
     <div class="frow opts"><label>Options</label><div class="opt-list">
-      ${cases?opt(F.cases,"tcases","Case-study questions only",`${cases} questions share a longer scenario.`):""}
       ${opt(per().shuffleOpts,"tshuffle","Shuffle answer options","Off keeps the order the source printed. Applies to the next quiz you start.")}</div></div></div>
 </details>
-${n===0?`<div class="warn-box">⚠️ Nothing matches your filters. Widen the topic scope or reset the filters.</div>`:""}
+${n===0?`<div class="warn-box">⚠️ Nothing matches your filters. Widen the topic scope${F.cases.size?", clear the case studies":""} or reset the filters.</div>`:""}
 <div class="mode-label">Standard quiz: fixed set, scored, with review</div>
 <div class="cards">
   ${[[10,"Quick","10 questions","A short set for a focused session."],[25,"Standard","25 questions","A realistic block of exam-style practice."],[50,"Mock","50 questions","Exam length. The real one gives you 100 minutes."],[9999,"Everything","Full pool",`All ${n} questions in scope, in random order.`]]
@@ -579,9 +607,11 @@ function onAct(e){
     case "topicexp":OPEN.size===TAXO.length?OPEN.clear():TAXO.forEach(d=>OPEN.add(d.k));return render(true);
     case "ttype":flip(F.types,v);return render(true);
     case "tcheck":flip(F.checks,v);return render(true);
-    case "tcases":F.cases=!F.cases;return render(true);
+    case "tcase":flip(F.cases,v);return render(true);
+    case "caseall":F.cases=new Set(CASES.map(c=>c.id));return render(true);
+    case "caseoff":F.cases=new Set();return render(true);
     case "tshuffle":per().shuffleOpts=!per().shuffleOpts;return render(true);
-    case "moreall":F.types=new Set(types());F.checks=new Set(checks());F.cases=false;return render(true);
+    case "moreall":F.types=new Set(types());F.checks=new Set(checks());return render(true);
     case "start":{
       if(!filtered().length) return dialog("No questions in scope",`<p class="sub">Nothing matches those filters. Widen the topic scope or reset the filters.</p>`);
       const p=per().session,go=()=>{el.dataset.mode==="end"?initEndless():initStandard(parseInt(el.dataset.n,10));DLG=null;PICK=null;render();};
@@ -610,7 +640,7 @@ function onAct(e){
     case "finish2":DLG=null;S.fromResults=true;S.screen="results";return render();
     case "retry":initStandard(S.queue.length);return render();
     case "endsession":S.screen="endless-results";return render();
-    case "enext":S.idx++;if(S.idx>=S.queue.length){S.round++;S.queue=shuffle(filtered()).map(x=>prep(x));S.idx=0;}S.ans={};S.done={};PICK=null;return render();
+    case "enext":S.idx++;if(S.idx>=S.queue.length){S.round++;S.queue=byCase(shuffle(filtered())).map(x=>prep(x));S.idx=0;}S.ans={};S.done={};PICK=null;return render();
   }
 }
 let startNew=null;

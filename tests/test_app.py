@@ -93,11 +93,37 @@ def test_endless_and_filters(page):
     page.click('[data-act=start][data-mode=end]'); page.wait_for_selector(".estats"); assert page.evaluate("S.queue.length") == n
     page.click('[data-act=endsession]'); assert page.is_visible(".score-hero")
 
+@pytest.mark.parametrize("code", sorted(p.parent.name for p in BANKS.glob("*/*.json")))
+def test_case_study_filter(page, code):
+    """One case study, a few or all of them: the pool is exactly their questions, and a quiz keeps each case study's set together."""
+    bank = json.loads((BANKS / code / f"{code}.json").read_text(encoding="utf-8")); want = {}
+    for q in bank["questions"]:
+        if q.get("case"): want[q["case"]] = want.get(q["case"], 0) + 1
+    sets = lambda ids: sorted(c for c in ids for _ in range(want[c])); tick = lambda c: page.click(f'[data-act=tcase][data-val="{c}"]')
+    page.evaluate("c => openSubject(c)", code); page.wait_for_selector(".bank-strip"); page.evaluate("()=>{delete per().session;render();}")   # an earlier test's quiz
+    pool = lambda: sorted(page.evaluate("filtered().map(q=>q.case||'')")); label = lambda: page.inner_text(".panel:has(.case-list) .panel-count")
+    if not want: assert page.locator(".case-list").count() == 0; return     # a subject without case studies has no panel
+    assert page.locator("[data-act=tcase]").count() == len(want) and len(pool()) == len(bank["questions"]) and "Filter off" in label()
+    for c in want:                                                          # one at a time
+        tick(c); assert pool() == sets([c]) and bank["cases"][c]["title"] in label() and f"{want[c]} question" in label(); tick(c)
+    few = list(want)[:2]
+    for c in few: tick(c)
+    assert pool() == sets(few)                                              # a few
+    if len(want) > 1: page.click("[data-act=caseall]"); assert "All case studies" in label()
+    assert pool() == sets(want)                                             # all
+    page.click('[data-act=start][data-n="9999"]'); page.wait_for_selector(".qcard"); seq = page.evaluate("S.queue.map(q=>q.case)")
+    assert sorted(seq) == sets(want) and sum(i == 0 or c != seq[i - 1] for i, c in enumerate(seq)) == len(want)
+    page.click("[data-act=home]"); page.click(".resume [data-act=discard]")
+    if len(want) > 1: page.click("[data-act=caseoff]")
+    else: tick(few[0])
+    assert len(pool()) == len(bank["questions"]) and "Filter off" in label()
+
 @pytest.mark.parametrize("code", ["AZ-305", "AZ-700", "GH-300", "AB-400"])
 @pytest.mark.parametrize("w", [360, 390, 820])
 def test_no_sideways_scrolling(browser, url, w, code):
     c = browser.new_context(viewport={"width": w, "height": 800}); pg = c.new_page(); pg.goto(url); pg.wait_for_selector(".lib,.bank-strip")
     pg.evaluate("c => openSubject(c)", code); pg.wait_for_selector(f'[data-act=menu]:has-text("{code}")')
     wide = pg.evaluate("""()=>{const bad=[];for(const raw of BANK.questions){const q=prep(raw);S={screen:'quiz',mode:'lookup',queue:[q],idx:0,ans:{},done:{0:true}};render();
-      if(document.documentElement.scrollWidth>innerWidth+1)bad.push(q.id);}S={screen:'home'};render();if(document.documentElement.scrollWidth>innerWidth+1)bad.push('home');return bad;}""")
+      if(document.documentElement.scrollWidth>innerWidth+1)bad.push(q.id);}S={screen:'home'};render();if(document.documentElement.scrollWidth>innerWidth+1)bad.push('home');
+      F.cases=new Set(CASES.map(c=>c.id));render();if(document.documentElement.scrollWidth>innerWidth+1)bad.push('home, case studies ticked');return bad;}""")
     c.close(); assert wide == []

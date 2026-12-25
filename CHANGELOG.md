@@ -2,6 +2,27 @@
 
 Newest first. How things work now is in `HANDOVER.md`.
 
+### 2026-12-26: Case-study filter
+- **App.** Every subject's home screen has a **Case studies** panel under Topic scope. It lists the subject's case studies
+  with their question counts. Tick one, several or all of them ("All case studies"), and a quiz draws on those questions
+  only. With none ticked the filter is off. It works together with the source, topic, type and answer-check filters, and
+  the counts on the chips follow them.
+- **Quiz order.** With the filter on, a quiz keeps each case study's questions together, so you read each scenario once.
+  The case studies come in random order, and so do the questions inside each one (`byCase` in app.js). With the filter
+  off, the order is as random as before.
+- **It replaces** the tick box "Case-study questions only" under More filters, which was all or nothing. "Reset filters"
+  there now resets types and answer checks. The panel has its own "Clear".
+- **Master list.** Each subject sheet has two columns for the tag: **Case study** (Yes or No) and **Case study name**
+  (ADatum Corporation, ZAVA, Contoso, Ltd. and so on). Before, one column held the name. The Overview counts the
+  case-study questions per subject: 234 in 27 case studies. `master_list.py` now finds a column by its header, so a new
+  column can't shift a formula.
+- **Tests.** `test_case_study_filter` clicks through one, a few and all case studies in every subject and checks the pool
+  and the quiz order. The width test also checks the home screen with every case study ticked. New
+  `tests/test_master_list.py` compares the two columns with the banks and every formula with the header it counts. It
+  needs openpyxl, which is now in `requirements-dev.txt`.
+- No bank changed. The app files did (`src/web/app.js`, `app.css`), so the Updates screen offers an app update.
+  `src/VERSION` stays 2.00.
+
 ### 2026-12-25: 2.00, every lesson rewritten
 - **What.** The refine pass ran on all 2,884 remaining lessons, so all 2,896 have the new walkthrough and exam card. 154
   batches, one author each, working only from the question's checked text. Walkthrough: median 604 words (nine in ten
