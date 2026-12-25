@@ -2,7 +2,7 @@
 
 Newest first. How things work now is in `HANDOVER.md`.
 
-### 2026-12-26: Case-study filter
+### 2026-12-26: 2.01, case-study filter
 - **App.** Every subject's home screen has a **Case studies** panel under Topic scope. It lists the subject's case studies
   with their question counts. Tick one, several or all of them ("All case studies"), and a quiz draws on those questions
   only. With none ticked the filter is off. It works together with the source, topic, type and answer-check filters, and
@@ -21,7 +21,7 @@ Newest first. How things work now is in `HANDOVER.md`.
   `tests/test_master_list.py` compares the two columns with the banks and every formula with the header it counts. It
   needs openpyxl, which is now in `requirements-dev.txt`.
 - No bank changed. The app files did (`src/web/app.js`, `app.css`), so the Updates screen offers an app update.
-  `src/VERSION` stays 2.00.
+  `src/VERSION` is 2.01.
 
 ### 2026-12-25: 2.00, every lesson rewritten
 - **What.** The refine pass ran on all 2,884 remaining lessons, so all 2,896 have the new walkthrough and exam card. 154

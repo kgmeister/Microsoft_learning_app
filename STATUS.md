@@ -1,6 +1,6 @@
 # Status
 
-Checkpoint: **26 December 2026**, version **2.00**. How everything works is in `HANDOVER.md`, what changed is in `CHANGELOG.md`.
+Checkpoint: **26 December 2026**, version **2.01**. How everything works is in `HANDOVER.md`, what changed is in `CHANGELOG.md`.
 
 ## Where it stands
 
@@ -79,7 +79,7 @@ PL-400 practice questions built on a wrong exam answer, plus AI-200 #120: the ex
   this folder (59 tests), `check_item.py --all` and `check_banks.py` report no errors, and `merge.py --check` rebuilds
   every bank byte for byte. All 93 tests, the browser ones included (every question renders and grades, phone and desktop
   widths, pictures load), pass on a copy with the same files. GitHub runs the whole set on the next push.
-- 26 December 2026, the case-study filter: all 112 tests pass on a copy with the same files, the browser ones included
+- 26 December 2026, version 2.01, the case-study filter: all 112 tests pass on a copy with the same files, the browser ones included
   (the filter clicked through in every subject, and the home screen at phone widths with every case study ticked). In
   this folder the 69 tests that need no browser pass, the new master-list ones included. GitHub runs the whole set on
   the next push.
